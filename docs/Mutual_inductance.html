@@ -546,7 +546,8 @@ window.Quarto = {
   <ul>
   <li><a href="#example-circuit-1" id="toc-example-circuit-1" class="nav-link active" data-scroll-target="#example-circuit-1"><span class="header-section-number">9.1</span> Example Circuit 1</a></li>
   <li><a href="#example-circuit-2" id="toc-example-circuit-2" class="nav-link" data-scroll-target="#example-circuit-2"><span class="header-section-number">9.2</span> Example Circuit 2</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.3</span> Summary</a></li>
+  <li><a href="#example-circuit-3" id="toc-example-circuit-3" class="nav-link" data-scroll-target="#example-circuit-3"><span class="header-section-number">9.3</span> Example Circuit 3</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.4</span> Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -576,13 +577,14 @@ window.Quarto = {
 <p>A coupled inductor has two or more windings that are connected by a magnetic circuit. Coupled inductors transfer energy from one winding to a different winding usually through a commonly used core. The efficiency of the magnetic coupling between both the windings is defined by the coupling factor k or by mutual inductance.</p>
 <p>The dot convention is a graphical method used to indicate the winding direction of a coil in relationship to other coils which are magnetically coupled. The convention uses a small dot placed at one terminal of each coupled coil. The placement of the dot indicates the relative direction of the windings around the core. If a current <span class="math inline">\(i_1\)</span> enters the dotted terminal of one coil, it induces a voltage in the second coil <span class="math inline">\(v_2\)</span> that is positive at the dotted terminal of the second coil.</p>
 <p>The history of the inductor and transformer is fundamentally rooted in the discovery of electromagnetic induction in the 1830s. <a href="https://en.wikipedia.org/wiki/Michael_Faraday">Michael Faraday</a> in England, and independently <a href="https://en.wikipedia.org/wiki/Joseph_Henry">Joseph Henry</a> in America (whose name is honored by the unit of inductance, the henry), discovered that a changing magnetic field could induce an electric current in a nearby wire. Faraday’s “induction ring” of 1831, consisting of two coils wrapped around an iron ring, is recognized as the first prototype transformer, demonstrating the principle of energy transfer between circuits without a direct connection. This led to early induction coils (or spark coils), developed by <a href="https://en.wikipedia.org/wiki/Nicholas_Callan">Nicholas Callan</a> and others, which used intermittent current to generate high voltages. However, the first commercially viable transformer for alternating current (AC) power distribution was not developed until the mid-1880s by Hungarian engineers <a href="https://en.wikipedia.org/wiki/Miksa_D%C3%A9ri">Miksa Déri</a>, <a href="https://en.wikipedia.org/wiki/K%C3%A1roly_Zipernowsky">Károly Zipernowsky</a>, and <a href="https://en.wikipedia.org/wiki/Ott%C3%B3_Bl%C3%A1thy">Ottó Bláthy</a> (the ZBD team), and soon after by <a href="https://en.wikipedia.org/wiki/William_Stanley_Jr.">William Stanley</a> working for George Westinghouse in the United States, cementing the AC power system that relies on these devices to efficiently step voltage up or down for transmission and distribution.</p>
-<p>Two example circuits are analyzed to explore the use of Python and MNA when analyzing circuits containing coupled inductors.</p>
+<p>Three example circuits are analyzed to explore the use of Python and MNA when analyzing circuits containing coupled inductors.</p>
 <ol type="1">
 <li>A basic step down transformer</li>
 <li>An ideal transformer circuit model</li>
+<li>A transformer circuit where primary and secondary voltages are given but not the winding inductances</li>
 </ol>
-<p>The following models are used in the chapter.</p>
-<div id="0583a283-0a86-4908-bb9f-65f7743ccd26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="28">
+<p>The following Python modules are used in this chapter.</p>
+<div id="0583a283-0a86-4908-bb9f-65f7743ccd26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tabulate <span class="im">import</span> tabulate</span>
@@ -608,7 +610,7 @@ Figure&nbsp;9.1: Mutual inductance example 1 schematic.
 </figure>
 </div>
 <p>The netlist generated by LTSpice is pasted into the cell below and some edits were made to remove the inductor series resistance.</p>
-<div id="f97bb2a6-8132-4dbb-b338-92a34a53d5cd" class="cell" data-execution_count="29">
+<div id="f97bb2a6-8132-4dbb-b338-92a34a53d5cd" class="cell" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">V1 1 0 120</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">R1 3 1 100</span></span>
@@ -620,7 +622,7 @@ Figure&nbsp;9.1: Mutual inductance example 1 schematic.
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The network equations are generated from the netlist and displayed below.</p>
-<div id="175c5231-8edc-4cbe-8589-2cb8e6fa2f73" class="cell" data-execution_count="30">
+<div id="175c5231-8edc-4cbe-8589-2cb8e6fa2f73" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>report, network_df, df2, A, X, Z <span class="op">=</span> SymMNA.smna(net_list)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
@@ -635,12 +637,12 @@ Figure&nbsp;9.1: Mutual inductance example 1 schematic.
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(Eq((A<span class="op">*</span>X)[i:i<span class="op">+</span><span class="dv">1</span>][<span class="dv">0</span>],Z[i])))</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="30">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="32">
 <p><span class="math inline">\(I_{V1} + \frac{v_{1}}{R_{1}} - \frac{v_{3}}{R_{1}} = 0\)</span><br><span class="math inline">\(v_{2} \cdot \left(\frac{1}{R_{3}} + \frac{1}{R_{2}}\right) - \frac{v_{4}}{R_{3}} = 0\)</span><br><span class="math inline">\(I_{L1} - \frac{v_{1}}{R_{1}} + \frac{v_{3}}{R_{1}} = 0\)</span><br><span class="math inline">\(I_{L2} - \frac{v_{2}}{R_{3}} + \frac{v_{4}}{R_{3}} = 0\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(- I_{L1} L_{1} s - I_{L2} M s + v_{3} = 0\)</span><br><span class="math inline">\(- I_{L1} M s - I_{L2} L_{2} s + v_{4} = 0\)</span><br></p>
 </div>
 </div>
 <p>The symbols generated by the Python code are extracted by the SymPy function free_symbols and then declared as SymPy variables. Then the equations are solved and the results are displayed.</p>
-<div id="6761d3c9-fa01-4730-b4cd-273851cee9ea" class="cell" data-execution_count="31">
+<div id="6761d3c9-fa01-4730-b4cd-273851cee9ea" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># turn the free symbols into SymPy variables</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>var(<span class="bu">str</span>(NE_sym.free_symbols).replace(<span class="st">'{'</span>,<span class="st">''</span>).replace(<span class="st">'}'</span>,<span class="st">''</span>))</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -658,14 +660,14 @@ Figure&nbsp;9.1: Mutual inductance example 1 schematic.
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U_sym[i]))</span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="31">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="33">
 <p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{M R_{2} V_{1} s}{L_{1} L_{2} s^{2} + L_{1} R_{2} s + L_{1} R_{3} s + L_{2} R_{1} s - M^{2} s^{2} + R_{1} R_{2} + R_{1} R_{3}}\)</span><br><span class="math inline">\(v_{3} = \frac{L_{1} L_{2} V_{1} s^{2} + L_{1} R_{2} V_{1} s + L_{1} R_{3} V_{1} s - M^{2} V_{1} s^{2}}{L_{1} L_{2} s^{2} + L_{1} R_{2} s + L_{1} R_{3} s + L_{2} R_{1} s - M^{2} s^{2} + R_{1} R_{2} + R_{1} R_{3}}\)</span><br><span class="math inline">\(v_{4} = \frac{M R_{2} V_{1} s + M R_{3} V_{1} s}{L_{1} L_{2} s^{2} + L_{1} R_{2} s + L_{1} R_{3} s + L_{2} R_{1} s - M^{2} s^{2} + R_{1} R_{2} + R_{1} R_{3}}\)</span><br><span class="math inline">\(I_{V1} = \frac{- L_{2} V_{1} s - R_{2} V_{1} - R_{3} V_{1}}{L_{1} L_{2} s^{2} + L_{1} R_{2} s + L_{1} R_{3} s + L_{2} R_{1} s - M^{2} s^{2} + R_{1} R_{2} + R_{1} R_{3}}\)</span><br><span class="math inline">\(I_{L1} = \frac{L_{2} V_{1} s + R_{2} V_{1} + R_{3} V_{1}}{L_{1} L_{2} s^{2} + L_{1} R_{2} s + L_{1} R_{3} s + L_{2} R_{1} s - M^{2} s^{2} + R_{1} R_{2} + R_{1} R_{3}}\)</span><br><span class="math inline">\(I_{L2} = - \frac{M V_{1} s}{L_{1} L_{2} s^{2} + L_{1} R_{2} s + L_{1} R_{3} s + L_{2} R_{1} s - M^{2} s^{2} + R_{1} R_{2} + R_{1} R_{3}}\)</span><br></p>
 </div>
 </div>
 <p>Since <span class="math inline">\(L1\)</span> and <span class="math inline">\(L2\)</span> have been declared as being linked magnetically by the SPICE statement, <code>K L1 L2 0.9</code>, the mutual coupling is accounted for by the variable <span class="math inline">\(M\)</span> in the network equations.</p>
 <p>The coupling coefficient, <span class="math inline">\(K\)</span>, is a dimensionless value between 0 and 1 that quantifies the fraction of magnetic flux from one winding that links the other and is typically measured indirectly through inductance measurements. The most common and accurate method involves using an LCR meter to measure two specific inductance values on a winding (e.g., the primary, <span class="math inline">\(L_p\)</span>): the open-circuit inductance (<span class="math inline">\(L_{open}\)</span>), which is the self-inductance of the primary winding with the secondary winding open-circuited, and the short-circuit inductance (<span class="math inline">\(L_{short}\)</span>), which is the inductance measured across the primary when the secondary winding is short-circuited. The short-circuit inductance represents the leakage inductance (<span class="math inline">\(L_{leak}\)</span>) seen from the primary side. The coupling coefficient is then calculated using the formula: <span class="math inline">\(k = \sqrt{1 - \frac{L_{short}}{L_{open}}}\)</span>. This technique leverages the fact that perfect coupling (<span class="math inline">\(k=1\)</span>) would result in zero leakage and therefore zero short-circuit inductance, whereas poor coupling (<span class="math inline">\(k \ll 1\)</span>) results in <span class="math inline">\(L_{short}\)</span> approaching <span class="math inline">\(L_{open}\)</span>.</p>
 <p>In this example, let’s assume the inductance across <span class="math inline">\(L_1\)</span> is measured when <span class="math inline">\(L_2\)</span> is shorted and open. The measured values are recorded below and the transformer coupling coefficient, <span class="math inline">\(K\)</span> is calculated from the measurements.</p>
-<div id="1c613eff-3669-45b6-a02f-b3fb659b0418" class="cell" data-execution_count="32">
+<div id="1c613eff-3669-45b6-a02f-b3fb659b0418" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>L1_open <span class="op">=</span> <span class="dv">10</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>L1_short <span class="op">=</span> <span class="dv">2</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'K measured: </span><span class="sc">{</span>sqrt(<span class="dv">1</span><span class="op">-</span>L1_short<span class="op">/</span>L1_open)<span class="sc">:0.3f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -675,7 +677,7 @@ Figure&nbsp;9.1: Mutual inductance example 1 schematic.
 </div>
 <p>The value of <span class="math inline">\(K\)</span> can be from -1 to +1 to account for a negative phase relation. Phase dots are drawn on the schematic to indicate the relative direction of the windings. In LTspice the phase dots are associated with the negative terminal of the winding. The coupling constant and the mutual inductance are related by the equation: <span class="math inline">\(K = \frac {M}{\sqrt{L_1 \times L_2}}\)</span></p>
 <p>Below, <span class="math inline">\(M\)</span> is calculated and added to the element value dictionary.</p>
-<div id="01961bb8-afc7-4b5c-afc3-72061e218303" class="cell" data-execution_count="33">
+<div id="01961bb8-afc7-4b5c-afc3-72061e218303" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate the mutual inductance from the coupling constant</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>element_values[M] <span class="op">=</span> element_values[K]<span class="op">*</span>np.sqrt(element_values[L1] <span class="op">*</span>element_values[L2])</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'mutual inductance, M = </span><span class="sc">{:.9f}</span><span class="st">'</span>.<span class="bu">format</span>(element_values[M]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -684,7 +686,7 @@ Figure&nbsp;9.1: Mutual inductance example 1 schematic.
 </div>
 </div>
 <p>Setting the frequency to 1000 Hz, and using the impedance values assigned above</p>
-<div id="25b9ce94-3102-4edd-9e47-f9ab22c0ee39" class="cell" data-execution_count="34">
+<div id="25b9ce94-3102-4edd-9e47-f9ab22c0ee39" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> <span class="dv">1000</span> <span class="co"># Hz</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>omega <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>freq</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'radian frequency = </span><span class="sc">{</span>omega<span class="sc">:,.1f}</span><span class="ss"> rad/s'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -692,22 +694,22 @@ Figure&nbsp;9.1: Mutual inductance example 1 schematic.
 <pre><code>radian frequency = 6,283.2 rad/s</code></pre>
 </div>
 </div>
-<div id="6ae82009-2ee5-4f3b-8198-0d676ef87342" class="cell" data-execution_count="35">
+<div id="6ae82009-2ee5-4f3b-8198-0d676ef87342" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE.subs({s:<span class="ot">1j</span><span class="op">*</span>omega})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="e08fbb67-473b-4c3d-b26e-3283786e1472" class="cell" data-execution_count="36">
+<div id="e08fbb67-473b-4c3d-b26e-3283786e1472" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE.rhs[i]),latex(NE.lhs[i]))</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="36">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="38">
 <p><span class="math inline">\(0 = I_{V1} + 0.01 v_{1} - 0.01 v_{3}\)</span><br><span class="math inline">\(0 = 2.001 v_{2} - 2.0 v_{4}\)</span><br><span class="math inline">\(0 = I_{L1} - 0.01 v_{1} + 0.01 v_{3}\)</span><br><span class="math inline">\(0 = I_{L2} - 2.0 v_{2} + 2.0 v_{4}\)</span><br><span class="math inline">\(120.0 = v_{1}\)</span><br><span class="math inline">\(0 = - 62831.8530717959 i I_{L1} - 2528.93330317466 i I_{L2} + v_{3}\)</span><br><span class="math inline">\(0 = - 2528.93330317466 i I_{L1} - 125.663706143592 i I_{L2} + v_{4}\)</span><br></p>
 </div>
 </div>
 <p>Solve the network equations and display the results.</p>
-<div id="65336b4a-45ad-45ab-a49f-35bbb027421b" class="cell" data-execution_count="37">
+<div id="65336b4a-45ad-45ab-a49f-35bbb027421b" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> solve(NE,X)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>,<span class="st">'phase, deg'</span>]</span>
@@ -730,7 +732,7 @@ I_L2         0.004825    178.724339</code></pre>
 </div>
 </div>
 <p>The turns ratio of a transformer, which is the ratio of the number of turns in the primary winding (<span class="math inline">\(N_p\)</span>) to the number of turns in the secondary winding (<span class="math inline">\(N_s\)</span>), is most accurately determined by measuring the ratio of the voltages across the windings. The fundamental relationship for an ideal transformer is given by <span class="math inline">\(N_p / N_s = V_p / V_s\)</span>, where <span class="math inline">\(V_p\)</span> is the primary voltage and <span class="math inline">\(V_s\)</span> is the secondary voltage. The turns ratio can also be calculated from the inductance values of coils.</p>
-<div id="7ffa1a62-2b43-4f2a-9887-5d01ff66292a" class="cell" data-execution_count="38">
+<div id="7ffa1a62-2b43-4f2a-9887-5d01ff66292a" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> sqrt(element_values[L1]<span class="op">/</span>element_values[L2])</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Transformer turns ratio: n = </span><span class="sc">{</span>n<span class="sc">:.2f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -739,7 +741,7 @@ I_L2         0.004825    178.724339</code></pre>
 </div>
 <p>Alternatively, for simple diagnostics or hobbyist applications, a low-voltage AC source and two AC voltmeters (multimeters) can be used, ensuring the transformer is completely disconnected from the mains supply and applying a safe, low AC voltage to one winding (e.g., the high-voltage winding) while measuring the resulting voltage on the other winding. The measured ratio of the applied voltage to the induced voltage, <span class="math inline">\(\text{Ratio} = V_p / V_s\)</span>, serves as a close approximation of the turns ratio.</p>
 <p>Reflected impedance is a key concept in the analysis of magnetically coupled circuits, most notably transformers. It represents the apparent impedance that a load connected to the secondary side of a transformer “presents” or “reflects” back to the primary side. Essentially, when a current is drawn by the load (<span class="math inline">\(Z_{load}\)</span>) on the secondary winding, the resulting current on the primary side is determined not only by the primary’s own impedance but also by the load’s influence, which is mathematically transformed by the turns ratio of the transformer. The source connected to the primary side acts as if the load were directly connected, but with a modified value. The value of the reflected impedance is proportional to the actual load impedance and the square of the transformer’s turns ratio. For an ideal transformer, the reflected impedance (<span class="math inline">\(Z_{reflected}\)</span>) is calculated as: <span class="math inline">\(Z_{reflected} = n^2 \cdot Z_{load}\)</span>.</p>
-<div id="6d0cd9ea-e296-45be-84ac-47d6b64d082e" class="cell" data-execution_count="39">
+<div id="6d0cd9ea-e296-45be-84ac-47d6b64d082e" class="cell" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Z_load <span class="op">=</span> element_values[R2]</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Load impedance: </span><span class="sc">{</span>Z_load<span class="sc">}</span><span class="ss"> ohms'</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Reflected impedance seen at primary side of transformer: </span><span class="sc">{</span>n<span class="op">**</span><span class="dv">2</span><span class="op">*</span>Z_load<span class="op">/</span><span class="fl">1e3</span><span class="sc">:,.1f}</span><span class="ss">k ohms'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -772,7 +774,7 @@ Figure&nbsp;9.2: Ideal transformer model example schematic.
 </figure>
 </div>
 <p>The turn ratio for the transformer is 20:1 and the gains for <span class="math inline">\(F_1\)</span> and <span class="math inline">\(E_1\)</span> are <span class="math inline">\(1/20=0.05\)</span>. The circuit’s netlist was pasted into the code below.</p>
-<div id="f3a9147b-72f6-4643-92db-fd4681c1bc68" class="cell" data-execution_count="43">
+<div id="f3a9147b-72f6-4643-92db-fd4681c1bc68" class="cell" data-execution_count="42">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="st">F1 0 1 V2 0.05</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="st">V2 2 3 0</span></span>
@@ -782,7 +784,7 @@ Figure&nbsp;9.2: Ideal transformer model example schematic.
 <span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The network equations are generated from the netlist and displayed below.</p>
-<div id="1746bee4-776b-4d25-912a-b181f0bf8a3e" class="cell" data-execution_count="44">
+<div id="1746bee4-776b-4d25-912a-b181f0bf8a3e" class="cell" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>report, network_df, df2, A, X, Z <span class="op">=</span> SymMNA.smna(net_list)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
@@ -803,12 +805,12 @@ Figure&nbsp;9.2: Ideal transformer model example schematic.
 <span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(Eq((A<span class="op">*</span>X)[i:i<span class="op">+</span><span class="dv">1</span>][<span class="dv">0</span>],Z[i])))</span>
 <span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="44">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="43">
 <p><span class="math inline">\(- I_{F1} + I_{V1} = 0\)</span><br><span class="math inline">\(I_{V2} + \frac{v_{2}}{R_{2}} = 0\)</span><br><span class="math inline">\(I_{Ea1} - I_{V2} = 0\)</span><br><span class="math inline">\(v_{2} - v_{3} = V_{2}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(I_{F1} - I_{V2} f_{1} = 0\)</span><br><span class="math inline">\(- ea_{1} v_{1} + v_{3} = 0\)</span><br></p>
 </div>
 </div>
 <p>The network equations can be solved symbolically and displayed.</p>
-<div id="6fd906a5-f1e2-433d-9177-03be9cf8e275" class="cell" data-execution_count="45">
+<div id="6fd906a5-f1e2-433d-9177-03be9cf8e275" class="cell" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># solve the equations</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>U_sym <span class="op">=</span> solve(NE_sym,X)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -818,12 +820,12 @@ Figure&nbsp;9.2: Ideal transformer model example schematic.
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U_sym[i]))</span>
 <span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="45">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="44">
 <p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = V_{1} ea_{1} + V_{2}\)</span><br><span class="math inline">\(v_{3} = V_{1} ea_{1}\)</span><br><span class="math inline">\(I_{V2} = \frac{- V_{1} ea_{1} - V_{2}}{R_{2}}\)</span><br><span class="math inline">\(I_{V1} = \frac{- V_{1} ea_{1} f_{1} - V_{2} f_{1}}{R_{2}}\)</span><br><span class="math inline">\(I_{F1} = \frac{- V_{1} ea_{1} f_{1} - V_{2} f_{1}}{R_{2}}\)</span><br><span class="math inline">\(I_{Ea1} = \frac{- V_{1} ea_{1} - V_{2}}{R_{2}}\)</span><br></p>
 </div>
 </div>
 <p>After the element values have been substituted into the equations, the numeric equations are displayed below.</p>
-<div id="fe4f7d2f-9bae-4c2a-93cb-d7a189bfef4c" class="cell" data-execution_count="46">
+<div id="fe4f7d2f-9bae-4c2a-93cb-d7a189bfef4c" class="cell" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -831,12 +833,12 @@ Figure&nbsp;9.2: Ideal transformer model example schematic.
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE.rhs[i]),latex(NE.lhs[i]))</span>
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="46">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="45">
 <p><span class="math inline">\(0 = - I_{F1} + I_{V1}\)</span><br><span class="math inline">\(0 = I_{V2} + 0.001 v_{2}\)</span><br><span class="math inline">\(0 = I_{Ea1} - I_{V2}\)</span><br><span class="math inline">\(0 = v_{2} - v_{3}\)</span><br><span class="math inline">\(120.0 = v_{1}\)</span><br><span class="math inline">\(0 = I_{F1} - 0.05 I_{V2}\)</span><br><span class="math inline">\(0 = - 0.05 v_{1} + v_{3}\)</span><br></p>
 </div>
 </div>
 <p>Solve the network equations and display the results.</p>
-<div id="03580320-e15b-40f6-ba22-99e464eda019" class="cell" data-execution_count="47">
+<div id="03580320-e15b-40f6-ba22-99e464eda019" class="cell" data-execution_count="46">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> solve(NE,X)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>,<span class="st">'phase, deg'</span>]</span>
@@ -859,8 +861,168 @@ I_Ea1        0.006000    180.000000</code></pre>
 </div>
 </div>
 </section>
-<section id="summary" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.3</span> Summary</h2>
+<section id="example-circuit-3" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="example-circuit-3"><span class="header-section-number">9.3</span> Example Circuit 3</h2>
+<p>The circuit shown in <a href="#fig-mutual_inductance_v3" class="quarto-xref">Figure&nbsp;<span>9.3</span></a> has a transformer, consisting of <span class="math inline">\(L_1\)</span>, <span class="math inline">\(L_2\)</span> and <span class="math inline">\(L_3\)</span>, specified in terms of primary and secondary voltages. Based on voltages and assuming the primary inductance is <span class="math inline">\(L_1=1\)</span> H, calculate the inductance for <span class="math inline">\(L_2\)</span> and <span class="math inline">\(L_3\)</span>. <span class="math inline">\(L_1=1\)</span> H is an educated guess based on the number of turns and the type of core material. It’s important to get the value of <span class="math inline">\(L_1\)</span> reasonable close since the inductance will interact with the resistance and capacitance in the circuit and affect the bandwidth. The coupling coefficients between the winding of the transformer are indicated on the schematic. <span class="math inline">\(R_1\)</span>, <span class="math inline">\(R_2\)</span>, <span class="math inline">\(R_3\)</span> and <span class="math inline">\(R_4\)</span> represent the winding resistance. <span class="math inline">\(R_5\)</span>, <span class="math inline">\(R_6\)</span> and <span class="math inline">\(R_7\)</span> represent the loads in the circiut and <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> are filter capacitors.</p>
+<div id="fig-mutual_inductance_v3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mutual_inductance_v3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Mutual_inductance_v3.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mutual_inductance_v3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.3: Mutual inductance example 3 schematic.
+</figcaption>
+</figure>
+</div>
+<p>The netlist generated by LTSpice is pasted into the cell below and some edits were made to remove the inductor series resistance.</p>
+<div id="78434292-2b03-40d8-a0d4-831cbb513dfd" class="cell" data-execution_count="47">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="st">* Mutual_inductance_3.asc</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="st">V1 1 0 120</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="st">R2 6 3 1</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="st">R3 0 4 2</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="st">L1 0 2 1</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="st">L2 4 3 1</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="st">R4 7 5 1</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="st">R5 6 0 20</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="st">L3 5 4 1</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="st">R6 0 7 40</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="st">R7 6 7 10</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="st">R1 2 1 1</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="st">C1 6 0 0.5</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a><span class="st">C2 0 7 0.3</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="st">K2 L1 L3 0.89</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="st">K1 L1 L2 0.95</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="st">K3 L2 L3 0.6</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The network equations are generated from the netlist and displayed below.</p>
+<div id="1a0ad0ae-d00f-428d-af25-2d054cfbd6ae" class="cell" data-execution_count="48">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>report, network_df, df2, A, X, Z <span class="op">=</span> SymMNA.smna(net_list)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> Matrix(X)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> Matrix(Z)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>NE_sym <span class="op">=</span> Eq(A<span class="op">*</span>X,Z)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="co"># generate markdown text to display the network equations.</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(X)):</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(Eq((A<span class="op">*</span>X)[i:i<span class="op">+</span><span class="dv">1</span>][<span class="dv">0</span>],Z[i])))</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="48">
+<p><span class="math inline">\(I_{V1} + \frac{v_{1}}{R_{1}} - \frac{v_{2}}{R_{1}} = 0\)</span><br><span class="math inline">\(- I_{L1} - \frac{v_{1}}{R_{1}} + \frac{v_{2}}{R_{1}} = 0\)</span><br><span class="math inline">\(- I_{L2} + \frac{v_{3}}{R_{2}} - \frac{v_{6}}{R_{2}} = 0\)</span><br><span class="math inline">\(I_{L2} - I_{L3} + \frac{v_{4}}{R_{3}} = 0\)</span><br><span class="math inline">\(I_{L3} + \frac{v_{5}}{R_{4}} - \frac{v_{7}}{R_{4}} = 0\)</span><br><span class="math inline">\(v_{6} \left(C_{1} s + \frac{1}{R_{7}} + \frac{1}{R_{5}} + \frac{1}{R_{2}}\right) - \frac{v_{7}}{R_{7}} - \frac{v_{3}}{R_{2}} = 0\)</span><br><span class="math inline">\(v_{7} \left(C_{2} s + \frac{1}{R_{7}} + \frac{1}{R_{6}} + \frac{1}{R_{4}}\right) - \frac{v_{6}}{R_{7}} - \frac{v_{5}}{R_{4}} = 0\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(- I_{L1} L_{1} s - I_{L2} M_{1} s - I_{L3} M_{2} s - v_{2} = 0\)</span><br><span class="math inline">\(- I_{L1} M_{1} s - I_{L2} L_{2} s - I_{L3} M_{3} s - v_{3} + v_{4} = 0\)</span><br><span class="math inline">\(- I_{L1} M_{2} s - I_{L2} M_{3} s - I_{L3} L_{3} s - v_{4} + v_{5} = 0\)</span><br></p>
+</div>
+</div>
+<p>The symbols generated by the Python code are extracted by the SymPy function free_symbols and then declared as SymPy variables. Then the equations are solved and the results are displayed.</p>
+<div id="d3d8739a-7e42-4efd-99e7-a142c29e9595" class="cell" data-execution_count="49">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># turn the free symbols into SymPy variables</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>var(<span class="bu">str</span>(NE_sym.free_symbols).replace(<span class="st">'{'</span>,<span class="st">''</span>).replace(<span class="st">'}'</span>,<span class="st">''</span>))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># declare symbols for the coupling coefficients</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>K1, K2, K3 <span class="op">=</span> symbols(<span class="st">'K1 K2 K3'</span>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="co"># a dictionary is created for the element values and the numerical values are assigned.</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>element_values <span class="op">=</span> SymMNA.get_part_values(network_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For a multi-winding transformer sharing a common magnetic core, the relationships between voltage and inductance across the primary and secondaries is:</p>
+<p><span class="math inline">\(\frac{V_{sec1}}{V_{pri}} = \sqrt{\frac{L_2}{L_1}} \qquad \text{and} \qquad \frac{V_{sec2}}{V_{pri}} = \sqrt{\frac{L_3}{L_1}}\)</span></p>
+<p>Create some new SymPy symbols used to solve for <span class="math inline">\(L_2\)</span> and <span class="math inline">\(L_3\)</span>.</p>
+<div id="53c1295f-a255-4bd1-9ce8-2276e62ba2e0" class="cell" data-execution_count="50">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>V_pri, V_sec1, V_sec2 <span class="op">=</span> symbols(<span class="st">'V_pri, V_sec1, V_sec2'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Assining values for <span class="math inline">\(L_1\)</span> and the voltages on the transformer primary and secondary windings, solve for the unknown inductances.</p>
+<div id="2ca40ff5-5ca6-4a41-a9ed-127fa78e9ca9" class="cell" data-execution_count="51">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>L1_value <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>V_pri_value <span class="op">=</span> <span class="dv">120</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>V_sec1_value <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>V_sec2_value <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>L2_value <span class="op">=</span> <span class="bu">float</span>(solve((V_sec1<span class="op">/</span>V_pri <span class="op">-</span> sqrt(L2<span class="op">/</span>L1)).subs({V_pri:V_pri_value, V_sec1:V_sec1_value, L1:L1_value}), L2)[<span class="dv">0</span>])</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>L3_value <span class="op">=</span> <span class="bu">float</span>(solve((V_sec2<span class="op">/</span>V_pri <span class="op">-</span> sqrt(L3<span class="op">/</span>L1)).subs({V_pri:V_pri_value, V_sec2:V_sec2_value, L1:L1_value}), L3)[<span class="dv">0</span>])</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'L2 = </span><span class="sc">{</span>L2_value<span class="sc">:0.3f}</span><span class="ss"> H, L3 = </span><span class="sc">{</span>L3_value<span class="op">*</span><span class="dv">1000</span><span class="sc">:0.3f}</span><span class="ss"> mH'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>L2 = 0.010 H, L3 = 4.444 mH</code></pre>
+</div>
+</div>
+<div id="8a9ac952-c649-4562-b05c-f9db303652e5" class="cell" data-execution_count="52">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>element_values[L1] <span class="op">=</span> L1_value</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>element_values[L2] <span class="op">=</span> L2_value</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>element_values[L3] <span class="op">=</span> L3_value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The value of <span class="math inline">\(K\)</span> can be from -1 to +1 to account for a negative phase relation. Phase dots are drawn on the schematic to indicate the relative direction of the windings. In LTspice the phase dots are associated with the negative terminal of the winding. The coupling constant and the mutual inductance are related by the equation: <span class="math inline">\(K_1 = \frac {M_1}{\sqrt{L_1 \times L_2}}\)</span></p>
+<p>Below, <span class="math inline">\(M_n\)</span> values are calculated from <span class="math inline">\(K_n\)</span> and <span class="math inline">\(L_n\)</span>, then added to the element dictionary.</p>
+<div id="71eb3ab1-abd1-42c0-a34c-80b153148e02" class="cell" data-execution_count="53">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate the mutual inductance from the coupling constant</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>element_values[M1] <span class="op">=</span> element_values[K1]<span class="op">*</span>np.sqrt(element_values[L1]<span class="op">*</span>element_values[L2])</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>element_values[M2] <span class="op">=</span> element_values[K2]<span class="op">*</span>np.sqrt(element_values[L1]<span class="op">*</span>element_values[L3])</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>element_values[M3] <span class="op">=</span> element_values[K3]<span class="op">*</span>np.sqrt(element_values[L2]<span class="op">*</span>element_values[L3])</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'mutual inductance, M1 = </span><span class="sc">{:.3f}</span><span class="st">'</span>.<span class="bu">format</span>(element_values[M1]))</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'mutual inductance, M2 = </span><span class="sc">{:.3f}</span><span class="st">'</span>.<span class="bu">format</span>(element_values[M2]))</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'mutual inductance, M3 = </span><span class="sc">{:.3f}</span><span class="st">'</span>.<span class="bu">format</span>(element_values[M3]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mutual inductance, M1 = 0.095
+mutual inductance, M2 = 0.059
+mutual inductance, M3 = 0.004</code></pre>
+</div>
+</div>
+<p>Setting the frequency to 60 Hz, and using the component values assigned above:</p>
+<div id="2b985507-a06f-4296-92ce-c005140e39df" class="cell" data-execution_count="54">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> <span class="dv">60</span> <span class="co"># Hz</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>omega <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>freq</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'radian frequency = </span><span class="sc">{</span>omega<span class="sc">:,.1f}</span><span class="ss"> rad/s'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>radian frequency = 377.0 rad/s</code></pre>
+</div>
+</div>
+<div id="6fdc11ea-3eee-4390-b443-4a42b79feffa" class="cell" data-execution_count="55">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE_sym.subs(element_values)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE.subs({s:<span class="ot">1j</span><span class="op">*</span>omega})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The numeric network equations are:</p>
+<div id="bb51b45a-4be2-44cb-a3ce-367f31b7a8a0" class="cell" data-execution_count="56">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE.lhs)[<span class="dv">0</span>]):</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE.rhs[i]),latex(NE.lhs[i]))</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="56">
+<p><span class="math inline">\(0 = I_{V1} + 1.0 v_{1} - 1.0 v_{2}\)</span><br><span class="math inline">\(0 = - I_{L1} - 1.0 v_{1} + 1.0 v_{2}\)</span><br><span class="math inline">\(0 = - I_{L2} + 1.0 v_{3} - 1.0 v_{6}\)</span><br><span class="math inline">\(0 = I_{L2} - I_{L3} + 0.5 v_{4}\)</span><br><span class="math inline">\(0 = I_{L3} + 1.0 v_{5} - 1.0 v_{7}\)</span><br><span class="math inline">\(0 = - 1.0 v_{3} + v_{6} \cdot \left(1.15 + 188.495559215388 i\right) - 0.1 v_{7}\)</span><br><span class="math inline">\(0 = - 1.0 v_{5} - 0.1 v_{6} + v_{7} \cdot \left(1.125 + 113.097335529233 i\right)\)</span><br><span class="math inline">\(120.0 = v_{1}\)</span><br><span class="math inline">\(0 = - 376.991118430775 i I_{L1} - 35.8141562509236 i I_{L2} - 22.3681396935593 i I_{L3} - v_{2}\)</span><br><span class="math inline">\(0 = - 35.8141562509236 i I_{L1} - 3.76991118430775 i I_{L2} - 1.5079644737231 i I_{L3} - v_{3} + v_{4}\)</span><br><span class="math inline">\(0 = - 22.3681396935593 i I_{L1} - 1.5079644737231 i I_{L2} - 1.67551608191456 i I_{L3} - v_{4} + v_{5}\)</span><br></p>
+</div>
+</div>
+<p>Solve the network equations and display the results.</p>
+<div id="f87f960b-f733-444d-8f62-ab019bedaa5f" class="cell" data-execution_count="57">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> solve(NE,X)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>,<span class="st">'phase, deg'</span>]</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>table_row <span class="op">=</span> []</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, value <span class="kw">in</span> U.items():</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    table_row.append([<span class="bu">str</span>(name),<span class="bu">float</span>(<span class="bu">abs</span>(value)),<span class="bu">float</span>(arg(value)<span class="op">*</span><span class="dv">180</span><span class="op">/</span>np.pi)])</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tabulate(table_row, headers<span class="op">=</span>table_header,colalign <span class="op">=</span> (<span class="st">'left'</span>,<span class="st">'decimal'</span>,<span class="st">'decimal'</span>),tablefmt<span class="op">=</span><span class="st">"simple"</span>,floatfmt<span class="op">=</span>(<span class="st">'5s'</span>,<span class="st">'.6f'</span>,<span class="st">'.6f'</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>unknown           mag    phase, deg
+---------  ----------  ------------
+v1         120.000000      0.000000
+v2         118.665630     -0.015381
+v3           9.220496     13.308281
+v4           1.684163    166.427563
+v5           8.480412   -164.294118
+v6           0.048913    -76.295634
+v7           0.074981    106.308821
+I_V1         1.334754   -178.632389
+I_L1         1.334754   -178.632389
+I_L2         9.220287     13.612227
+I_L3         8.479954     16.212479</code></pre>
+</div>
+</div>
+</section>
+<section id="summary" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.4</span> Summary</h2>
 <p>In this chapter the analysis of two circuits that contain mutually coupled inductors were examined. The first circuit was a simple transformer circuit where the coupling constant was given. In the second example, only the turn ratio was given. The following key concepts were illustrated:</p>
 <ul>
 <li>Calculation of the mutual inductance from the inductance values and the coupling constant.</li>
