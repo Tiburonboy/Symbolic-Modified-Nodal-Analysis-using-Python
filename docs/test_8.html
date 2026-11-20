@@ -682,7 +682,7 @@ XU1 29 0 30 opamp Aol=100K GBW=10Meg
 XU2 31 0 32 opamp Aol=100K GBW=10Meg
 K1 L1 L2 0.8
 K2 L3 L4 0.2</code></pre>
-<div id="cell-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="43">
+<div id="cell-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#import os</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -696,7 +696,7 @@ K2 L3 L4 0.2</code></pre>
 </div>
 <section id="load-the-net-list" class="level2" data-number="37.1">
 <h2 data-number="37.1" class="anchored" data-anchor-id="load-the-net-list"><span class="header-section-number">37.1</span> Load the net list</h2>
-<div id="cell-4" class="cell" data-execution_count="44">
+<div id="cell-4" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="st">R1 16 8 5</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="st">R2 8 1 2</span></span>
@@ -767,11 +767,11 @@ K2 L3 L4 0.2</code></pre>
 <section id="call-the-symbolic-modified-nodal-analysis-function" class="level2" data-number="37.2">
 <h2 data-number="37.2" class="anchored" data-anchor-id="call-the-symbolic-modified-nodal-analysis-function"><span class="header-section-number">37.2</span> Call the symbolic modified nodal analysis function</h2>
 <p>The circuit has 32 nodes and 59 branches, which results in 54 network equations. The Python code can generate these equations in about 1 second.</p>
-<div id="cell-6" class="cell" data-execution_count="45">
+<div id="cell-6" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>report, network_df, i_unk_df, A, X, Z <span class="op">=</span> SymMNA.smna(net_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the equations</p>
-<div id="cell-8" class="cell" data-execution_count="46">
+<div id="cell-8" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reform X and Z into Matrix type for printing</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Xp <span class="op">=</span> Matrix(X)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>Zp <span class="op">=</span> Matrix(Z)</span>
@@ -780,11 +780,11 @@ K2 L3 L4 0.2</code></pre>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(Eq((A<span class="op">*</span>Xp)[i:i<span class="op">+</span><span class="dv">1</span>][<span class="dv">0</span>],Zp[i])))</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="46">
-<p><span class="math inline">\(I_{V2} + v_{1} \cdot \left(\frac{1}{R_{2}} + \frac{1}{R_{12}}\right) - \frac{v_{8}}{R_{2}} - \frac{v_{2}}{R_{12}} = 0\)</span><br><span class="math inline">\(- I_{L6} + v_{2} \cdot \left(\frac{1}{R_{6}} + \frac{1}{R_{12}}\right) - \frac{v_{1}}{R_{12}} = - I_{2}\)</span><br><span class="math inline">\(- I_{V3} + v_{3} \cdot \left(\frac{1}{R_{4}} + \frac{1}{R_{16}}\right) - \frac{v_{4}}{R_{4}} = I_{2}\)</span><br><span class="math inline">\(I_{H1} + g_{1} v_{12} - g_{1} v_{13} + v_{4} \cdot \left(\frac{1}{R_{4}} + \frac{1}{R_{23}}\right) - \frac{v_{3}}{R_{4}} - \frac{v_{5}}{R_{23}} = 0\)</span><br><span class="math inline">\(v_{5} \cdot \left(\frac{1}{R_{7}} + \frac{1}{R_{23}}\right) - \frac{v_{12}}{R_{7}} - \frac{v_{4}}{R_{23}} = - I_{1}\)</span><br><span class="math inline">\(- I_{V8} - \frac{v_{13}}{R_{18}} + \frac{v_{6}}{R_{18}} = 0\)</span><br><span class="math inline">\(- I_{F1} - I_{L5} = 0\)</span><br><span class="math inline">\(v_{8} \cdot \left(\frac{1}{R_{31}} + \frac{1}{R_{2}} + \frac{1}{R_{11}} + \frac{1}{R_{1}}\right) - \frac{v_{31}}{R_{31}} - \frac{v_{1}}{R_{2}} - \frac{v_{9}}{R_{11}} - \frac{v_{16}}{R_{1}} = 0\)</span><br><span class="math inline">\(- I_{L2} + I_{L6} + v_{9} \cdot \left(\frac{1}{R_{14}} + \frac{1}{R_{11}}\right) - \frac{v_{10}}{R_{14}} - \frac{v_{8}}{R_{11}} = I_{3}\)</span><br><span class="math inline">\(I_{V3} + I_{V4} + v_{10} \cdot \left(\frac{1}{R_{8}} + \frac{1}{R_{14}}\right) - \frac{v_{11}}{R_{8}} - \frac{v_{9}}{R_{14}} = 0\)</span><br><span class="math inline">\(- I_{L4} + g_{1} v_{13} + v_{11} \left(C_{2} s + \frac{1}{R_{8}}\right) + v_{12} \left(- C_{2} s - g_{1}\right) - \frac{v_{10}}{R_{8}} = 0\)</span><br><span class="math inline">\(- C_{2} s v_{11} + v_{12} \left(C_{2} s + \frac{1}{R_{7}}\right) - \frac{v_{5}}{R_{7}} = - I_{4}\)</span><br><span class="math inline">\(v_{13} \cdot \left(\frac{1}{R_{28}} + \frac{1}{R_{22}} + \frac{1}{R_{18}} + \frac{1}{R_{17}}\right) - \frac{v_{30}}{R_{28}} - \frac{v_{14}}{R_{22}} - \frac{v_{6}}{R_{18}} - \frac{v_{19}}{R_{17}} = 0\)</span><br><span class="math inline">\(I_{F1} + v_{14} \cdot \left(\frac{1}{R_{24}} + \frac{1}{R_{22}}\right) - \frac{v_{20}}{R_{24}} - \frac{v_{13}}{R_{22}} = 0\)</span><br><span class="math inline">\(I_{Ea1} + \frac{v_{15}}{R_{13}} = 0\)</span><br><span class="math inline">\(I_{L1} - g_{2} v_{5} + v_{16} \cdot \left(\frac{1}{R_{9}} + \frac{1}{R_{1}}\right) - \frac{v_{22}}{R_{9}} - \frac{v_{8}}{R_{1}} = - I_{3}\)</span><br><span class="math inline">\(I_{Ea2} + I_{L4} = 0\)</span><br><span class="math inline">\(- C_{1} s v_{23} + v_{18} \left(C_{1} s + \frac{1}{R_{21}}\right) - \frac{v_{19}}{R_{21}} = I_{4}\)</span><br><span class="math inline">\(v_{19} \cdot \left(\frac{1}{R_{21}} + \frac{1}{R_{20}} + \frac{1}{R_{19}} + \frac{1}{R_{17}}\right) - \frac{v_{18}}{R_{21}} - \frac{v_{20}}{R_{20}} - \frac{v_{23}}{R_{19}} - \frac{v_{13}}{R_{17}} = 0\)</span><br><span class="math inline">\(- I_{V4} + I_{V5} + v_{20} \cdot \left(\frac{1}{R_{24}} + \frac{1}{R_{20}}\right) - \frac{v_{14}}{R_{24}} - \frac{v_{19}}{R_{20}} = 0\)</span><br><span class="math inline">\(- I_{Ea1} - I_{L3} + \frac{v_{21}}{R_{30}} - \frac{v_{29}}{R_{30}} = 0\)</span><br><span class="math inline">\(I_{L3} + I_{V1} + v_{22} \cdot \left(\frac{1}{R_{9}} + \frac{1}{R_{10}}\right) - \frac{v_{16}}{R_{9}} - \frac{v_{23}}{R_{10}} = 0\)</span><br><span class="math inline">\(- C_{1} s v_{18} - I_{L1} + I_{V6} + v_{23} \left(C_{1} s + \frac{1}{R_{25}} + \frac{1}{R_{19}} + \frac{1}{R_{15}} + \frac{1}{R_{10}}\right) - \frac{v_{28}}{R_{25}} - \frac{v_{19}}{R_{19}} - \frac{v_{24}}{R_{15}} - \frac{v_{22}}{R_{10}} = 0\)</span><br><span class="math inline">\(I_{V7} + v_{24} \cdot \left(\frac{1}{R_{29}} + \frac{1}{R_{15}}\right) - \frac{v_{32}}{R_{29}} - \frac{v_{23}}{R_{15}} = 0\)</span><br><span class="math inline">\(I_{L2} - I_{V7} + \frac{v_{25}}{R_{3}} - \frac{v_{26}}{R_{3}} = 0\)</span><br><span class="math inline">\(- I_{Ea2} - I_{H2} - \frac{v_{25}}{R_{3}} + \frac{v_{26}}{R_{3}} = 0\)</span><br><span class="math inline">\(- I_{F2} + I_{H2} - I_{V6} = 0\)</span><br><span class="math inline">\(- I_{V5} + g_{2} v_{5} + v_{28} \cdot \left(\frac{1}{R_{5}} + \frac{1}{R_{25}}\right) - \frac{v_{23}}{R_{25}} = 0\)</span><br><span class="math inline">\(v_{29} \cdot \left(\frac{1}{R_{30}} + \frac{1}{R_{27}}\right) - \frac{v_{21}}{R_{30}} - \frac{v_{30}}{R_{27}} = 0\)</span><br><span class="math inline">\(I_{O1} + v_{30} \cdot \left(\frac{1}{R_{28}} + \frac{1}{R_{27}}\right) - \frac{v_{13}}{R_{28}} - \frac{v_{29}}{R_{27}} = 0\)</span><br><span class="math inline">\(v_{31} \cdot \left(\frac{1}{R_{31}} + \frac{1}{R_{26}}\right) - \frac{v_{8}}{R_{31}} - \frac{v_{32}}{R_{26}} = 0\)</span><br><span class="math inline">\(I_{O2} + v_{32} \cdot \left(\frac{1}{R_{29}} + \frac{1}{R_{26}}\right) - \frac{v_{24}}{R_{29}} - \frac{v_{31}}{R_{26}} = 0\)</span><br><span class="math inline">\(v_{22} = V_{1}\)</span><br><span class="math inline">\(v_{1} = V_{2}\)</span><br><span class="math inline">\(v_{10} - v_{3} = V_{3}\)</span><br><span class="math inline">\(v_{10} - v_{20} = V_{4}\)</span><br><span class="math inline">\(v_{20} - v_{28} = V_{5}\)</span><br><span class="math inline">\(v_{23} - v_{27} = V_{6}\)</span><br><span class="math inline">\(v_{24} - v_{25} = V_{7}\)</span><br><span class="math inline">\(- v_{6} = V_{8}\)</span><br><span class="math inline">\(I_{F1} - I_{V2} f_{1} = 0\)</span><br><span class="math inline">\(- ea_{1} v_{2} + ea_{1} v_{7} + v_{15} - v_{21} = 0\)</span><br><span class="math inline">\(- I_{V2} h_{1} + v_{4} = 0\)</span><br><span class="math inline">\(- I_{L1} L_{1} s - I_{L2} M_{1} s + v_{16} - v_{23} = 0\)</span><br><span class="math inline">\(- I_{L1} M_{1} s - I_{L2} L_{2} s + v_{25} - v_{9} = 0\)</span><br><span class="math inline">\(- I_{L3} L_{3} s - I_{L4} M_{2} s - v_{21} + v_{22} = 0\)</span><br><span class="math inline">\(- I_{L3} M_{2} s - I_{L4} L_{4} s - v_{11} + v_{17} = 0\)</span><br><span class="math inline">\(- I_{L5} L_{5} s - v_{7} = 0\)</span><br><span class="math inline">\(- I_{L6} L_{6} s - v_{2} + v_{9} = 0\)</span><br><span class="math inline">\(I_{F2} - I_{V2} f_{2} = 0\)</span><br><span class="math inline">\(- ea_{2} v_{10} + ea_{2} v_{9} + v_{17} - v_{26} = 0\)</span><br><span class="math inline">\(- I_{V2} h_{2} - v_{26} + v_{27} = 0\)</span><br><span class="math inline">\(v_{29} = 0\)</span><br><span class="math inline">\(v_{31} = 0\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="18">
+<p><span class="math inline">\(I_{V2} + v_{1} \left(\frac{1}{R_{2}} + \frac{1}{R_{12}}\right) - \frac{v_{8}}{R_{2}} - \frac{v_{2}}{R_{12}} = 0\)</span><br><span class="math inline">\(- I_{L6} + v_{2} \left(\frac{1}{R_{6}} + \frac{1}{R_{12}}\right) - \frac{v_{1}}{R_{12}} = - I_{2}\)</span><br><span class="math inline">\(- I_{V3} + v_{3} \left(\frac{1}{R_{4}} + \frac{1}{R_{16}}\right) - \frac{v_{4}}{R_{4}} = I_{2}\)</span><br><span class="math inline">\(I_{H1} + g_{1} v_{12} - g_{1} v_{13} + v_{4} \left(\frac{1}{R_{4}} + \frac{1}{R_{23}}\right) - \frac{v_{3}}{R_{4}} - \frac{v_{5}}{R_{23}} = 0\)</span><br><span class="math inline">\(v_{5} \left(\frac{1}{R_{7}} + \frac{1}{R_{23}}\right) - \frac{v_{12}}{R_{7}} - \frac{v_{4}}{R_{23}} = - I_{1}\)</span><br><span class="math inline">\(- I_{V8} - \frac{v_{13}}{R_{18}} + \frac{v_{6}}{R_{18}} = 0\)</span><br><span class="math inline">\(- I_{F1} - I_{L5} = 0\)</span><br><span class="math inline">\(v_{8} \left(\frac{1}{R_{31}} + \frac{1}{R_{2}} + \frac{1}{R_{11}} + \frac{1}{R_{1}}\right) - \frac{v_{31}}{R_{31}} - \frac{v_{1}}{R_{2}} - \frac{v_{9}}{R_{11}} - \frac{v_{16}}{R_{1}} = 0\)</span><br><span class="math inline">\(- I_{L2} + I_{L6} + v_{9} \left(\frac{1}{R_{14}} + \frac{1}{R_{11}}\right) - \frac{v_{10}}{R_{14}} - \frac{v_{8}}{R_{11}} = I_{3}\)</span><br><span class="math inline">\(I_{V3} + I_{V4} + v_{10} \left(\frac{1}{R_{8}} + \frac{1}{R_{14}}\right) - \frac{v_{11}}{R_{8}} - \frac{v_{9}}{R_{14}} = 0\)</span><br><span class="math inline">\(- I_{L4} + g_{1} v_{13} + v_{11} \left(C_{2} s + \frac{1}{R_{8}}\right) + v_{12} \left(- C_{2} s - g_{1}\right) - \frac{v_{10}}{R_{8}} = 0\)</span><br><span class="math inline">\(- C_{2} s v_{11} + v_{12} \left(C_{2} s + \frac{1}{R_{7}}\right) - \frac{v_{5}}{R_{7}} = - I_{4}\)</span><br><span class="math inline">\(v_{13} \left(\frac{1}{R_{28}} + \frac{1}{R_{22}} + \frac{1}{R_{18}} + \frac{1}{R_{17}}\right) - \frac{v_{30}}{R_{28}} - \frac{v_{14}}{R_{22}} - \frac{v_{6}}{R_{18}} - \frac{v_{19}}{R_{17}} = 0\)</span><br><span class="math inline">\(I_{F1} + v_{14} \left(\frac{1}{R_{24}} + \frac{1}{R_{22}}\right) - \frac{v_{20}}{R_{24}} - \frac{v_{13}}{R_{22}} = 0\)</span><br><span class="math inline">\(I_{Ea1} + \frac{v_{15}}{R_{13}} = 0\)</span><br><span class="math inline">\(I_{L1} - g_{2} v_{5} + v_{16} \left(\frac{1}{R_{9}} + \frac{1}{R_{1}}\right) - \frac{v_{22}}{R_{9}} - \frac{v_{8}}{R_{1}} = - I_{3}\)</span><br><span class="math inline">\(I_{Ea2} + I_{L4} = 0\)</span><br><span class="math inline">\(- C_{1} s v_{23} + v_{18} \left(C_{1} s + \frac{1}{R_{21}}\right) - \frac{v_{19}}{R_{21}} = I_{4}\)</span><br><span class="math inline">\(v_{19} \left(\frac{1}{R_{21}} + \frac{1}{R_{20}} + \frac{1}{R_{19}} + \frac{1}{R_{17}}\right) - \frac{v_{18}}{R_{21}} - \frac{v_{20}}{R_{20}} - \frac{v_{23}}{R_{19}} - \frac{v_{13}}{R_{17}} = 0\)</span><br><span class="math inline">\(- I_{V4} + I_{V5} + v_{20} \left(\frac{1}{R_{24}} + \frac{1}{R_{20}}\right) - \frac{v_{14}}{R_{24}} - \frac{v_{19}}{R_{20}} = 0\)</span><br><span class="math inline">\(- I_{Ea1} - I_{L3} + \frac{v_{21}}{R_{30}} - \frac{v_{29}}{R_{30}} = 0\)</span><br><span class="math inline">\(I_{L3} + I_{V1} + v_{22} \left(\frac{1}{R_{9}} + \frac{1}{R_{10}}\right) - \frac{v_{16}}{R_{9}} - \frac{v_{23}}{R_{10}} = 0\)</span><br><span class="math inline">\(- C_{1} s v_{18} - I_{L1} + I_{V6} + v_{23} \left(C_{1} s + \frac{1}{R_{25}} + \frac{1}{R_{19}} + \frac{1}{R_{15}} + \frac{1}{R_{10}}\right) - \frac{v_{28}}{R_{25}} - \frac{v_{19}}{R_{19}} - \frac{v_{24}}{R_{15}} - \frac{v_{22}}{R_{10}} = 0\)</span><br><span class="math inline">\(I_{V7} + v_{24} \left(\frac{1}{R_{29}} + \frac{1}{R_{15}}\right) - \frac{v_{32}}{R_{29}} - \frac{v_{23}}{R_{15}} = 0\)</span><br><span class="math inline">\(I_{L2} - I_{V7} + \frac{v_{25}}{R_{3}} - \frac{v_{26}}{R_{3}} = 0\)</span><br><span class="math inline">\(- I_{Ea2} - I_{H2} - \frac{v_{25}}{R_{3}} + \frac{v_{26}}{R_{3}} = 0\)</span><br><span class="math inline">\(- I_{F2} + I_{H2} - I_{V6} = 0\)</span><br><span class="math inline">\(- I_{V5} + g_{2} v_{5} + v_{28} \left(\frac{1}{R_{5}} + \frac{1}{R_{25}}\right) - \frac{v_{23}}{R_{25}} = 0\)</span><br><span class="math inline">\(v_{29} \left(\frac{1}{R_{30}} + \frac{1}{R_{27}}\right) - \frac{v_{21}}{R_{30}} - \frac{v_{30}}{R_{27}} = 0\)</span><br><span class="math inline">\(I_{O1} + v_{30} \left(\frac{1}{R_{28}} + \frac{1}{R_{27}}\right) - \frac{v_{13}}{R_{28}} - \frac{v_{29}}{R_{27}} = 0\)</span><br><span class="math inline">\(v_{31} \left(\frac{1}{R_{31}} + \frac{1}{R_{26}}\right) - \frac{v_{8}}{R_{31}} - \frac{v_{32}}{R_{26}} = 0\)</span><br><span class="math inline">\(I_{O2} + v_{32} \left(\frac{1}{R_{29}} + \frac{1}{R_{26}}\right) - \frac{v_{24}}{R_{29}} - \frac{v_{31}}{R_{26}} = 0\)</span><br><span class="math inline">\(v_{22} = V_{1}\)</span><br><span class="math inline">\(v_{1} = V_{2}\)</span><br><span class="math inline">\(v_{10} - v_{3} = V_{3}\)</span><br><span class="math inline">\(v_{10} - v_{20} = V_{4}\)</span><br><span class="math inline">\(v_{20} - v_{28} = V_{5}\)</span><br><span class="math inline">\(v_{23} - v_{27} = V_{6}\)</span><br><span class="math inline">\(v_{24} - v_{25} = V_{7}\)</span><br><span class="math inline">\(- v_{6} = V_{8}\)</span><br><span class="math inline">\(I_{F1} - I_{V2} f_{1} = 0\)</span><br><span class="math inline">\(- ea_{1} v_{2} + ea_{1} v_{7} + v_{15} - v_{21} = 0\)</span><br><span class="math inline">\(- I_{V2} h_{1} + v_{4} = 0\)</span><br><span class="math inline">\(- I_{L1} L_{1} s - I_{L2} M_{1} s + v_{16} - v_{23} = 0\)</span><br><span class="math inline">\(- I_{L1} M_{1} s - I_{L2} L_{2} s + v_{25} - v_{9} = 0\)</span><br><span class="math inline">\(- I_{L3} L_{3} s - I_{L4} M_{2} s - v_{21} + v_{22} = 0\)</span><br><span class="math inline">\(- I_{L3} M_{2} s - I_{L4} L_{4} s - v_{11} + v_{17} = 0\)</span><br><span class="math inline">\(- I_{L5} L_{5} s - v_{7} = 0\)</span><br><span class="math inline">\(- I_{L6} L_{6} s - v_{2} + v_{9} = 0\)</span><br><span class="math inline">\(I_{F2} - I_{V2} f_{2} = 0\)</span><br><span class="math inline">\(- ea_{2} v_{10} + ea_{2} v_{9} + v_{17} - v_{26} = 0\)</span><br><span class="math inline">\(- I_{V2} h_{2} - v_{26} + v_{27} = 0\)</span><br><span class="math inline">\(v_{29} = 0\)</span><br><span class="math inline">\(v_{31} = 0\)</span><br></p>
 </div>
 </div>
-<div id="cell-9" class="cell" data-execution_count="47">
+<div id="cell-9" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'There are </span><span class="sc">{:d}</span><span class="st"> network equations for this circuit generated by MNA'</span>.<span class="bu">format</span>(<span class="bu">len</span>(X)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>There are 54 network equations for this circuit generated by MNA</code></pre>
@@ -792,7 +792,7 @@ K2 L3 L4 0.2</code></pre>
 </div>
 <section id="netlist-statistics" class="level3" data-number="37.2.1">
 <h3 data-number="37.2.1" class="anchored" data-anchor-id="netlist-statistics"><span class="header-section-number">37.2.1</span> Netlist statistics</h3>
-<div id="cell-11" class="cell" data-execution_count="48">
+<div id="cell-11" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(report)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net list report
@@ -801,6 +801,8 @@ number of branches: 59
 number of nodes: 32
 number of unknown currents: 22
 number of RLC (passive components): 39
+number of resistors: 31
+number of capacitors: 2
 number of inductors: 6
 number of independent voltage sources: 8
 number of independent current sources: 4
@@ -816,36 +818,36 @@ number of K - Coupled inductors: 2
 </section>
 <section id="connectivity-matrix" class="level3" data-number="37.2.2">
 <h3 data-number="37.2.2" class="anchored" data-anchor-id="connectivity-matrix"><span class="header-section-number">37.2.2</span> Connectivity Matrix</h3>
-<div id="cell-13" class="cell" data-execution_count="49">
+<div id="cell-13" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>A</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="49">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="21">
 <p><span class="math inline">\(\displaystyle \left[\begin{array}{cccccccccccccccccccccccccccccccccccccccccccccccccccccc}\frac{1}{R_{2}} + \frac{1}{R_{12}} &amp; - \frac{1}{R_{12}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{2}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\- \frac{1}{R_{12}} &amp; \frac{1}{R_{6}} + \frac{1}{R_{12}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; \frac{1}{R_{4}} + \frac{1}{R_{16}} &amp; - \frac{1}{R_{4}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; - \frac{1}{R_{4}} &amp; \frac{1}{R_{4}} + \frac{1}{R_{23}} &amp; - \frac{1}{R_{23}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; g_{1} &amp; - g_{1} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{23}} &amp; \frac{1}{R_{7}} + \frac{1}{R_{23}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{7}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{18}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{18}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\- \frac{1}{R_{2}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{31}} + \frac{1}{R_{2}} + \frac{1}{R_{11}} + \frac{1}{R_{1}} &amp; - \frac{1}{R_{11}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{1}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{31}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{11}} &amp; \frac{1}{R_{14}} + \frac{1}{R_{11}} &amp; - \frac{1}{R_{14}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{14}} &amp; \frac{1}{R_{8}} + \frac{1}{R_{14}} &amp; - \frac{1}{R_{8}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{8}} &amp; C_{2} s + \frac{1}{R_{8}} &amp; - C_{2} s - g_{1} &amp; g_{1} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{7}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - C_{2} s &amp; C_{2} s + \frac{1}{R_{7}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{18}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{28}} + \frac{1}{R_{22}} + \frac{1}{R_{18}} + \frac{1}{R_{17}} &amp; - \frac{1}{R_{22}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{17}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{28}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{22}} &amp; \frac{1}{R_{24}} + \frac{1}{R_{22}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{24}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{13}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; - g_{2} &amp; 0 &amp; 0 &amp; - \frac{1}{R_{1}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{9}} + \frac{1}{R_{1}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{9}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; C_{1} s + \frac{1}{R_{21}} &amp; - \frac{1}{R_{21}} &amp; 0 &amp; 0 &amp; 0 &amp; - C_{1} s &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{17}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{21}} &amp; \frac{1}{R_{21}} + \frac{1}{R_{20}} + \frac{1}{R_{19}} + \frac{1}{R_{17}} &amp; - \frac{1}{R_{20}} &amp; 0 &amp; 0 &amp; - \frac{1}{R_{19}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{24}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{20}} &amp; \frac{1}{R_{24}} + \frac{1}{R_{20}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{30}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{30}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{9}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{9}} + \frac{1}{R_{10}} &amp; - \frac{1}{R_{10}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - C_{1} s &amp; - \frac{1}{R_{19}} &amp; 0 &amp; 0 &amp; - \frac{1}{R_{10}} &amp; C_{1} s + \frac{1}{R_{25}} + \frac{1}{R_{19}} + \frac{1}{R_{15}} + \frac{1}{R_{10}} &amp; - \frac{1}{R_{15}} &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{25}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{15}} &amp; \frac{1}{R_{29}} + \frac{1}{R_{15}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{29}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{3}} &amp; - \frac{1}{R_{3}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{3}} &amp; \frac{1}{R_{3}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; -1 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 1 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; g_{2} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{25}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{5}} + \frac{1}{R_{25}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{30}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{30}} + \frac{1}{R_{27}} &amp; - \frac{1}{R_{27}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{28}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{27}} &amp; \frac{1}{R_{28}} + \frac{1}{R_{27}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{31}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{1}{R_{31}} + \frac{1}{R_{26}} &amp; - \frac{1}{R_{26}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{29}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{1}{R_{26}} &amp; \frac{1}{R_{29}} + \frac{1}{R_{26}} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - f_{1} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; - ea_{1} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; ea_{1} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - h_{1} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - L_{1} s &amp; - M_{1} s &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - M_{1} s &amp; - L_{2} s &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - L_{3} s &amp; - M_{2} s &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - M_{2} s &amp; - L_{4} s &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - L_{5} s &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - L_{6} s &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - f_{2} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; ea_{2} &amp; - ea_{2} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; - h_{2} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\end{array}\right]\)</span></p>
 </div>
 </div>
 </section>
 <section id="unknown-voltages-and-currents" class="level3" data-number="37.2.3">
 <h3 data-number="37.2.3" class="anchored" data-anchor-id="unknown-voltages-and-currents"><span class="header-section-number">37.2.3</span> Unknown voltages and currents</h3>
-<div id="cell-15" class="cell" data-execution_count="50">
+<div id="cell-15" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>X</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="50">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="22">
 <p><span class="math inline">\(\displaystyle \left[ v_{1}, \  v_{2}, \  v_{3}, \  v_{4}, \  v_{5}, \  v_{6}, \  v_{7}, \  v_{8}, \  v_{9}, \  v_{10}, \  v_{11}, \  v_{12}, \  v_{13}, \  v_{14}, \  v_{15}, \  v_{16}, \  v_{17}, \  v_{18}, \  v_{19}, \  v_{20}, \  v_{21}, \  v_{22}, \  v_{23}, \  v_{24}, \  v_{25}, \  v_{26}, \  v_{27}, \  v_{28}, \  v_{29}, \  v_{30}, \  v_{31}, \  v_{32}, \  I_{V1}, \  I_{V2}, \  I_{V3}, \  I_{V4}, \  I_{V5}, \  I_{V6}, \  I_{V7}, \  I_{V8}, \  I_{F1}, \  I_{Ea1}, \  I_{H1}, \  I_{L1}, \  I_{L2}, \  I_{L3}, \  I_{L4}, \  I_{L5}, \  I_{L6}, \  I_{F2}, \  I_{Ea2}, \  I_{H2}, \  I_{O1}, \  I_{O2}\right]\)</span></p>
 </div>
 </div>
 </section>
 <section id="known-voltages-and-currents" class="level3" data-number="37.2.4">
 <h3 data-number="37.2.4" class="anchored" data-anchor-id="known-voltages-and-currents"><span class="header-section-number">37.2.4</span> Known voltages and currents</h3>
-<div id="cell-17" class="cell" data-execution_count="51">
+<div id="cell-17" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>Z</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="51">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="23">
 <p><span class="math inline">\(\displaystyle \left[ 0, \  - I_{2}, \  I_{2}, \  0, \  - I_{1}, \  0, \  0, \  0, \  I_{3}, \  0, \  0, \  - I_{4}, \  0, \  0, \  0, \  - I_{3}, \  0, \  I_{4}, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  V_{1}, \  V_{2}, \  V_{3}, \  V_{4}, \  V_{5}, \  V_{6}, \  V_{7}, \  V_{8}, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0, \  0\right]\)</span></p>
 </div>
 </div>
 </section>
 <section id="network-dataframe" class="level3" data-number="37.2.5">
 <h3 data-number="37.2.5" class="anchored" data-anchor-id="network-dataframe"><span class="header-section-number">37.2.5</span> Network dataframe</h3>
-<div id="cell-19" class="cell" data-execution_count="52">
+<div id="cell-19" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>network_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="52">
+<div class="cell-output cell-output-display" data-execution_count="24">
 <div>
 
 
@@ -1019,9 +1021,9 @@ number of K - Coupled inductors: 2
 </section>
 <section id="unknown-current-dataframe" class="level3" data-number="37.2.6">
 <h3 data-number="37.2.6" class="anchored" data-anchor-id="unknown-current-dataframe"><span class="header-section-number">37.2.6</span> Unknown current dataframe</h3>
-<div id="cell-21" class="cell" data-execution_count="53">
+<div id="cell-21" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>i_unk_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="53">
+<div class="cell-output cell-output-display" data-execution_count="25">
 <div>
 
 
@@ -1176,7 +1178,7 @@ number of K - Coupled inductors: 2
 </section>
 <section id="build-the-network-equations" class="level3" data-number="37.2.7">
 <h3 data-number="37.2.7" class="anchored" data-anchor-id="build-the-network-equations"><span class="header-section-number">37.2.7</span> Build the network equations</h3>
-<div id="cell-23" class="cell" data-execution_count="54">
+<div id="cell-23" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> Matrix(X)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> Matrix(Z)</span>
@@ -1184,10 +1186,10 @@ number of K - Coupled inductors: 2
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>NE_sym <span class="op">=</span> Eq(A<span class="op">*</span>X,Z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Turn the free symbols into SymPy variables.</p>
-<div id="cell-25" class="cell" data-execution_count="55">
+<div id="cell-25" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>var(<span class="bu">str</span>(NE_sym.free_symbols).replace(<span class="st">'{'</span>,<span class="st">''</span>).replace(<span class="st">'}'</span>,<span class="st">''</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="55">
-<p><span class="math inline">\(\displaystyle \left( ea_{1}, \  v_{19}, \  R_{8}, \  I_{Ea2}, \  R_{14}, \  R_{3}, \  R_{15}, \  g_{2}, \  v_{27}, \  I_{V8}, \  V_{5}, \  V_{8}, \  h_{2}, \  V_{6}, \  I_{V7}, \  v_{32}, \  R_{31}, \  I_{H2}, \  v_{25}, \  R_{1}, \  v_{5}, \  M_{1}, \  I_{V1}, \  R_{19}, \  I_{1}, \  I_{V5}, \  I_{L1}, \  I_{L4}, \  v_{7}, \  R_{18}, \  R_{16}, \  R_{25}, \  v_{20}, \  v_{8}, \  R_{4}, \  s, \  v_{28}, \  v_{22}, \  v_{14}, \  C_{2}, \  ea_{2}, \  v_{24}, \  v_{16}, \  I_{O1}, \  v_{4}, \  f_{1}, \  h_{1}, \  v_{3}, \  v_{10}, \  V_{1}, \  R_{9}, \  R_{12}, \  I_{4}, \  I_{L3}, \  R_{20}, \  v_{26}, \  v_{11}, \  R_{23}, \  I_{L6}, \  v_{31}, \  v_{9}, \  g_{1}, \  I_{3}, \  V_{3}, \  I_{V3}, \  V_{4}, \  I_{V2}, \  v_{23}, \  R_{22}, \  L_{1}, \  R_{10}, \  v_{1}, \  I_{V4}, \  R_{6}, \  v_{13}, \  R_{21}, \  L_{2}, \  I_{L2}, \  L_{4}, \  v_{6}, \  I_{F2}, \  v_{17}, \  L_{6}, \  R_{30}, \  R_{2}, \  R_{28}, \  L_{5}, \  v_{12}, \  v_{18}, \  R_{29}, \  I_{Ea1}, \  C_{1}, \  R_{17}, \  L_{3}, \  R_{27}, \  R_{26}, \  V_{2}, \  v_{21}, \  I_{L5}, \  v_{2}, \  V_{7}, \  R_{5}, \  v_{29}, \  f_{2}, \  I_{2}, \  I_{F1}, \  R_{13}, \  v_{15}, \  R_{24}, \  v_{30}, \  I_{O2}, \  M_{2}, \  I_{H1}, \  R_{7}, \  R_{11}, \  I_{V6}\right)\)</span></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="27">
+<p><span class="math inline">\(\displaystyle \left( V_{4}, \  R_{23}, \  R_{4}, \  V_{8}, \  R_{21}, \  v_{7}, \  v_{24}, \  R_{30}, \  I_{V6}, \  v_{9}, \  I_{O1}, \  v_{5}, \  I_{L6}, \  v_{19}, \  M_{1}, \  I_{V2}, \  f_{2}, \  v_{29}, \  R_{6}, \  I_{Ea2}, \  R_{10}, \  v_{20}, \  v_{22}, \  v_{30}, \  V_{1}, \  R_{13}, \  I_{V7}, \  R_{14}, \  L_{2}, \  R_{2}, \  L_{3}, \  I_{F2}, \  V_{6}, \  v_{25}, \  v_{11}, \  L_{1}, \  I_{V4}, \  L_{5}, \  V_{5}, \  g_{2}, \  I_{2}, \  R_{9}, \  R_{28}, \  I_{H2}, \  f_{1}, \  v_{14}, \  R_{5}, \  R_{26}, \  R_{17}, \  I_{4}, \  v_{18}, \  R_{12}, \  ea_{1}, \  M_{2}, \  R_{19}, \  R_{25}, \  v_{8}, \  v_{2}, \  C_{1}, \  R_{3}, \  v_{21}, \  I_{L2}, \  I_{H1}, \  I_{V3}, \  g_{1}, \  R_{8}, \  I_{L1}, \  I_{V8}, \  R_{1}, \  L_{4}, \  I_{L5}, \  L_{6}, \  v_{6}, \  v_{23}, \  I_{O2}, \  R_{31}, \  V_{2}, \  I_{Ea1}, \  v_{4}, \  I_{V1}, \  v_{12}, \  v_{1}, \  v_{16}, \  v_{15}, \  R_{18}, \  I_{F1}, \  v_{10}, \  s, \  v_{13}, \  R_{22}, \  I_{L3}, \  R_{15}, \  v_{31}, \  h_{1}, \  h_{2}, \  R_{29}, \  R_{24}, \  v_{27}, \  v_{26}, \  R_{20}, \  V_{7}, \  I_{L4}, \  I_{1}, \  C_{2}, \  v_{17}, \  v_{32}, \  R_{16}, \  R_{7}, \  v_{28}, \  V_{3}, \  I_{V5}, \  ea_{2}, \  I_{3}, \  R_{27}, \  v_{3}, \  R_{11}\right)\)</span></p>
 </div>
 </div>
 </section>
@@ -1195,11 +1197,12 @@ number of K - Coupled inductors: 2
 <section id="symbolic-solution" class="level2" data-number="37.3">
 <h2 data-number="37.3" class="anchored" data-anchor-id="symbolic-solution"><span class="header-section-number">37.3</span> Symbolic solution</h2>
 <p>The symbolic solution was taking longer than a couple of minutes on my i3-8130U CPU @ 2.20GHz, so I interruped the kernel and commended the code.</p>
-<div id="cell-27" class="cell" data-execution_count="56">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">#U_sym = solve(NE_sym,X)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-27" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">#%%time</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#U_sym = solve(NE_sym,X)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Display the symbolic solution</p>
-<div id="cell-29" class="cell" data-execution_count="57">
+<p>Displaying the symbolic solution has been commented out.</p>
+<div id="cell-29" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">#temp = ''</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#for i in U_sym.keys():</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#    temp += '${:s} = {:s}$&lt;br&gt;'.format(latex(i),latex(U_sym[i]))</span></span>
@@ -1209,7 +1212,7 @@ number of K - Coupled inductors: 2
 </section>
 <section id="construct-a-dictionary-of-element-values" class="level2" data-number="37.4">
 <h2 data-number="37.4" class="anchored" data-anchor-id="construct-a-dictionary-of-element-values"><span class="header-section-number">37.4</span> Construct a dictionary of element values</h2>
-<div id="cell-31" class="cell" data-execution_count="58">
+<div id="cell-31" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>element_values <span class="op">=</span> SymMNA.get_part_values(network_df)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># display the component values</span></span>
@@ -1290,7 +1293,7 @@ K2 L3 L4 0.2</p>
 <p>The coupling constant and the <a href="https://en.wikipedia.org/wiki/Inductance#Mutual_inductance">mutual inductance</a> are related by the equation:</p>
 <p><span class="math inline">\(k = \frac {M}{\sqrt{L_1 \times L_2}}\)</span></p>
 <p>Where k is the coupling coefficient and in spice the value of k can be from -1 to +1 to account for a a negative phase relation. Phase dots are drawn on the schematic to indicate the relative direction of the windings. In LTspice the phase dots are associated with the negative terminal of the winding.</p>
-<div id="cell-33" class="cell" data-execution_count="59">
+<div id="cell-33" class="cell" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>K1, K2 <span class="op">=</span> symbols(<span class="st">'K1 K2'</span>)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate the coupling constant from the mutual inductance</span></span>
@@ -1308,28 +1311,28 @@ mutual inductance, M2 = 0.632455532</code></pre>
 </section>
 <section id="dc-operating-point" class="level2" data-number="37.5">
 <h2 data-number="37.5" class="anchored" data-anchor-id="dc-operating-point"><span class="header-section-number">37.5</span> DC operating point</h2>
-<div id="cell-35" class="cell" data-execution_count="60">
+<div id="cell-35" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>NE_dc <span class="op">=</span> NE.subs({s:<span class="dv">0</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the equations with numeric values.</p>
-<div id="cell-37" class="cell" data-execution_count="61">
+<div id="cell-37" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE_dc.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_dc.rhs[i]),latex(NE_dc.lhs[i]))</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="61">
-<p><span class="math inline">\(0 = I_{V2} + 1.0 v_{1} - 0.5 v_{2} - 0.5 v_{8}\)</span><br><span class="math inline">\(-1.0 = - I_{L6} - 0.5 v_{1} + 0.7 v_{2}\)</span><br><span class="math inline">\(1.0 = - I_{V3} + 0.5 v_{3} - 0.333333333333333 v_{4}\)</span><br><span class="math inline">\(0 = I_{H1} + 2.0 v_{12} - 2.0 v_{13} - 0.333333333333333 v_{3} + 1.33333333333333 v_{4} - 1.0 v_{5}\)</span><br><span class="math inline">\(-3.0 = - 0.1 v_{12} - 1.0 v_{4} + 1.1 v_{5}\)</span><br><span class="math inline">\(0 = - I_{V8} - 0.5 v_{13} + 0.5 v_{6}\)</span><br><span class="math inline">\(0 = - I_{F1} - I_{L5}\)</span><br><span class="math inline">\(0 = - 0.5 v_{1} - 0.2 v_{16} - 0.0001 v_{31} + 0.9501 v_{8} - 0.25 v_{9}\)</span><br><span class="math inline">\(2.0 = - I_{L2} + I_{L6} - 0.1 v_{10} - 0.25 v_{8} + 0.35 v_{9}\)</span><br><span class="math inline">\(0 = I_{V3} + I_{V4} + 0.225 v_{10} - 0.125 v_{11} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.125 v_{10} + 0.125 v_{11} - 2.0 v_{12} + 2.0 v_{13}\)</span><br><span class="math inline">\(-2.0 = 0.1 v_{12} - 0.1 v_{5}\)</span><br><span class="math inline">\(0 = 1.53333333333333 v_{13} - 0.333333333333333 v_{14} - 0.2 v_{19} - 0.5 v_{30} - 0.5 v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 0.333333333333333 v_{13} + 0.666666666666667 v_{14} - 0.333333333333333 v_{20}\)</span><br><span class="math inline">\(0 = I_{Ea1} + 0.2 v_{15}\)</span><br><span class="math inline">\(-2.0 = I_{L1} + 0.533333333333333 v_{16} - 0.333333333333333 v_{22} - 2.0 v_{5} - 0.2 v_{8}\)</span><br><span class="math inline">\(0 = I_{Ea2} + I_{L4}\)</span><br><span class="math inline">\(2.0 = 0.333333333333333 v_{18} - 0.333333333333333 v_{19}\)</span><br><span class="math inline">\(0 = - 0.2 v_{13} - 0.333333333333333 v_{18} + 0.876190476190476 v_{19} - 0.2 v_{20} - 0.142857142857143 v_{23}\)</span><br><span class="math inline">\(0 = - I_{V4} + I_{V5} - 0.333333333333333 v_{14} - 0.2 v_{19} + 0.533333333333333 v_{20}\)</span><br><span class="math inline">\(0 = - I_{Ea1} - I_{L3} + 5.0 \cdot 10^{-5} v_{21} - 5.0 \cdot 10^{-5} v_{29}\)</span><br><span class="math inline">\(0 = I_{L3} + I_{V1} - 0.333333333333333 v_{16} + 0.444444444444444 v_{22} - 0.111111111111111 v_{23}\)</span><br><span class="math inline">\(0 = - I_{L1} + I_{V6} - 0.142857142857143 v_{19} - 0.111111111111111 v_{22} + 0.553968253968254 v_{23} - 0.2 v_{24} - 0.1 v_{28}\)</span><br><span class="math inline">\(0 = I_{V7} - 0.2 v_{23} + 0.4 v_{24} - 0.2 v_{32}\)</span><br><span class="math inline">\(0 = I_{L2} - I_{V7} + 0.1 v_{25} - 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{Ea2} - I_{H2} - 0.1 v_{25} + 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{F2} + I_{H2} - I_{V6}\)</span><br><span class="math inline">\(0 = - I_{V5} - 0.1 v_{23} + 0.433333333333333 v_{28} + 2.0 v_{5}\)</span><br><span class="math inline">\(0 = - 5.0 \cdot 10^{-5} v_{21} + 0.00015 v_{29} - 0.0001 v_{30}\)</span><br><span class="math inline">\(0 = I_{O1} - 0.5 v_{13} - 0.0001 v_{29} + 0.5001 v_{30}\)</span><br><span class="math inline">\(0 = 0.00015 v_{31} - 5.0 \cdot 10^{-5} v_{32} - 0.0001 v_{8}\)</span><br><span class="math inline">\(0 = I_{O2} - 0.2 v_{24} - 5.0 \cdot 10^{-5} v_{31} + 0.20005 v_{32}\)</span><br><span class="math inline">\(10.0 = v_{22}\)</span><br><span class="math inline">\(2.0 = v_{1}\)</span><br><span class="math inline">\(3.0 = v_{10} - v_{3}\)</span><br><span class="math inline">\(5.0 = v_{10} - v_{20}\)</span><br><span class="math inline">\(0 = v_{20} - v_{28}\)</span><br><span class="math inline">\(0 = v_{23} - v_{27}\)</span><br><span class="math inline">\(0 = v_{24} - v_{25}\)</span><br><span class="math inline">\(0 = - v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = v_{15} - 2.0 v_{2} - v_{21} + 2.0 v_{7}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} + v_{4}\)</span><br><span class="math inline">\(0 = v_{16} - v_{23}\)</span><br><span class="math inline">\(0 = v_{25} - v_{9}\)</span><br><span class="math inline">\(0 = - v_{21} + v_{22}\)</span><br><span class="math inline">\(0 = - v_{11} + v_{17}\)</span><br><span class="math inline">\(0 = - v_{7}\)</span><br><span class="math inline">\(0 = - v_{2} + v_{9}\)</span><br><span class="math inline">\(0 = I_{F2} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = - 2.0 v_{10} + v_{17} - v_{26} + 2.0 v_{9}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} - v_{26} + v_{27}\)</span><br><span class="math inline">\(0 = v_{29}\)</span><br><span class="math inline">\(0 = v_{31}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="33">
+<p><span class="math inline">\(0 = I_{V2} + 1.0 v_{1} - 0.5 v_{2} - 0.5 v_{8}\)</span><br><span class="math inline">\(-1.0 = - I_{L6} - 0.5 v_{1} + 0.7 v_{2}\)</span><br><span class="math inline">\(1.0 = - I_{V3} + 0.5 v_{3} - 0.333333333333333 v_{4}\)</span><br><span class="math inline">\(0 = I_{H1} + 2.0 v_{12} - 2.0 v_{13} - 0.333333333333333 v_{3} + 1.33333333333333 v_{4} - 1.0 v_{5}\)</span><br><span class="math inline">\(-3.0 = - 0.1 v_{12} - 1.0 v_{4} + 1.1 v_{5}\)</span><br><span class="math inline">\(0 = - I_{V8} - 0.5 v_{13} + 0.5 v_{6}\)</span><br><span class="math inline">\(0 = - I_{F1} - I_{L5}\)</span><br><span class="math inline">\(0 = - 0.5 v_{1} - 0.2 v_{16} - 0.0001 v_{31} + 0.9501 v_{8} - 0.25 v_{9}\)</span><br><span class="math inline">\(2.0 = - I_{L2} + I_{L6} - 0.1 v_{10} - 0.25 v_{8} + 0.35 v_{9}\)</span><br><span class="math inline">\(0 = I_{V3} + I_{V4} + 0.225 v_{10} - 0.125 v_{11} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.125 v_{10} + 0.125 v_{11} - 2.0 v_{12} + 2.0 v_{13}\)</span><br><span class="math inline">\(-2.0 = 0.1 v_{12} - 0.1 v_{5}\)</span><br><span class="math inline">\(0 = 1.53333333333333 v_{13} - 0.333333333333333 v_{14} - 0.2 v_{19} - 0.5 v_{30} - 0.5 v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 0.333333333333333 v_{13} + 0.666666666666667 v_{14} - 0.333333333333333 v_{20}\)</span><br><span class="math inline">\(0 = I_{Ea1} + 0.2 v_{15}\)</span><br><span class="math inline">\(-2.0 = I_{L1} + 0.533333333333333 v_{16} - 0.333333333333333 v_{22} - 2.0 v_{5} - 0.2 v_{8}\)</span><br><span class="math inline">\(0 = I_{Ea2} + I_{L4}\)</span><br><span class="math inline">\(2.0 = 0.333333333333333 v_{18} - 0.333333333333333 v_{19}\)</span><br><span class="math inline">\(0 = - 0.2 v_{13} - 0.333333333333333 v_{18} + 0.876190476190476 v_{19} - 0.2 v_{20} - 0.142857142857143 v_{23}\)</span><br><span class="math inline">\(0 = - I_{V4} + I_{V5} - 0.333333333333333 v_{14} - 0.2 v_{19} + 0.533333333333333 v_{20}\)</span><br><span class="math inline">\(0 = - I_{Ea1} - I_{L3} + 5.0 \cdot 10^{-5} v_{21} - 5.0 \cdot 10^{-5} v_{29}\)</span><br><span class="math inline">\(0 = I_{L3} + I_{V1} - 0.333333333333333 v_{16} + 0.444444444444444 v_{22} - 0.111111111111111 v_{23}\)</span><br><span class="math inline">\(0 = - I_{L1} + I_{V6} - 0.142857142857143 v_{19} - 0.111111111111111 v_{22} + 0.553968253968254 v_{23} - 0.2 v_{24} - 0.1 v_{28}\)</span><br><span class="math inline">\(0 = I_{V7} - 0.2 v_{23} + 0.4 v_{24} - 0.2 v_{32}\)</span><br><span class="math inline">\(0 = I_{L2} - I_{V7} + 0.1 v_{25} - 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{Ea2} - I_{H2} - 0.1 v_{25} + 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{F2} + I_{H2} - I_{V6}\)</span><br><span class="math inline">\(0 = - I_{V5} - 0.1 v_{23} + 0.433333333333333 v_{28} + 2.0 v_{5}\)</span><br><span class="math inline">\(0 = - 5.0 \cdot 10^{-5} v_{21} + 0.00015 v_{29} - 0.0001 v_{30}\)</span><br><span class="math inline">\(0 = I_{O1} - 0.5 v_{13} - 0.0001 v_{29} + 0.5001 v_{30}\)</span><br><span class="math inline">\(0 = 0.00015 v_{31} - 5.0 \cdot 10^{-5} v_{32} - 0.0001 v_{8}\)</span><br><span class="math inline">\(0 = I_{O2} - 0.2 v_{24} - 5.0 \cdot 10^{-5} v_{31} + 0.20005 v_{32}\)</span><br><span class="math inline">\(10.0 = v_{22}\)</span><br><span class="math inline">\(2.0 = v_{1}\)</span><br><span class="math inline">\(3.0 = v_{10} - v_{3}\)</span><br><span class="math inline">\(5.0 = v_{10} - v_{20}\)</span><br><span class="math inline">\(0.0 = v_{20} - v_{28}\)</span><br><span class="math inline">\(0.0 = v_{23} - v_{27}\)</span><br><span class="math inline">\(0.0 = v_{24} - v_{25}\)</span><br><span class="math inline">\(0.0 = - v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = v_{15} - 2.0 v_{2} - v_{21} + 2.0 v_{7}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} + v_{4}\)</span><br><span class="math inline">\(0 = v_{16} - v_{23}\)</span><br><span class="math inline">\(0 = v_{25} - v_{9}\)</span><br><span class="math inline">\(0 = - v_{21} + v_{22}\)</span><br><span class="math inline">\(0 = - v_{11} + v_{17}\)</span><br><span class="math inline">\(0 = - v_{7}\)</span><br><span class="math inline">\(0 = - v_{2} + v_{9}\)</span><br><span class="math inline">\(0 = I_{F2} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = - 2.0 v_{10} + v_{17} - v_{26} + 2.0 v_{9}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} - v_{26} + v_{27}\)</span><br><span class="math inline">\(0 = v_{29}\)</span><br><span class="math inline">\(0 = v_{31}\)</span><br></p>
 </div>
 </div>
 <p>Solve for voltages and currents.</p>
-<div id="cell-39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="62">
+<div id="cell-39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>U_dc <span class="op">=</span> solve(NE_dc,X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the numerical solution</p>
 <p>Six significant digits are displayed so that results can be compared to LTSpice.</p>
-<div id="cell-42" class="cell" data-execution_count="63">
+<div id="cell-42" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>]</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>table_row <span class="op">=</span> []</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1340,15 +1343,29 @@ mutual inductance, M2 = 0.632455532</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>unknown           mag
 ---------  ----------
+I_Ea1       -4.195194
+I_Ea2       -0.492160
+I_F1        11.559841
+I_F2        11.559841
+I_H1       -14.423214
+I_H2         1.808023
+I_L1         8.834498
+I_L2         2.289200
+I_L3         4.195694
+I_L4         0.492160
+I_L5       -11.559841
+I_L6         3.841590
+I_O1        -1.119793
+I_O2         5.127347
+I_V1         7.353804
+I_V2         5.779921
+I_V3       -13.503818
+I_V4        14.750251
+I_V5        14.386843
+I_V6        -9.751819
+I_V7         0.973338
+I_V8         3.620293
 v1           2.000000
-v2           5.487985
-v3         -13.447794
-v4          17.339762
-v5          12.339762
-v6           0.000000
-v7           0.000000
-v8          10.071856
-v9           5.487985
 v10        -10.447794
 v11        -13.224949
 v12         -7.660238
@@ -1359,6 +1376,7 @@ v16         35.986371
 v17        -13.224949
 v18         10.795432
 v19          4.795432
+v2           5.487985
 v20        -15.447794
 v21         10.000000
 v22         10.000000
@@ -1369,31 +1387,16 @@ v26         18.646609
 v27         35.986371
 v28        -15.447794
 v29          0.000000
+v3         -13.447794
 v30         -5.000000
 v31          0.000000
 v32        -20.143712
-I_V1         7.353804
-I_V2         5.779921
-I_V3       -13.503818
-I_V4        14.750251
-I_V5        14.386843
-I_V6        -9.751819
-I_V7         0.973338
-I_V8         3.620293
-I_F1        11.559841
-I_Ea1       -4.195194
-I_H1       -14.423214
-I_L1         8.834498
-I_L2         2.289200
-I_L3         4.195694
-I_L4         0.492160
-I_L5       -11.559841
-I_L6         3.841590
-I_F2        11.559841
-I_Ea2       -0.492160
-I_H2         1.808023
-I_O1        -1.119793
-I_O2         5.127347</code></pre>
+v4          17.339762
+v5          12.339762
+v6           0.000000
+v7           0.000000
+v8          10.071856
+v9           5.487985</code></pre>
 </div>
 </div>
 <p>The node voltages and current through the sources are solved for. The Sympy generated solution matches the LTSpice results:</p>
@@ -1497,7 +1500,7 @@ Ix(u2:3):    5.12716     subckt_current</code></pre>
 <h3 data-number="37.5.1" class="anchored" data-anchor-id="ac-analysis"><span class="header-section-number">37.5.1</span> AC analysis</h3>
 <p>Solve equations for <span class="math inline">\(\omega\)</span> equal to 1 radian per second, s = 1j. V1 is the AC source, magnitude of 10</p>
 <p>V2, V3, V4, I1, I2, I3, I4 are DC sources and are set to zero for AC analysis.</p>
-<div id="cell-45" class="cell" data-execution_count="64">
+<div id="cell-45" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>element_values[V2] <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>element_values[V3] <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>element_values[V4] <span class="op">=</span> <span class="dv">0</span></span>
@@ -1510,23 +1513,23 @@ Ix(u2:3):    5.12716     subckt_current</code></pre>
 <span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>NE_w1 <span class="op">=</span> NE.subs({s:<span class="ot">1j</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the equations with numeric values.</p>
-<div id="cell-47" class="cell" data-execution_count="65">
+<div id="cell-47" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE_w1.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_w1.rhs[i]),latex(NE_w1.lhs[i]))</span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="65">
-<p><span class="math inline">\(0 = I_{V2} + 1.0 v_{1} - 0.5 v_{2} - 0.5 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L6} - 0.5 v_{1} + 0.7 v_{2}\)</span><br><span class="math inline">\(0 = - I_{V3} + 0.5 v_{3} - 0.333333333333333 v_{4}\)</span><br><span class="math inline">\(0 = I_{H1} + 2.0 v_{12} - 2.0 v_{13} - 0.333333333333333 v_{3} + 1.33333333333333 v_{4} - 1.0 v_{5}\)</span><br><span class="math inline">\(0 = - 0.1 v_{12} - 1.0 v_{4} + 1.1 v_{5}\)</span><br><span class="math inline">\(0 = - I_{V8} - 0.5 v_{13} + 0.5 v_{6}\)</span><br><span class="math inline">\(0 = - I_{F1} - I_{L5}\)</span><br><span class="math inline">\(0 = - 0.5 v_{1} - 0.2 v_{16} - 0.0001 v_{31} + 0.9501 v_{8} - 0.25 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L2} + I_{L6} - 0.1 v_{10} - 0.25 v_{8} + 0.35 v_{9}\)</span><br><span class="math inline">\(0 = I_{V3} + I_{V4} + 0.225 v_{10} - 0.125 v_{11} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.125 v_{10} + v_{11} \cdot \left(0.125 + 2.0 i\right) + v_{12} \left(-2.0 - 2.0 i\right) + 2.0 v_{13}\)</span><br><span class="math inline">\(0 = - 2.0 i v_{11} + v_{12} \cdot \left(0.1 + 2.0 i\right) - 0.1 v_{5}\)</span><br><span class="math inline">\(0 = 1.53333333333333 v_{13} - 0.333333333333333 v_{14} - 0.2 v_{19} - 0.5 v_{30} - 0.5 v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 0.333333333333333 v_{13} + 0.666666666666667 v_{14} - 0.333333333333333 v_{20}\)</span><br><span class="math inline">\(0 = I_{Ea1} + 0.2 v_{15}\)</span><br><span class="math inline">\(0 = I_{L1} + 0.533333333333333 v_{16} - 0.333333333333333 v_{22} - 2.0 v_{5} - 0.2 v_{8}\)</span><br><span class="math inline">\(0 = I_{Ea2} + I_{L4}\)</span><br><span class="math inline">\(0 = v_{18} \cdot \left(0.333333333333333 + 2.0 i\right) - 0.333333333333333 v_{19} - 2.0 i v_{23}\)</span><br><span class="math inline">\(0 = - 0.2 v_{13} - 0.333333333333333 v_{18} + 0.876190476190476 v_{19} - 0.2 v_{20} - 0.142857142857143 v_{23}\)</span><br><span class="math inline">\(0 = - I_{V4} + I_{V5} - 0.333333333333333 v_{14} - 0.2 v_{19} + 0.533333333333333 v_{20}\)</span><br><span class="math inline">\(0 = - I_{Ea1} - I_{L3} + 5.0 \cdot 10^{-5} v_{21} - 5.0 \cdot 10^{-5} v_{29}\)</span><br><span class="math inline">\(0 = I_{L3} + I_{V1} - 0.333333333333333 v_{16} + 0.444444444444444 v_{22} - 0.111111111111111 v_{23}\)</span><br><span class="math inline">\(0 = - I_{L1} + I_{V6} - 2.0 i v_{18} - 0.142857142857143 v_{19} - 0.111111111111111 v_{22} + v_{23} \cdot \left(0.553968253968254 + 2.0 i\right) - 0.2 v_{24} - 0.1 v_{28}\)</span><br><span class="math inline">\(0 = I_{V7} - 0.2 v_{23} + 0.4 v_{24} - 0.2 v_{32}\)</span><br><span class="math inline">\(0 = I_{L2} - I_{V7} + 0.1 v_{25} - 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{Ea2} - I_{H2} - 0.1 v_{25} + 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{F2} + I_{H2} - I_{V6}\)</span><br><span class="math inline">\(0 = - I_{V5} - 0.1 v_{23} + 0.433333333333333 v_{28} + 2.0 v_{5}\)</span><br><span class="math inline">\(0 = - 5.0 \cdot 10^{-5} v_{21} + 0.00015 v_{29} - 0.0001 v_{30}\)</span><br><span class="math inline">\(0 = I_{O1} - 0.5 v_{13} - 0.0001 v_{29} + 0.5001 v_{30}\)</span><br><span class="math inline">\(0 = 0.00015 v_{31} - 5.0 \cdot 10^{-5} v_{32} - 0.0001 v_{8}\)</span><br><span class="math inline">\(0 = I_{O2} - 0.2 v_{24} - 5.0 \cdot 10^{-5} v_{31} + 0.20005 v_{32}\)</span><br><span class="math inline">\(10.0 = v_{22}\)</span><br><span class="math inline">\(0 = v_{1}\)</span><br><span class="math inline">\(0 = v_{10} - v_{3}\)</span><br><span class="math inline">\(0 = v_{10} - v_{20}\)</span><br><span class="math inline">\(0 = v_{20} - v_{28}\)</span><br><span class="math inline">\(0 = v_{23} - v_{27}\)</span><br><span class="math inline">\(0 = v_{24} - v_{25}\)</span><br><span class="math inline">\(0 = - v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = v_{15} - 2.0 v_{2} - v_{21} + 2.0 v_{7}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} + v_{4}\)</span><br><span class="math inline">\(0 = - 1.0 i I_{L1} - 1.6 i I_{L2} + v_{16} - v_{23}\)</span><br><span class="math inline">\(0 = - 1.6 i I_{L1} - 4.0 i I_{L2} + v_{25} - v_{9}\)</span><br><span class="math inline">\(0 = - 2.0 i I_{L3} - 0.632455532033676 i I_{L4} - v_{21} + v_{22}\)</span><br><span class="math inline">\(0 = - 0.632455532033676 i I_{L3} - 5.0 i I_{L4} - v_{11} + v_{17}\)</span><br><span class="math inline">\(0 = - 1.0 i I_{L5} - v_{7}\)</span><br><span class="math inline">\(0 = - 2.0 i I_{L6} - v_{2} + v_{9}\)</span><br><span class="math inline">\(0 = I_{F2} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = - 2.0 v_{10} + v_{17} - v_{26} + 2.0 v_{9}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} - v_{26} + v_{27}\)</span><br><span class="math inline">\(0 = v_{29}\)</span><br><span class="math inline">\(0 = v_{31}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="37">
+<p><span class="math inline">\(0 = I_{V2} + 1.0 v_{1} - 0.5 v_{2} - 0.5 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L6} - 0.5 v_{1} + 0.7 v_{2}\)</span><br><span class="math inline">\(0 = - I_{V3} + 0.5 v_{3} - 0.333333333333333 v_{4}\)</span><br><span class="math inline">\(0 = I_{H1} + 2.0 v_{12} - 2.0 v_{13} - 0.333333333333333 v_{3} + 1.33333333333333 v_{4} - 1.0 v_{5}\)</span><br><span class="math inline">\(0 = - 0.1 v_{12} - 1.0 v_{4} + 1.1 v_{5}\)</span><br><span class="math inline">\(0 = - I_{V8} - 0.5 v_{13} + 0.5 v_{6}\)</span><br><span class="math inline">\(0 = - I_{F1} - I_{L5}\)</span><br><span class="math inline">\(0 = - 0.5 v_{1} - 0.2 v_{16} - 0.0001 v_{31} + 0.9501 v_{8} - 0.25 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L2} + I_{L6} - 0.1 v_{10} - 0.25 v_{8} + 0.35 v_{9}\)</span><br><span class="math inline">\(0 = I_{V3} + I_{V4} + 0.225 v_{10} - 0.125 v_{11} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.125 v_{10} + v_{11} \left(0.125 + 2.0 i\right) + v_{12} \left(-2.0 - 2.0 i\right) + 2.0 v_{13}\)</span><br><span class="math inline">\(0 = - 2.0 i v_{11} + v_{12} \left(0.1 + 2.0 i\right) - 0.1 v_{5}\)</span><br><span class="math inline">\(0 = 1.53333333333333 v_{13} - 0.333333333333333 v_{14} - 0.2 v_{19} - 0.5 v_{30} - 0.5 v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 0.333333333333333 v_{13} + 0.666666666666667 v_{14} - 0.333333333333333 v_{20}\)</span><br><span class="math inline">\(0 = I_{Ea1} + 0.2 v_{15}\)</span><br><span class="math inline">\(0 = I_{L1} + 0.533333333333333 v_{16} - 0.333333333333333 v_{22} - 2.0 v_{5} - 0.2 v_{8}\)</span><br><span class="math inline">\(0 = I_{Ea2} + I_{L4}\)</span><br><span class="math inline">\(0 = v_{18} \left(0.333333333333333 + 2.0 i\right) - 0.333333333333333 v_{19} - 2.0 i v_{23}\)</span><br><span class="math inline">\(0 = - 0.2 v_{13} - 0.333333333333333 v_{18} + 0.876190476190476 v_{19} - 0.2 v_{20} - 0.142857142857143 v_{23}\)</span><br><span class="math inline">\(0 = - I_{V4} + I_{V5} - 0.333333333333333 v_{14} - 0.2 v_{19} + 0.533333333333333 v_{20}\)</span><br><span class="math inline">\(0 = - I_{Ea1} - I_{L3} + 5.0 \cdot 10^{-5} v_{21} - 5.0 \cdot 10^{-5} v_{29}\)</span><br><span class="math inline">\(0 = I_{L3} + I_{V1} - 0.333333333333333 v_{16} + 0.444444444444444 v_{22} - 0.111111111111111 v_{23}\)</span><br><span class="math inline">\(0 = - I_{L1} + I_{V6} - 2.0 i v_{18} - 0.142857142857143 v_{19} - 0.111111111111111 v_{22} + v_{23} \left(0.553968253968254 + 2.0 i\right) - 0.2 v_{24} - 0.1 v_{28}\)</span><br><span class="math inline">\(0 = I_{V7} - 0.2 v_{23} + 0.4 v_{24} - 0.2 v_{32}\)</span><br><span class="math inline">\(0 = I_{L2} - I_{V7} + 0.1 v_{25} - 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{Ea2} - I_{H2} - 0.1 v_{25} + 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{F2} + I_{H2} - I_{V6}\)</span><br><span class="math inline">\(0 = - I_{V5} - 0.1 v_{23} + 0.433333333333333 v_{28} + 2.0 v_{5}\)</span><br><span class="math inline">\(0 = - 5.0 \cdot 10^{-5} v_{21} + 0.00015 v_{29} - 0.0001 v_{30}\)</span><br><span class="math inline">\(0 = I_{O1} - 0.5 v_{13} - 0.0001 v_{29} + 0.5001 v_{30}\)</span><br><span class="math inline">\(0 = 0.00015 v_{31} - 5.0 \cdot 10^{-5} v_{32} - 0.0001 v_{8}\)</span><br><span class="math inline">\(0 = I_{O2} - 0.2 v_{24} - 5.0 \cdot 10^{-5} v_{31} + 0.20005 v_{32}\)</span><br><span class="math inline">\(10.0 = v_{22}\)</span><br><span class="math inline">\(0 = v_{1}\)</span><br><span class="math inline">\(0 = v_{10} - v_{3}\)</span><br><span class="math inline">\(0 = v_{10} - v_{20}\)</span><br><span class="math inline">\(0.0 = v_{20} - v_{28}\)</span><br><span class="math inline">\(0.0 = v_{23} - v_{27}\)</span><br><span class="math inline">\(0.0 = v_{24} - v_{25}\)</span><br><span class="math inline">\(0.0 = - v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = v_{15} - 2.0 v_{2} - v_{21} + 2.0 v_{7}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} + v_{4}\)</span><br><span class="math inline">\(0 = - 1.0 i I_{L1} - 1.6 i I_{L2} + v_{16} - v_{23}\)</span><br><span class="math inline">\(0 = - 1.6 i I_{L1} - 4.0 i I_{L2} + v_{25} - v_{9}\)</span><br><span class="math inline">\(0 = - 2.0 i I_{L3} - 0.632455532033676 i I_{L4} - v_{21} + v_{22}\)</span><br><span class="math inline">\(0 = - 0.632455532033676 i I_{L3} - 5.0 i I_{L4} - v_{11} + v_{17}\)</span><br><span class="math inline">\(0 = - 1.0 i I_{L5} - v_{7}\)</span><br><span class="math inline">\(0 = - 2.0 i I_{L6} - v_{2} + v_{9}\)</span><br><span class="math inline">\(0 = I_{F2} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = - 2.0 v_{10} + v_{17} - v_{26} + 2.0 v_{9}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} - v_{26} + v_{27}\)</span><br><span class="math inline">\(0 = v_{29}\)</span><br><span class="math inline">\(0 = v_{31}\)</span><br></p>
 </div>
 </div>
 <p>Solve for voltages and currents.</p>
-<div id="cell-49" class="cell" data-execution_count="66">
+<div id="cell-49" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>U_w1 <span class="op">=</span> solve(NE_w1,X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the numerical solution</p>
 <p>Six significant digits are displayed so that results can be compared to LTSpice.</p>
-<div id="cell-51" class="cell" data-execution_count="67">
+<div id="cell-51" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>,<span class="st">'phase, deg'</span>]</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>table_row <span class="op">=</span> []</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1537,15 +1540,29 @@ Ix(u2:3):    5.12716     subckt_current</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>unknown          mag    phase, deg
 ---------  ---------  ------------
+I_Ea1       1.633258    130.178675
+I_Ea2       0.541202    106.748611
+I_F1        1.810802    -16.110995
+I_F2        1.810802    -16.110995
+I_H1        1.484613   -177.450035
+I_H2        0.717411    -63.158104
+I_L1        2.862976    -26.151162
+I_L2        0.854027   -141.418577
+I_L3        1.633573    -49.814207
+I_L4        0.541202    -73.251389
+I_L5        1.810802    163.889005
+I_L6        0.370519   -148.498854
+I_O1        0.982866    -13.053681
+I_O2        1.693733      0.548292
+I_V1        1.542202    134.030697
+I_V2        0.905401    -16.110995
+I_V3        2.063669    161.965216
+I_V4        2.338768    -18.698461
+I_V5        2.701207    -15.096706
+I_V6        1.422424   -174.447987
+I_V7        0.931072   -153.824119
+I_V8        0.899603    -21.507992
 v1          0.000000    nan
-v2          0.529312   -148.498854
-v3          2.318355    160.462708
-v4          2.716202    -16.110995
-v5          2.274423    -15.079695
-v6          0.000000    nan
-v7          1.810802     73.889005
-v8          2.202609     -5.887185
-v9          0.910663    -94.036532
 v10         2.318355    160.462708
 v11         2.230400    146.370665
 v12         2.194128    152.046037
@@ -1556,6 +1573,7 @@ v16        10.488620      0.340133
 v17         3.084191     60.400459
 v18         8.481449     -4.374848
 v19         3.704998     -2.371134
+v2          0.529312   -148.498854
 v20         2.318355    160.462708
 v21         7.507931    -17.093526
 v22        10.000000      0.000000
@@ -1566,31 +1584,16 @@ v26         5.805567     -6.783261
 v27         8.497267     -9.753103
 v28         2.318355    160.462708
 v29         0.000000    nan
+v3          2.318355    160.462708
 v30         3.753966    162.906474
 v31         0.000000    nan
 v32         4.405217    174.112815
-I_V1        1.542202    134.030697
-I_V2        0.905401    -16.110995
-I_V3        2.063669    161.965216
-I_V4        2.338768    -18.698461
-I_V5        2.701207    -15.096706
-I_V6        1.422424   -174.447987
-I_V7        0.931072   -153.824119
-I_V8        0.899603    -21.507992
-I_F1        1.810802    -16.110995
-I_Ea1       1.633258    130.178675
-I_H1        1.484613   -177.450035
-I_L1        2.862976    -26.151162
-I_L2        0.854027   -141.418577
-I_L3        1.633573    -49.814207
-I_L4        0.541202    -73.251389
-I_L5        1.810802    163.889005
-I_L6        0.370519   -148.498854
-I_F2        1.810802    -16.110995
-I_Ea2       0.541202    106.748611
-I_H2        0.717411    -63.158104
-I_O1        0.982866    -13.053681
-I_O2        1.693733      0.548292</code></pre>
+v4          2.716202    -16.110995
+v5          2.274423    -15.079695
+v6          0.000000    nan
+v7          1.810802     73.889005
+v8          2.202609     -5.887185
+v9          0.910663    -94.036532</code></pre>
 </div>
 </div>
 <pre><code>       --- AC Analysis ---
@@ -1694,31 +1697,31 @@ Ix(u2:3):   mag:    1.69372 phase:   0.547783°  subckt_current
 <section id="ac-sweep" class="level3" data-number="37.5.2">
 <h3 data-number="37.5.2" class="anchored" data-anchor-id="ac-sweep"><span class="header-section-number">37.5.2</span> AC Sweep</h3>
 <p>Looking at node 21 voltage and comparing the results with those obtained from LTSpice. The frequency sweep is from 0.01 Hz to 1 Hz.</p>
-<div id="cell-53" class="cell" data-execution_count="68">
+<div id="cell-53" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE_sym.subs(element_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the equations with numeric values.</p>
-<div id="cell-55" class="cell" data-execution_count="69">
+<div id="cell-55" class="cell" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE.rhs[i]),latex(NE.lhs[i]))</span>
 <span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="69">
-<p><span class="math inline">\(0 = I_{V2} + 1.0 v_{1} - 0.5 v_{2} - 0.5 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L6} - 0.5 v_{1} + 0.7 v_{2}\)</span><br><span class="math inline">\(0 = - I_{V3} + 0.5 v_{3} - 0.333333333333333 v_{4}\)</span><br><span class="math inline">\(0 = I_{H1} + 2.0 v_{12} - 2.0 v_{13} - 0.333333333333333 v_{3} + 1.33333333333333 v_{4} - 1.0 v_{5}\)</span><br><span class="math inline">\(0 = - 0.1 v_{12} - 1.0 v_{4} + 1.1 v_{5}\)</span><br><span class="math inline">\(0 = - I_{V8} - 0.5 v_{13} + 0.5 v_{6}\)</span><br><span class="math inline">\(0 = - I_{F1} - I_{L5}\)</span><br><span class="math inline">\(0 = - 0.5 v_{1} - 0.2 v_{16} - 0.0001 v_{31} + 0.9501 v_{8} - 0.25 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L2} + I_{L6} - 0.1 v_{10} - 0.25 v_{8} + 0.35 v_{9}\)</span><br><span class="math inline">\(0 = I_{V3} + I_{V4} + 0.225 v_{10} - 0.125 v_{11} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.125 v_{10} + v_{11} \cdot \left(2.0 s + 0.125\right) + v_{12} \left(- 2.0 s - 2.0\right) + 2.0 v_{13}\)</span><br><span class="math inline">\(0 = - 2.0 s v_{11} + v_{12} \cdot \left(2.0 s + 0.1\right) - 0.1 v_{5}\)</span><br><span class="math inline">\(0 = 1.53333333333333 v_{13} - 0.333333333333333 v_{14} - 0.2 v_{19} - 0.5 v_{30} - 0.5 v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 0.333333333333333 v_{13} + 0.666666666666667 v_{14} - 0.333333333333333 v_{20}\)</span><br><span class="math inline">\(0 = I_{Ea1} + 0.2 v_{15}\)</span><br><span class="math inline">\(0 = I_{L1} + 0.533333333333333 v_{16} - 0.333333333333333 v_{22} - 2.0 v_{5} - 0.2 v_{8}\)</span><br><span class="math inline">\(0 = I_{Ea2} + I_{L4}\)</span><br><span class="math inline">\(0 = - 2.0 s v_{23} + v_{18} \cdot \left(2.0 s + 0.333333333333333\right) - 0.333333333333333 v_{19}\)</span><br><span class="math inline">\(0 = - 0.2 v_{13} - 0.333333333333333 v_{18} + 0.876190476190476 v_{19} - 0.2 v_{20} - 0.142857142857143 v_{23}\)</span><br><span class="math inline">\(0 = - I_{V4} + I_{V5} - 0.333333333333333 v_{14} - 0.2 v_{19} + 0.533333333333333 v_{20}\)</span><br><span class="math inline">\(0 = - I_{Ea1} - I_{L3} + 5.0 \cdot 10^{-5} v_{21} - 5.0 \cdot 10^{-5} v_{29}\)</span><br><span class="math inline">\(0 = I_{L3} + I_{V1} - 0.333333333333333 v_{16} + 0.444444444444444 v_{22} - 0.111111111111111 v_{23}\)</span><br><span class="math inline">\(0 = - I_{L1} + I_{V6} - 2.0 s v_{18} - 0.142857142857143 v_{19} - 0.111111111111111 v_{22} + v_{23} \cdot \left(2.0 s + 0.553968253968254\right) - 0.2 v_{24} - 0.1 v_{28}\)</span><br><span class="math inline">\(0 = I_{V7} - 0.2 v_{23} + 0.4 v_{24} - 0.2 v_{32}\)</span><br><span class="math inline">\(0 = I_{L2} - I_{V7} + 0.1 v_{25} - 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{Ea2} - I_{H2} - 0.1 v_{25} + 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{F2} + I_{H2} - I_{V6}\)</span><br><span class="math inline">\(0 = - I_{V5} - 0.1 v_{23} + 0.433333333333333 v_{28} + 2.0 v_{5}\)</span><br><span class="math inline">\(0 = - 5.0 \cdot 10^{-5} v_{21} + 0.00015 v_{29} - 0.0001 v_{30}\)</span><br><span class="math inline">\(0 = I_{O1} - 0.5 v_{13} - 0.0001 v_{29} + 0.5001 v_{30}\)</span><br><span class="math inline">\(0 = 0.00015 v_{31} - 5.0 \cdot 10^{-5} v_{32} - 0.0001 v_{8}\)</span><br><span class="math inline">\(0 = I_{O2} - 0.2 v_{24} - 5.0 \cdot 10^{-5} v_{31} + 0.20005 v_{32}\)</span><br><span class="math inline">\(10.0 = v_{22}\)</span><br><span class="math inline">\(0 = v_{1}\)</span><br><span class="math inline">\(0 = v_{10} - v_{3}\)</span><br><span class="math inline">\(0 = v_{10} - v_{20}\)</span><br><span class="math inline">\(0 = v_{20} - v_{28}\)</span><br><span class="math inline">\(0 = v_{23} - v_{27}\)</span><br><span class="math inline">\(0 = v_{24} - v_{25}\)</span><br><span class="math inline">\(0 = - v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = v_{15} - 2.0 v_{2} - v_{21} + 2.0 v_{7}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} + v_{4}\)</span><br><span class="math inline">\(0 = - 1.0 I_{L1} s - 1.6 I_{L2} s + v_{16} - v_{23}\)</span><br><span class="math inline">\(0 = - 1.6 I_{L1} s - 4.0 I_{L2} s + v_{25} - v_{9}\)</span><br><span class="math inline">\(0 = - 2.0 I_{L3} s - 0.632455532033676 I_{L4} s - v_{21} + v_{22}\)</span><br><span class="math inline">\(0 = - 0.632455532033676 I_{L3} s - 5.0 I_{L4} s - v_{11} + v_{17}\)</span><br><span class="math inline">\(0 = - 1.0 I_{L5} s - v_{7}\)</span><br><span class="math inline">\(0 = - 2.0 I_{L6} s - v_{2} + v_{9}\)</span><br><span class="math inline">\(0 = I_{F2} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = - 2.0 v_{10} + v_{17} - v_{26} + 2.0 v_{9}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} - v_{26} + v_{27}\)</span><br><span class="math inline">\(0 = v_{29}\)</span><br><span class="math inline">\(0 = v_{31}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="41">
+<p><span class="math inline">\(0 = I_{V2} + 1.0 v_{1} - 0.5 v_{2} - 0.5 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L6} - 0.5 v_{1} + 0.7 v_{2}\)</span><br><span class="math inline">\(0 = - I_{V3} + 0.5 v_{3} - 0.333333333333333 v_{4}\)</span><br><span class="math inline">\(0 = I_{H1} + 2.0 v_{12} - 2.0 v_{13} - 0.333333333333333 v_{3} + 1.33333333333333 v_{4} - 1.0 v_{5}\)</span><br><span class="math inline">\(0 = - 0.1 v_{12} - 1.0 v_{4} + 1.1 v_{5}\)</span><br><span class="math inline">\(0 = - I_{V8} - 0.5 v_{13} + 0.5 v_{6}\)</span><br><span class="math inline">\(0 = - I_{F1} - I_{L5}\)</span><br><span class="math inline">\(0 = - 0.5 v_{1} - 0.2 v_{16} - 0.0001 v_{31} + 0.9501 v_{8} - 0.25 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L2} + I_{L6} - 0.1 v_{10} - 0.25 v_{8} + 0.35 v_{9}\)</span><br><span class="math inline">\(0 = I_{V3} + I_{V4} + 0.225 v_{10} - 0.125 v_{11} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.125 v_{10} + v_{11} \left(2.0 s + 0.125\right) + v_{12} \left(- 2.0 s - 2.0\right) + 2.0 v_{13}\)</span><br><span class="math inline">\(0 = - 2.0 s v_{11} + v_{12} \left(2.0 s + 0.1\right) - 0.1 v_{5}\)</span><br><span class="math inline">\(0 = 1.53333333333333 v_{13} - 0.333333333333333 v_{14} - 0.2 v_{19} - 0.5 v_{30} - 0.5 v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 0.333333333333333 v_{13} + 0.666666666666667 v_{14} - 0.333333333333333 v_{20}\)</span><br><span class="math inline">\(0 = I_{Ea1} + 0.2 v_{15}\)</span><br><span class="math inline">\(0 = I_{L1} + 0.533333333333333 v_{16} - 0.333333333333333 v_{22} - 2.0 v_{5} - 0.2 v_{8}\)</span><br><span class="math inline">\(0 = I_{Ea2} + I_{L4}\)</span><br><span class="math inline">\(0 = - 2.0 s v_{23} + v_{18} \left(2.0 s + 0.333333333333333\right) - 0.333333333333333 v_{19}\)</span><br><span class="math inline">\(0 = - 0.2 v_{13} - 0.333333333333333 v_{18} + 0.876190476190476 v_{19} - 0.2 v_{20} - 0.142857142857143 v_{23}\)</span><br><span class="math inline">\(0 = - I_{V4} + I_{V5} - 0.333333333333333 v_{14} - 0.2 v_{19} + 0.533333333333333 v_{20}\)</span><br><span class="math inline">\(0 = - I_{Ea1} - I_{L3} + 5.0 \cdot 10^{-5} v_{21} - 5.0 \cdot 10^{-5} v_{29}\)</span><br><span class="math inline">\(0 = I_{L3} + I_{V1} - 0.333333333333333 v_{16} + 0.444444444444444 v_{22} - 0.111111111111111 v_{23}\)</span><br><span class="math inline">\(0 = - I_{L1} + I_{V6} - 2.0 s v_{18} - 0.142857142857143 v_{19} - 0.111111111111111 v_{22} + v_{23} \left(2.0 s + 0.553968253968254\right) - 0.2 v_{24} - 0.1 v_{28}\)</span><br><span class="math inline">\(0 = I_{V7} - 0.2 v_{23} + 0.4 v_{24} - 0.2 v_{32}\)</span><br><span class="math inline">\(0 = I_{L2} - I_{V7} + 0.1 v_{25} - 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{Ea2} - I_{H2} - 0.1 v_{25} + 0.1 v_{26}\)</span><br><span class="math inline">\(0 = - I_{F2} + I_{H2} - I_{V6}\)</span><br><span class="math inline">\(0 = - I_{V5} - 0.1 v_{23} + 0.433333333333333 v_{28} + 2.0 v_{5}\)</span><br><span class="math inline">\(0 = - 5.0 \cdot 10^{-5} v_{21} + 0.00015 v_{29} - 0.0001 v_{30}\)</span><br><span class="math inline">\(0 = I_{O1} - 0.5 v_{13} - 0.0001 v_{29} + 0.5001 v_{30}\)</span><br><span class="math inline">\(0 = 0.00015 v_{31} - 5.0 \cdot 10^{-5} v_{32} - 0.0001 v_{8}\)</span><br><span class="math inline">\(0 = I_{O2} - 0.2 v_{24} - 5.0 \cdot 10^{-5} v_{31} + 0.20005 v_{32}\)</span><br><span class="math inline">\(10.0 = v_{22}\)</span><br><span class="math inline">\(0 = v_{1}\)</span><br><span class="math inline">\(0 = v_{10} - v_{3}\)</span><br><span class="math inline">\(0 = v_{10} - v_{20}\)</span><br><span class="math inline">\(0.0 = v_{20} - v_{28}\)</span><br><span class="math inline">\(0.0 = v_{23} - v_{27}\)</span><br><span class="math inline">\(0.0 = v_{24} - v_{25}\)</span><br><span class="math inline">\(0.0 = - v_{6}\)</span><br><span class="math inline">\(0 = I_{F1} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = v_{15} - 2.0 v_{2} - v_{21} + 2.0 v_{7}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} + v_{4}\)</span><br><span class="math inline">\(0 = - 1.0 I_{L1} s - 1.6 I_{L2} s + v_{16} - v_{23}\)</span><br><span class="math inline">\(0 = - 1.6 I_{L1} s - 4.0 I_{L2} s + v_{25} - v_{9}\)</span><br><span class="math inline">\(0 = - 2.0 I_{L3} s - 0.632455532033676 I_{L4} s - v_{21} + v_{22}\)</span><br><span class="math inline">\(0 = - 0.632455532033676 I_{L3} s - 5.0 I_{L4} s - v_{11} + v_{17}\)</span><br><span class="math inline">\(0 = - 1.0 I_{L5} s - v_{7}\)</span><br><span class="math inline">\(0 = - 2.0 I_{L6} s - v_{2} + v_{9}\)</span><br><span class="math inline">\(0 = I_{F2} - 2.0 I_{V2}\)</span><br><span class="math inline">\(0 = - 2.0 v_{10} + v_{17} - v_{26} + 2.0 v_{9}\)</span><br><span class="math inline">\(0 = - 3.0 I_{V2} - v_{26} + v_{27}\)</span><br><span class="math inline">\(0 = v_{29}\)</span><br><span class="math inline">\(0 = v_{31}\)</span><br></p>
 </div>
 </div>
 <p>Solve for voltages and currents.</p>
-<div id="cell-57" class="cell" data-execution_count="70">
+<div id="cell-57" class="cell" data-execution_count="42">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>U_ac <span class="op">=</span> solve(NE,X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="plot-the-voltage-at-node-10" class="level3" data-number="37.5.3">
 <h3 data-number="37.5.3" class="anchored" data-anchor-id="plot-the-voltage-at-node-10"><span class="header-section-number">37.5.3</span> Plot the voltage at node 10</h3>
-<div id="cell-59" class="cell" data-execution_count="71">
+<div id="cell-59" class="cell" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> U_ac[v21]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-60" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="72">
+<div id="cell-60" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>num, denom <span class="op">=</span> fraction(H) <span class="co">#returns numerator and denominator</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="co"># convert symbolic to numpy polynomial</span></span>
@@ -1726,17 +1729,17 @@ Ix(u2:3):   mag:    1.69372 phase:   0.547783°  subckt_current
 <span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array(Poly(denom, s).all_coeffs(), dtype<span class="op">=</span><span class="bu">float</span>)</span>
 <span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>system <span class="op">=</span> (a, b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-61" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="73">
+<div id="cell-61" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co">#x = np.linspace(0.01*2*np.pi, 10*2*np.pi, 1000, endpoint=True)</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.logspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">300</span>, endpoint<span class="op">=</span><span class="va">False</span>)<span class="op">*</span><span class="dv">2</span><span class="op">*</span>np.pi</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>w, mag, phase <span class="op">=</span> signal.bode(system, w<span class="op">=</span>x) <span class="co"># returns: rad/s, mag in dB, phase in deg</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Load the csv file of node 10 voltage over the sweep range and plot along with the results obtained from SymPy.</p>
-<div id="cell-63" class="cell" data-execution_count="74">
+<div id="cell-63" class="cell" data-execution_count="46">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>fn <span class="op">=</span> <span class="st">'test_8.csv'</span> <span class="co"># data from LTSpice</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>LTSpice_data <span class="op">=</span> np.genfromtxt(fn, delimiter<span class="op">=</span><span class="st">','</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-64" class="cell" data-execution_count="75">
+<div id="cell-64" class="cell" data-execution_count="47">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># initaliaze some empty arrays</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>frequency <span class="op">=</span> np.zeros(<span class="bu">len</span>(LTSpice_data))</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>voltage <span class="op">=</span> np.zeros(<span class="bu">len</span>(LTSpice_data)).astype(<span class="bu">complex</span>)</span>
@@ -1752,7 +1755,7 @@ Using</p>
 <p>np.unwrap(2 * phase) / 2)</p>
 </blockquote>
 <p>to keep the pahse plots the same.</p>
-<div id="cell-66" class="cell" data-execution_count="76">
+<div id="cell-66" class="cell" data-execution_count="48">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>fig, ax1 <span class="op">=</span> plt.subplots()</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">'magnitude, dB'</span>)</span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">'frequency, Hz'</span>)</span>
@@ -1785,7 +1788,7 @@ Using</p>
 </div>
 </div>
 </div>
-<div id="cell-67" class="cell" data-execution_count="77">
+<div id="cell-67" class="cell" data-execution_count="49">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>fig, ax1 <span class="op">=</span> plt.subplots()</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">'magnitude difference'</span>)</span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">'frequency, Hz'</span>)</span>
@@ -1821,12 +1824,12 @@ Using</p>
 <p>The SymPy and LTSpice results overlay each other, but not to the same precision as in previous tests.</p>
 <!--
 
-::: {#cell-70 .cell execution_count=78}
+::: {#cell-70 .cell execution_count=50}
 ``` {.python .cell-code}
 frequency[0:-1]
 ```
 
-::: {.cell-output .cell-output-display execution_count=78}
+::: {.cell-output .cell-output-display execution_count=50}
 ```
 array([0.01      , 0.01023293, 0.01047129, 0.01071519, 0.01096478,
        0.01122018, 0.01148154, 0.01174898, 0.01202264, 0.01230269,
@@ -1893,12 +1896,12 @@ array([0.01      , 0.01023293, 0.01047129, 0.01071519, 0.01096478,
 :::
 
 
-::: {#cell-71 .cell execution_count=79}
+::: {#cell-71 .cell execution_count=51}
 ``` {.python .cell-code}
 w/(2*np.pi)
 ```
 
-::: {.cell-output .cell-output-display execution_count=79}
+::: {.cell-output .cell-output-display execution_count=51}
 ```
 array([0.01      , 0.01023293, 0.01047129, 0.01071519, 0.01096478,
        0.01122018, 0.01148154, 0.01174898, 0.01202264, 0.01230269,
@@ -1965,12 +1968,12 @@ array([0.01      , 0.01023293, 0.01047129, 0.01071519, 0.01096478,
 :::
 
 
-::: {#cell-72 .cell execution_count=80}
+::: {#cell-72 .cell execution_count=52}
 ``` {.python .cell-code}
 frequency[0:-1] - w/(2*np.pi)
 ```
 
-::: {.cell-output .cell-output-display execution_count=80}
+::: {.cell-output .cell-output-display execution_count=52}
 ```
 array([ 0.00000000e+00, -3.98986399e-17,  3.46944695e-18,  3.46944695e-17,
        -5.03069808e-17, -3.46944695e-17, -2.94902991e-17,  1.73472348e-18,
@@ -2052,66 +2055,66 @@ array([ 0.00000000e+00, -3.98986399e-17,  3.46944695e-18,  3.46944695e-17,
 :::
 
 
-::: {#cell-73 .cell execution_count=81}
+::: {#cell-73 .cell execution_count=53}
 ``` {.python .cell-code}
 np.abs(voltage[0:-1])-10**(mag/20)
 ```
 
-::: {.cell-output .cell-output-display execution_count=81}
+::: {.cell-output .cell-output-display execution_count=53}
 ```
-array([-1.10671924e-06, -1.12132160e-06, -1.13521907e-06, -1.14837042e-06,
-       -1.16073483e-06, -1.17227210e-06, -1.18294262e-06, -1.19270739e-06,
-       -1.20152808e-06, -1.20936703e-06, -1.21618723e-06, -1.22195234e-06,
-       -1.22662672e-06, -1.23017529e-06, -1.23256359e-06, -1.23375777e-06,
-       -1.23372443e-06, -1.23243067e-06, -1.22984403e-06, -1.22593242e-06,
-       -1.22066405e-06, -1.21400742e-06, -1.20593125e-06, -1.19640444e-06,
+array([-1.10671924e-06, -1.12132160e-06, -1.13521908e-06, -1.14837042e-06,
+       -1.16073483e-06, -1.17227211e-06, -1.18294262e-06, -1.19270740e-06,
+       -1.20152808e-06, -1.20936703e-06, -1.21618722e-06, -1.22195234e-06,
+       -1.22662672e-06, -1.23017529e-06, -1.23256359e-06, -1.23375778e-06,
+       -1.23372442e-06, -1.23243067e-06, -1.22984403e-06, -1.22593242e-06,
+       -1.22066405e-06, -1.21400741e-06, -1.20593125e-06, -1.19640443e-06,
        -1.18539599e-06, -1.17287505e-06, -1.15881078e-06, -1.14317245e-06,
-       -1.12592933e-06, -1.10705074e-06, -1.08650608e-06, -1.06426481e-06,
-       -1.04029657e-06, -1.01457116e-06, -9.87058675e-07, -9.57729588e-07,
-       -9.26554902e-07, -8.93506268e-07, -8.58556142e-07, -8.21678031e-07,
-       -7.82846667e-07, -7.42038322e-07, -6.99231020e-07, -6.54404907e-07,
-       -6.07542555e-07, -5.58629422e-07, -5.07654102e-07, -4.54608985e-07,
-       -3.99490583e-07, -3.42300142e-07, -2.83044123e-07, -2.21734867e-07,
-       -1.58391140e-07, -9.30388975e-08, -2.57118593e-08,  4.35476721e-08,
-        1.14688172e-07,  1.87647997e-07,  2.62354710e-07,  3.38724218e-07,
-        4.16660003e-07,  4.96052209e-07,  5.76776962e-07,  6.58695502e-07,
-        7.41653336e-07,  8.25479569e-07,  9.09986104e-07,  9.94966973e-07,
-        1.08019766e-06,  1.16543452e-06,  1.25041422e-06,  1.33485323e-06,
-        1.41844752e-06,  1.50087211e-06,  1.58178091e-06,  1.66080648e-06,
+       -1.12592933e-06, -1.10705074e-06, -1.08650608e-06, -1.06426480e-06,
+       -1.04029657e-06, -1.01457116e-06, -9.87058668e-07, -9.57729583e-07,
+       -9.26554902e-07, -8.93506263e-07, -8.58556142e-07, -8.21678023e-07,
+       -7.82846660e-07, -7.42038321e-07, -6.99231023e-07, -6.54404905e-07,
+       -6.07542560e-07, -5.58629409e-07, -5.07654102e-07, -4.54608987e-07,
+       -3.99490583e-07, -3.42300140e-07, -2.83044123e-07, -2.21734862e-07,
+       -1.58391142e-07, -9.30388993e-08, -2.57118540e-08,  4.35476846e-08,
+        1.14688172e-07,  1.87647991e-07,  2.62354716e-07,  3.38724224e-07,
+        4.16660003e-07,  4.96052211e-07,  5.76776973e-07,  6.58695503e-07,
+        7.41653336e-07,  8.25479580e-07,  9.09986110e-07,  9.94966975e-07,
+        1.08019766e-06,  1.16543453e-06,  1.25041422e-06,  1.33485324e-06,
+        1.41844752e-06,  1.50087211e-06,  1.58178092e-06,  1.66080648e-06,
         1.73756001e-06,  1.81163126e-06,  1.88258868e-06,  1.94997959e-06,
         2.01333036e-06,  2.07214677e-06,  2.12591435e-06,  2.17409880e-06,
-        2.21614648e-06,  2.25148491e-06,  2.27952330e-06,  2.29965302e-06,
+        2.21614648e-06,  2.25148491e-06,  2.27952331e-06,  2.29965303e-06,
         2.31124827e-06,  2.31366646e-06,  2.30624880e-06,  2.28832069e-06,
-        2.25919220e-06,  2.21815830e-06,  2.16449927e-06,  2.09748074e-06,
-        2.01635393e-06,  1.92035553e-06,  1.80870764e-06,  1.68061756e-06,
+        2.25919220e-06,  2.21815831e-06,  2.16449928e-06,  2.09748075e-06,
+        2.01635392e-06,  1.92035553e-06,  1.80870763e-06,  1.68061756e-06,
         1.53527750e-06,  1.37186406e-06,  1.18953770e-06,  9.87442109e-07,
-        7.64703358e-07,  5.20429049e-07,  2.53707263e-07, -3.63945709e-08,
-       -3.50830838e-07, -6.90579189e-07, -1.05664182e-06, -1.45004715e-06,
+        7.64703364e-07,  5.20429044e-07,  2.53707261e-07, -3.63945691e-08,
+       -3.50830845e-07, -6.90579189e-07, -1.05664183e-06, -1.45004715e-06,
        -1.87185136e-06, -2.32314011e-06, -2.80503044e-06, -3.31867259e-06,
-       -3.86525210e-06, -4.44599193e-06, -5.06215468e-06, -5.71504504e-06,
+       -3.86525210e-06, -4.44599192e-06, -5.06215468e-06, -5.71504504e-06,
        -6.40601236e-06, -7.13645340e-06, -7.90781530e-06, -8.72159888e-06,
-       -9.57936222e-06, -1.04827247e-05, -1.14333715e-05, -1.24330588e-05,
+       -9.57936223e-06, -1.04827247e-05, -1.14333715e-05, -1.24330588e-05,
        -1.34836197e-05, -1.45869710e-05, -1.57451218e-05, -1.69601825e-05,
        -1.82343771e-05, -1.95700570e-05, -2.09697184e-05, -2.24360236e-05,
        -2.39718274e-05, -2.55802111e-05, -2.72645240e-05, -2.90284384e-05,
        -3.08760190e-05, -3.28118145e-05, -3.48409781e-05, -3.69694284e-05,
-       -3.92040674e-05, -4.15530793e-05, -4.40263476e-05, -4.66360462e-05,
+       -3.92040674e-05, -4.15530793e-05, -4.40263476e-05, -4.66360463e-05,
        -4.93974945e-05, -5.23304180e-05, -5.54608493e-05, -5.88240575e-05,
        -6.24691539e-05, -6.64664225e-05, -7.09188148e-05, -7.59780462e-05,
        -8.18540343e-05, -8.87210806e-05, -9.57931429e-05, -9.44902692e-05,
        -5.31137497e-05,  4.50827102e-06,  3.65898637e-05,  5.41971212e-05,
-        6.57180738e-05,  7.44164704e-05,  8.16578091e-05,  8.80886358e-05,
+        6.57180739e-05,  7.44164704e-05,  8.16578091e-05,  8.80886358e-05,
         9.40491357e-05,  9.97340360e-05,  1.05262621e-04,  1.10712162e-04,
         1.16135148e-04,  1.21568752e-04,  1.27040312e-04,  1.32570659e-04,
         1.38176214e-04,  1.43870362e-04,  1.49664377e-04,  1.55568074e-04,
         1.61590271e-04,  1.67739139e-04,  1.74022472e-04,  1.80447903e-04,
         1.87023083e-04,  1.93755853e-04,  2.00654386e-04,  2.07727346e-04,
         2.14984039e-04,  2.22434585e-04,  2.30090107e-04,  2.37962945e-04,
-        2.46066913e-04,  2.54417608e-04,  2.63032771e-04,  2.71932741e-04,
-        2.81141011e-04,  2.90684903e-04,  3.00596428e-04,  3.10913342e-04,
+        2.46066913e-04,  2.54417608e-04,  2.63032770e-04,  2.71932741e-04,
+        2.81141010e-04,  2.90684903e-04,  3.00596428e-04,  3.10913342e-04,
         3.21680478e-04,  3.32951414e-04,  3.44790582e-04,  3.57275915e-04,
-        3.70502212e-04,  3.84585377e-04,  3.99667801e-04,  4.15925175e-04,
-        4.33575101e-04,  4.52887991e-04,  4.74200765e-04,  4.97934052e-04,
+        3.70502212e-04,  3.84585377e-04,  3.99667801e-04,  4.15925174e-04,
+        4.33575101e-04,  4.52887990e-04,  4.74200765e-04,  4.97934051e-04,
         5.24613580e-04,  5.54896582e-04,  5.89603865e-04,  6.29758078e-04,
         6.76628018e-04,  7.31777754e-04,  7.97117381e-04,  8.74948958e-04,
         9.67996427e-04,  1.07940145e-03,  1.21265870e-03,  1.37145548e-03,
@@ -2139,12 +2142,12 @@ array([-1.10671924e-06, -1.12132160e-06, -1.13521907e-06, -1.14837042e-06,
 :::
 
 
-::: {#cell-74 .cell execution_count=82}
+::: {#cell-74 .cell execution_count=54}
 ``` {.python .cell-code}
 10**(mag/20)
 ```
 
-::: {.cell-output .cell-output-display execution_count=82}
+::: {.cell-output .cell-output-display execution_count=54}
 ```
 array([  9.9368309 ,   9.9344965 ,   9.93208447,   9.92959228,
          9.9270173 ,   9.92435681,   9.92160797,   9.91876785,
@@ -2226,12 +2229,12 @@ array([  9.9368309 ,   9.9344965 ,   9.93208447,   9.92959228,
 :::
 
 
-::: {#cell-75 .cell execution_count=83}
+::: {#cell-75 .cell execution_count=55}
 ``` {.python .cell-code}
 voltage[0:-1]
 ```
 
-::: {.cell-output .cell-output-display execution_count=83}
+::: {.cell-output .cell-output-display execution_count=55}
 ```
 array([ 9.93014466e+00-3.64435752e-01j,  9.92749968e+00-3.72758127e-01j,
         9.92476347e+00-3.81247326e-01j,  9.92193298e+00-3.89905032e-01j,
@@ -2388,12 +2391,12 @@ array([ 9.93014466e+00-3.64435752e-01j,  9.92749968e+00-3.72758127e-01j,
 :::
 
 
-::: {#cell-76 .cell execution_count=84}
+::: {#cell-76 .cell execution_count=56}
 ``` {.python .cell-code}
 np.abs(voltage[0:-1])
 ```
 
-::: {.cell-output .cell-output-display execution_count=84}
+::: {.cell-output .cell-output-display execution_count=56}
 ```
 array([  9.93682979,   9.93449538,   9.93208334,   9.92959113,
          9.92701614,   9.92435564,   9.92160679,   9.91876666,

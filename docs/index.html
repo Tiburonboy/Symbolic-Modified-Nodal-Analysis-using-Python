@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Tiburonboy">
-<meta name="dcterms.date" content="2026-09-27">
+<meta name="dcterms.date" content="2026-11-20">
 
 <title>Symbolic Modified Nodal Analysis using Python</title>
 <style>
@@ -547,7 +547,7 @@ window.Quarto = {
   <ul>
   <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome</a>
   <ul class="collapse">
-  <li><a href="#quick-example" id="toc-quick-example" class="nav-link" data-scroll-target="#quick-example">Quick Example</a></li>
+  <li><a href="#quick-example-usage-or-getting-started" id="toc-quick-example-usage-or-getting-started" class="nav-link" data-scroll-target="#quick-example-usage-or-getting-started">Quick Example (Usage or getting started)</a></li>
   <li><a href="#colophon" id="toc-colophon" class="nav-link" data-scroll-target="#colophon">Colophon</a></li>
   <li><a href="#sec-source_code" id="toc-sec-source_code" class="nav-link" data-scroll-target="#sec-source_code">Source Code</a></li>
   <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">Overview</a></li>
@@ -583,7 +583,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">27 September 2026</p>
+      <p class="date">20 November 2026</p>
     </div>
   </div>
   
@@ -617,8 +617,8 @@ Note
 <h1 class="unnumbered">Welcome</h1>
 <p>Welcome to <strong><em>Symbolic Modified Nodal Analysis using Python</em></strong>. This book is personal project that is being made available online during the development of the book.</p>
 <p>The Python code presented in this book will allow students and professionals to automatically generate symbolic network equations from a circuit’s netlist. Then using the power of SymPy, NumPy and SciPy those equations can be symbolically or numerically solved. The JupyterLab notebooks presented in this book can be used as templates to analyze almost any linear electrical circuit.</p>
-<section id="quick-example" class="level2">
-<h2 class="anchored" data-anchor-id="quick-example">Quick Example</h2>
+<section id="quick-example-usage-or-getting-started" class="level2">
+<h2 class="anchored" data-anchor-id="quick-example-usage-or-getting-started">Quick Example (Usage or getting started)</h2>
 <p>Consider the schematic shown in <a href="#fig-SMNA_welcome_page_sch" class="quarto-xref">Figure&nbsp;<span>1</span></a>. This is the type of circuit that you might find as a homework or example problem in an engineering circuit analysis textbook, where the student might be asked to find the steady state voltage at one of the circuit nodes as a function of <span class="math inline">\(s=j\omega\)</span>.</p>
 <div id="fig-SMNA_welcome_page_sch" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -631,7 +631,7 @@ Figure&nbsp;1: Quick example schematic.
 </figure>
 </div>
 <p>This circuit has two resistors, three capacitors, two inductors and two independent voltage sources. Each of the nodes are labeled along with the reference node. The schematic above was drawn using LTSpice and the netlist was obtained and copied below. The nodes were numbered in no particular order and the reference node is indicated by the ground symbol.</p>
-<div id="55c74433" class="cell" data-execution_count="2">
+<div id="a7a7eac7" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>netlist <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">R1 2 0 2</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">C1 0 2 0.5</span></span>
@@ -645,12 +645,12 @@ Figure&nbsp;1: Quick example schematic.
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The symbolic modified nodal analysis function, <code>SymMNA.smna(netlist)</code> is called to generate network equations from the netlist.</p>
-<div id="aacd57ba" class="cell" data-execution_count="3">
+<div id="826f6fda" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>report, network_df, df2, A, X, Z <span class="op">=</span> SymMNA.smna(netlist)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The internals of this function are explained in chapter <a href="MNA_with_python.html" class="quarto-xref"><span>4&nbsp; MNA with Python</span></a>. Several parameters are returned by the function, but only the matrix <span class="math inline">\(A\)</span> and vectors <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> are used in this example. The formulation of these parameters are describe in the paragraph, <a href="Modified_Nodal_Analysis.html#sec-sys_matrix_description" class="quarto-xref"><span>Detailed Structure of the System Matrix</span></a>. The <span class="math inline">\(A\)</span> matrix is called the system matrix. The vector <span class="math inline">\(X\)</span> contains the symbols for the unknown node voltages and the currents. The <span class="math inline">\(Z\)</span> vector contains the symbols for the newtork Knowns.</p>
 <p>The network equations for the circuit can be obtained from the <span class="math inline">\(A\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> parameters returned from the SMNA function and these are formulated into equations and displayed below. Markdown is an IPython function and latex is a SymPy printing function.</p>
-<div id="068be5b2" class="cell" data-execution_count="4">
+<div id="a27e7a3e" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> Matrix(X)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> Matrix(Z)</span>
@@ -669,7 +669,7 @@ Figure&nbsp;1: Quick example schematic.
 </div>
 </div>
 <p>The network equations for the netlist can be solved symbolically using the SymPy function <code>solve</code> and the node voltages and dependent currents are displayed using symbolic notation.</p>
-<div id="3af2cfcf" class="cell" data-execution_count="5">
+<div id="69dbf656" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>U_sym <span class="op">=</span> solve(NE_sym,X)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -678,7 +678,7 @@ Figure&nbsp;1: Quick example schematic.
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
-<p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{2} L_{1} L_{2} R_{1} V_{1} s^{3} + C_{2} L_{2} R_{1} R_{2} V_{1} s^{2} + C_{3} L_{1} L_{2} R_{1} V_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} V_{1} s^{2} + L_{1} R_{1} V_{2} s + L_{2} R_{1} V_{1} s + R_{1} R_{2} V_{1}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} V_{1} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} V_{2} s^{4} + C_{1} L_{1} R_{1} R_{2} V_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} V_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} V_{1} s^{3} + C_{2} L_{2} R_{1} R_{2} V_{1} s^{2} + C_{3} L_{1} L_{2} R_{1} V_{2} s^{3} + C_{3} L_{1} L_{2} R_{2} V_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} V_{2} s^{2} + L_{1} R_{1} V_{2} s + L_{1} R_{2} V_{2} s + L_{2} R_{1} V_{1} s + R_{1} R_{2} V_{2}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(v_{4} = V_{2}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{1} C_{2} C_{3} L_{1} L_{2} R_{1} R_{2} V_{1} s^{5} + C_{1} C_{2} C_{3} L_{1} L_{2} R_{1} R_{2} V_{2} s^{5} - C_{1} C_{2} L_{1} L_{2} R_{1} V_{1} s^{4} - C_{1} C_{2} L_{1} R_{1} R_{2} V_{1} s^{3} + C_{1} C_{2} L_{1} R_{1} R_{2} V_{2} s^{3} - C_{1} C_{2} L_{2} R_{1} R_{2} V_{1} s^{3} - C_{1} C_{3} L_{2} R_{1} R_{2} V_{1} s^{3} - C_{1} L_{2} R_{1} V_{1} s^{2} - C_{1} R_{1} R_{2} V_{1} s - C_{2} C_{3} L_{1} L_{2} R_{1} V_{1} s^{4} + C_{2} C_{3} L_{1} L_{2} R_{1} V_{2} s^{4} - C_{2} C_{3} L_{1} L_{2} R_{2} V_{1} s^{4} + C_{2} C_{3} L_{1} L_{2} R_{2} V_{2} s^{4} - C_{2} C_{3} L_{2} R_{1} R_{2} V_{1} s^{3} + C_{2} C_{3} L_{2} R_{1} R_{2} V_{2} s^{3} - C_{2} L_{1} L_{2} V_{1} s^{3} - C_{2} L_{1} R_{1} V_{1} s^{2} + C_{2} L_{1} R_{1} V_{2} s^{2} - C_{2} L_{1} R_{2} V_{1} s^{2} + C_{2} L_{1} R_{2} V_{2} s^{2} - C_{2} L_{2} R_{2} V_{1} s^{2} - C_{2} R_{1} R_{2} V_{1} s + C_{2} R_{1} R_{2} V_{2} s - C_{3} L_{2} R_{1} V_{1} s^{2} + C_{3} L_{2} R_{1} V_{2} s^{2} - C_{3} L_{2} R_{2} V_{1} s^{2} - L_{2} V_{1} s - R_{1} V_{1} + R_{1} V_{2} - R_{2} V_{1}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(I_{V2} = \frac{C_{1} C_{2} C_{3} L_{1} L_{2} R_{1} R_{2} V_{1} s^{5} - C_{1} C_{2} C_{3} L_{1} L_{2} R_{1} R_{2} V_{2} s^{5} + C_{1} C_{2} L_{1} R_{1} R_{2} V_{1} s^{3} - C_{1} C_{2} L_{1} R_{1} R_{2} V_{2} s^{3} - C_{1} C_{3} L_{1} L_{2} R_{1} V_{2} s^{4} - C_{1} L_{1} R_{1} V_{2} s^{2} + C_{2} C_{3} L_{1} L_{2} R_{1} V_{1} s^{4} - C_{2} C_{3} L_{1} L_{2} R_{1} V_{2} s^{4} + C_{2} C_{3} L_{1} L_{2} R_{2} V_{1} s^{4} - C_{2} C_{3} L_{1} L_{2} R_{2} V_{2} s^{4} + C_{2} C_{3} L_{2} R_{1} R_{2} V_{1} s^{3} - C_{2} C_{3} L_{2} R_{1} R_{2} V_{2} s^{3} + C_{2} L_{1} R_{1} V_{1} s^{2} - C_{2} L_{1} R_{1} V_{2} s^{2} + C_{2} L_{1} R_{2} V_{1} s^{2} - C_{2} L_{1} R_{2} V_{2} s^{2} + C_{2} R_{1} R_{2} V_{1} s - C_{2} R_{1} R_{2} V_{2} s - C_{3} L_{1} L_{2} V_{2} s^{3} + C_{3} L_{2} R_{1} V_{1} s^{2} - C_{3} L_{2} R_{1} V_{2} s^{2} - L_{1} V_{2} s + R_{1} V_{1} - R_{1} V_{2}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(I_{L1} = \frac{C_{1} C_{2} L_{2} R_{1} R_{2} V_{1} s^{3} + C_{1} C_{3} L_{2} R_{1} R_{2} V_{1} s^{3} + C_{1} L_{2} R_{1} V_{1} s^{2} + C_{1} R_{1} R_{2} V_{1} s + C_{2} L_{2} R_{2} V_{1} s^{2} + C_{3} L_{2} R_{1} V_{1} s^{2} - C_{3} L_{2} R_{1} V_{2} s^{2} + C_{3} L_{2} R_{2} V_{1} s^{2} + L_{2} V_{1} s + R_{1} V_{1} - R_{1} V_{2} + R_{2} V_{1}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(I_{L2} = \frac{C_{1} C_{2} L_{1} R_{1} R_{2} V_{1} s^{3} - C_{1} C_{2} L_{1} R_{1} R_{2} V_{2} s^{3} - C_{1} L_{1} R_{1} V_{2} s^{2} + C_{2} L_{1} R_{1} V_{1} s^{2} - C_{2} L_{1} R_{1} V_{2} s^{2} + C_{2} L_{1} R_{2} V_{1} s^{2} - C_{2} L_{1} R_{2} V_{2} s^{2} + C_{2} R_{1} R_{2} V_{1} s - C_{2} R_{1} R_{2} V_{2} s - L_{1} V_{2} s + R_{1} V_{1} - R_{1} V_{2}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br></p>
+<p><span class="math inline">\(I_{L1} = \frac{C_{1} C_{2} L_{2} R_{1} R_{2} V_{1} s^{3} + C_{1} C_{3} L_{2} R_{1} R_{2} V_{1} s^{3} + C_{1} L_{2} R_{1} V_{1} s^{2} + C_{1} R_{1} R_{2} V_{1} s + C_{2} L_{2} R_{2} V_{1} s^{2} + C_{3} L_{2} R_{1} V_{1} s^{2} - C_{3} L_{2} R_{1} V_{2} s^{2} + C_{3} L_{2} R_{2} V_{1} s^{2} + L_{2} V_{1} s + R_{1} V_{1} - R_{1} V_{2} + R_{2} V_{1}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(I_{L2} = \frac{C_{1} C_{2} L_{1} R_{1} R_{2} V_{1} s^{3} - C_{1} C_{2} L_{1} R_{1} R_{2} V_{2} s^{3} - C_{1} L_{1} R_{1} V_{2} s^{2} + C_{2} L_{1} R_{1} V_{1} s^{2} - C_{2} L_{1} R_{1} V_{2} s^{2} + C_{2} L_{1} R_{2} V_{1} s^{2} - C_{2} L_{1} R_{2} V_{2} s^{2} + C_{2} R_{1} R_{2} V_{1} s - C_{2} R_{1} R_{2} V_{2} s - L_{1} V_{2} s + R_{1} V_{1} - R_{1} V_{2}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{1} C_{2} C_{3} L_{1} L_{2} R_{1} R_{2} V_{1} s^{5} + C_{1} C_{2} C_{3} L_{1} L_{2} R_{1} R_{2} V_{2} s^{5} - C_{1} C_{2} L_{1} L_{2} R_{1} V_{1} s^{4} - C_{1} C_{2} L_{1} R_{1} R_{2} V_{1} s^{3} + C_{1} C_{2} L_{1} R_{1} R_{2} V_{2} s^{3} - C_{1} C_{2} L_{2} R_{1} R_{2} V_{1} s^{3} - C_{1} C_{3} L_{2} R_{1} R_{2} V_{1} s^{3} - C_{1} L_{2} R_{1} V_{1} s^{2} - C_{1} R_{1} R_{2} V_{1} s - C_{2} C_{3} L_{1} L_{2} R_{1} V_{1} s^{4} + C_{2} C_{3} L_{1} L_{2} R_{1} V_{2} s^{4} - C_{2} C_{3} L_{1} L_{2} R_{2} V_{1} s^{4} + C_{2} C_{3} L_{1} L_{2} R_{2} V_{2} s^{4} - C_{2} C_{3} L_{2} R_{1} R_{2} V_{1} s^{3} + C_{2} C_{3} L_{2} R_{1} R_{2} V_{2} s^{3} - C_{2} L_{1} L_{2} V_{1} s^{3} - C_{2} L_{1} R_{1} V_{1} s^{2} + C_{2} L_{1} R_{1} V_{2} s^{2} - C_{2} L_{1} R_{2} V_{1} s^{2} + C_{2} L_{1} R_{2} V_{2} s^{2} - C_{2} L_{2} R_{2} V_{1} s^{2} - C_{2} R_{1} R_{2} V_{1} s + C_{2} R_{1} R_{2} V_{2} s - C_{3} L_{2} R_{1} V_{1} s^{2} + C_{3} L_{2} R_{1} V_{2} s^{2} - C_{3} L_{2} R_{2} V_{1} s^{2} - L_{2} V_{1} s - R_{1} V_{1} + R_{1} V_{2} - R_{2} V_{1}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(I_{V2} = \frac{C_{1} C_{2} C_{3} L_{1} L_{2} R_{1} R_{2} V_{1} s^{5} - C_{1} C_{2} C_{3} L_{1} L_{2} R_{1} R_{2} V_{2} s^{5} + C_{1} C_{2} L_{1} R_{1} R_{2} V_{1} s^{3} - C_{1} C_{2} L_{1} R_{1} R_{2} V_{2} s^{3} - C_{1} C_{3} L_{1} L_{2} R_{1} V_{2} s^{4} - C_{1} L_{1} R_{1} V_{2} s^{2} + C_{2} C_{3} L_{1} L_{2} R_{1} V_{1} s^{4} - C_{2} C_{3} L_{1} L_{2} R_{1} V_{2} s^{4} + C_{2} C_{3} L_{1} L_{2} R_{2} V_{1} s^{4} - C_{2} C_{3} L_{1} L_{2} R_{2} V_{2} s^{4} + C_{2} C_{3} L_{2} R_{1} R_{2} V_{1} s^{3} - C_{2} C_{3} L_{2} R_{1} R_{2} V_{2} s^{3} + C_{2} L_{1} R_{1} V_{1} s^{2} - C_{2} L_{1} R_{1} V_{2} s^{2} + C_{2} L_{1} R_{2} V_{1} s^{2} - C_{2} L_{1} R_{2} V_{2} s^{2} + C_{2} R_{1} R_{2} V_{1} s - C_{2} R_{1} R_{2} V_{2} s - C_{3} L_{1} L_{2} V_{2} s^{3} + C_{3} L_{2} R_{1} V_{1} s^{2} - C_{3} L_{2} R_{1} V_{2} s^{2} - L_{1} V_{2} s + R_{1} V_{1} - R_{1} V_{2}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{2} L_{1} L_{2} R_{1} V_{1} s^{3} + C_{2} L_{2} R_{1} R_{2} V_{1} s^{2} + C_{3} L_{1} L_{2} R_{1} V_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} V_{1} s^{2} + L_{1} R_{1} V_{2} s + L_{2} R_{1} V_{1} s + R_{1} R_{2} V_{1}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} V_{1} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} V_{2} s^{4} + C_{1} L_{1} R_{1} R_{2} V_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} V_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} V_{1} s^{3} + C_{2} L_{2} R_{1} R_{2} V_{1} s^{2} + C_{3} L_{1} L_{2} R_{1} V_{2} s^{3} + C_{3} L_{1} L_{2} R_{2} V_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} V_{2} s^{2} + L_{1} R_{1} V_{2} s + L_{1} R_{2} V_{2} s + L_{2} R_{1} V_{1} s + R_{1} R_{2} V_{2}}{C_{1} C_{2} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} C_{3} L_{1} L_{2} R_{1} R_{2} s^{4} + C_{1} L_{1} L_{2} R_{1} s^{3} + C_{1} L_{1} R_{1} R_{2} s^{2} + C_{2} L_{1} L_{2} R_{1} s^{3} + C_{2} L_{1} L_{2} R_{2} s^{3} + C_{2} L_{2} R_{1} R_{2} s^{2} + C_{3} L_{1} L_{2} R_{1} s^{3} + C_{3} L_{1} L_{2} R_{2} s^{3} + C_{3} L_{2} R_{1} R_{2} s^{2} + L_{1} L_{2} s^{2} + L_{1} R_{1} s + L_{1} R_{2} s + L_{2} R_{1} s + R_{1} R_{2}}\)</span><br><span class="math inline">\(v_{4} = V_{2}\)</span><br></p>
 </div>
 </div>
 <p>As you can see in this example, generating a set of network equations from a schematic’s netlist is rather easy with the help of Python. Then SymPy can be used to solve the network equations, if the system of equations is not too large. The symbolic solutions for the node voltages and unknown currents in this example have rather long expressions. The slider bar can be used to view the expressions which extend beyond the margins of the book’s page. Generating and solving the network equations took less than one second on my i3 desktop computer. Numerical values can be substituted for the symbolic values and NumPy can used to obtain a solution, even for relatively large networks.</p>
@@ -690,6 +690,7 @@ Figure&nbsp;1: Quick example schematic.
 <p>I don’t have a proof reader or professional editors for this project. Instead, I’m relying on the LibreOffice spell checker and the grammar and spell checker of Google Docs to help me with the proof reading part of the writing process. Employing professional editors to work on this project may happen in the future.</p>
 <p>Some sections of this work were developed with the assistance of Gemini, an artificial intelligence developed by Google. While this technology was utilized to draft some of the initial content, second and subsequent draft versions have been meticulously reviewed by the author. Every Gemini assisted section has been reworded for style and fact-checked for accuracy.</p>
 <p>Python code contained in this book can run in a browser-based environment, see <a href="Google Colab.html" class="quarto-xref"><span>Appendix C — Google Colab</span></a>. Additionally, online schematics editors are available, see <a href="EasyEDA_schematic_editor.html" class="quarto-xref"><span>Appendix E — EasyEDA</span></a>. By using web based tools, the reader is not required to install any programs.</p>
+<p>Schematics were drawn using LTSpice, imported into GIMP for editing. The editing usually consisted of cropping, converting to monochrome and saving as png.</p>
 </section>
 <section id="sec-source_code" class="level2">
 <h2 class="anchored" data-anchor-id="sec-source_code">Source Code</h2>
@@ -726,7 +727,7 @@ juan1543cabrillo@sudomail.com</p>
 </section>
 <section id="python-module-versions" class="level2">
 <h2 class="anchored" data-anchor-id="python-module-versions">Python Module Versions</h2>
-<p>The following versions were used in this book.</p>
+<p>The following module versions were used in this book.</p>
 <div id="tbl-python-packages" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,20]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-python-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -747,45 +748,49 @@ Table&nbsp;1: Library versions
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://www.python.org/">Python</a></td>
-<td style="text-align: left;">3.10.9</td>
+<td style="text-align: left;">3.10.12</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://jupyterlab.readthedocs.io/en/latest/">JupyterLab</a></td>
-<td style="text-align: left;">3.5.3</td>
+<td style="text-align: left;">4.6.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://ipython.org/">IPython</a></td>
-<td style="text-align: left;">8.10.0</td>
+<td style="text-align: left;">8.39.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://numpy.org/">NumPy</a></td>
-<td style="text-align: left;">1.23.5</td>
+<td style="text-align: left;">2.2.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://www.sympy.org/">SymPy</a></td>
-<td style="text-align: left;">1.11.1</td>
+<td style="text-align: left;">1.14.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://scipy.org/">SciPy</a></td>
-<td style="text-align: left;">1.10.0</td>
+<td style="text-align: left;">1.15.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://pandas.pydata.org/">Pandas</a></td>
-<td style="text-align: left;">1.5.3</td>
+<td style="text-align: left;">2.3.3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://pypi.org/project/tabulate/">Tabulate</a></td>
-<td style="text-align: left;">0.8.10</td>
+<td style="text-align: left;">0.10.0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://matplotlib.org/">matplotlib</a></td>
-<td style="text-align: left;">3.7.0</td>
+<td style="text-align: left;">3.10.9</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><a href="https://github.com/Tiburonboy/SymMNA">SymMNA</a></td>
+<td style="text-align: left;">1.1.0</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><a href="https://www.analog.com/en/design-center/design-tools-and-calculators/ltspice-simulator.html">LTSpice</a></td>
 <td style="text-align: left;">17.1.8</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><a href="https://quarto.org/">Quarto</a></td>
 <td style="text-align: left;">1.4.553</td>
 </tr>

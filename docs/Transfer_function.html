@@ -618,7 +618,7 @@ Figure&nbsp;7.1: Schematic of a unity gain two pole low pass filter.
 <p>This circuit has two complex poles and by proper choice of <span class="math inline">\(R_1\)</span>, <span class="math inline">\(R_2\)</span>, <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> the complex poles can be positioned to realize Bessel, Butterworth or Chebyshev filter characteristics. The component values shown in the schematic produce a low pass filter with a cut off frequency of 1000 Hz and a 3 dB Chebyshev response.</p>
 <p>The Python MNA code supports the Op Amp component type designated with the letter ‘O’ and is shown on the send line of the netlist.</p>
 <p>The following Python modules are used in this notebook.</p>
-<div id="96d4eea9-40a4-46d5-8863-6e53dbd7152a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="23">
+<div id="96d4eea9-40a4-46d5-8863-6e53dbd7152a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> signal</span>
@@ -629,7 +629,7 @@ Figure&nbsp;7.1: Schematic of a unity gain two pole low pass filter.
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>init_printing()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Load the net list.</p>
-<div id="46b2afdf-058d-45e8-91c9-f2a55577d408" class="cell" data-execution_count="24">
+<div id="46b2afdf-058d-45e8-91c9-f2a55577d408" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">R1 3 1 49.4e3</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">O1 2 4 2</span></span>
@@ -640,11 +640,11 @@ Figure&nbsp;7.1: Schematic of a unity gain two pole low pass filter.
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Call the symbolic modified nodal analysis function to generate the MNA matrices.</p>
-<div id="9f469d94-f21c-4e75-a8bc-13e39e627fba" class="cell" data-execution_count="25">
+<div id="9f469d94-f21c-4e75-a8bc-13e39e627fba" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>report, network_df, i_unk_df, A, X, Z <span class="op">=</span> SymMNA.smna(net_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Assemble and build the network equations.</p>
-<div id="803da521-54b3-4b8b-8af2-a1cbc0b49d5e" class="cell" data-execution_count="26">
+<div id="803da521-54b3-4b8b-8af2-a1cbc0b49d5e" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> Matrix(X)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> Matrix(Z)</span>
@@ -659,12 +659,12 @@ Figure&nbsp;7.1: Schematic of a unity gain two pole low pass filter.
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE_sym.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_sym.rhs[i]),latex(NE_sym.lhs[i]))</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="26">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
 <p><span class="math inline">\(0 = I_{V1} + \frac{v_{1}}{R_{1}} - \frac{v_{3}}{R_{1}}\)</span><br><span class="math inline">\(0 = C_{1} s v_{2} - C_{1} s v_{3} + I_{O1}\)</span><br><span class="math inline">\(0 = - C_{1} s v_{2} + v_{3} \left(C_{1} s + \frac{1}{R_{2}} + \frac{1}{R_{1}}\right) - \frac{v_{4}}{R_{2}} - \frac{v_{1}}{R_{1}}\)</span><br><span class="math inline">\(0 = v_{4} \left(C_{2} s + \frac{1}{R_{2}}\right) - \frac{v_{3}}{R_{2}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = v_{2} - v_{4}\)</span><br></p>
 </div>
 </div>
 <p>Use the SymPy function <code>solve</code> to deterermine the unknown node voltages and device currents.</p>
-<div id="f1244ec7-7d64-4695-8ddd-c85efca3ae81" class="cell" data-execution_count="27">
+<div id="f1244ec7-7d64-4695-8ddd-c85efca3ae81" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>U_sym <span class="op">=</span> solve(NE_sym,X)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -672,40 +672,40 @@ Figure&nbsp;7.1: Schematic of a unity gain two pole low pass filter.
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U_sym[i]))</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="27">
-<p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{V_{1}}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{2} R_{2} V_{1} s + V_{1}}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br><span class="math inline">\(v_{4} = \frac{V_{1}}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{1} C_{2} R_{2} V_{1} s^{2} - C_{2} V_{1} s}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br><span class="math inline">\(I_{O1} = \frac{C_{1} C_{2} R_{2} V_{1} s^{2}}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
+<p><span class="math inline">\(I_{O1} = \frac{C_{1} C_{2} R_{2} V_{1} s^{2}}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{1} C_{2} R_{2} V_{1} s^{2} - C_{2} V_{1} s}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{V_{1}}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{2} R_{2} V_{1} s + V_{1}}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br><span class="math inline">\(v_{4} = \frac{V_{1}}{C_{1} C_{2} R_{1} R_{2} s^{2} + C_{2} R_{1} s + C_{2} R_{2} s + 1}\)</span><br></p>
 </div>
 </div>
 <p>The symbolic transfer function, <span class="math inline">\(H_{sym}=\frac {v_2}{v_1}\)</span>.</p>
-<div id="d758a7c4-2140-46b6-a62d-2fc306ad8c22" class="cell" data-execution_count="28">
+<div id="d758a7c4-2140-46b6-a62d-2fc306ad8c22" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>H_sym <span class="op">=</span> (U_sym[v2]<span class="op">/</span>U_sym[v1]).simplify().collect(s)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>H_sym</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="28">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
 <p><span class="math inline">\(\displaystyle \frac{1}{C_{1} C_{2} R_{1} R_{2} s^{2} + s \left(C_{2} R_{1} + C_{2} R_{2}\right) + 1}\)</span></p>
 </div>
 </div>
 <p>The numerator and denominator of the transfer function can be obtained as follows:</p>
-<div id="03e59541-ee5a-4c5c-a8b9-f05e05676da2" class="cell" data-execution_count="29">
+<div id="03e59541-ee5a-4c5c-a8b9-f05e05676da2" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>num, den <span class="op">=</span> fraction(H_sym)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The roots of the numerator can be obtained symbolically. Since the degree of the polynominal is a second order function of <span class="math inline">\(s\)</span>, SymPy can solve for the roots and obtain a solution very quickly. The roots expressed in symbolic form are sometimes not very useful, but are easily obtained, something that would be almost impossible to do by hand with pencil and paper for higher order polynominals.</p>
 <p>The characteristic equation of a transfer function, <span class="math inline">\(H(s) = \frac{N(s)}{D(s)}\)</span>, is the polynomial equation obtained by setting the denominator polynomial, <span class="math inline">\(D(s)\)</span>, equal to zero: <span class="math inline">\(D(s) = 0\)</span>. The roots of this equation are the poles of the transfer function, which are critical for determining the system’s fundamental dynamic behavior and its stability. In circuit design, for linear time-invariant (LTI) systems, the location of these roots in the complex <span class="math inline">\(s\)</span>-plane dictates whether the system is stable (all poles have negative real parts, lying in the left-half plane), marginally stable (non-repeated poles on the <span class="math inline">\(j\omega\)</span>-axis), or unstable (at least one pole in the right-half plane or repeated poles on the <span class="math inline">\(j\omega\)</span>-axis). The characteristic equation, therefore, directly governs the natural or transient response of the circuit without considering the specific input signal, revealing essential properties like damping ratio, natural frequency, and time constants.</p>
 <p>The roots of the denominator can be obtained symbolically.</p>
-<div id="075feb24-e837-428a-8ed2-ee6f5967224a" class="cell" data-execution_count="30">
+<div id="075feb24-e837-428a-8ed2-ee6f5967224a" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> solve(den,s)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="30">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="8">
 <p><span class="math inline">\(\displaystyle \frac{C_{2} \left(- R_{1} - R_{2}\right) - \sqrt{C_{2} \left(- 4 C_{1} R_{1} R_{2} + C_{2} R_{1}^{2} + 2 C_{2} R_{1} R_{2} + C_{2} R_{2}^{2}\right)}}{2 C_{1} C_{2} R_{1} R_{2}}\)</span></p>
 </div>
 </div>
-<div id="34685cd6-a783-4b7a-a3d3-6a819466c1c1" class="cell" data-execution_count="31">
+<div id="34685cd6-a783-4b7a-a3d3-6a819466c1c1" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="31">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="9">
 <p><span class="math inline">\(\displaystyle \frac{- C_{2} \left(R_{1} + R_{2}\right) + \sqrt{C_{2} \left(- 4 C_{1} R_{1} R_{2} + C_{2} R_{1}^{2} + 2 C_{2} R_{1} R_{2} + C_{2} R_{2}^{2}\right)}}{2 C_{1} C_{2} R_{1} R_{2}}\)</span></p>
 </div>
 </div>
 <p>Construct a dictionary of element values.</p>
-<div id="079d4ea2-9246-403b-b750-667fb61a035a" class="cell" data-execution_count="32">
+<div id="079d4ea2-9246-403b-b750-667fb61a035a" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>element_values <span class="op">=</span> SymMNA.get_part_values(network_df)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># display the component values</span></span>
@@ -721,22 +721,22 @@ C1 = 1e-08</code></pre>
 </div>
 </div>
 <p>Put the component values into the equations.</p>
-<div id="090d0580-eabc-44ae-8591-0a0d01161938" class="cell" data-execution_count="33">
+<div id="090d0580-eabc-44ae-8591-0a0d01161938" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE_sym.subs(element_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the network equations with numerical component values.</p>
-<div id="f2438b19-05ff-4a29-8a42-12212852875d" class="cell" data-execution_count="34">
+<div id="f2438b19-05ff-4a29-8a42-12212852875d" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE.rhs[i]),latex(NE.lhs[i]))</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="34">
-<p><span class="math inline">\(0 = I_{V1} + 2.02429149797571 \cdot 10^{-5} v_{1} - 2.02429149797571 \cdot 10^{-5} v_{3}\)</span><br><span class="math inline">\(0 = I_{O1} + 1.0 \cdot 10^{-8} s v_{2} - 1.0 \cdot 10^{-8} s v_{3}\)</span><br><span class="math inline">\(0 = - 1.0 \cdot 10^{-8} s v_{2} - 2.02429149797571 \cdot 10^{-5} v_{1} + v_{3} \cdot \left(1.0 \cdot 10^{-8} s + 4.04858299595142 \cdot 10^{-5}\right) - 2.02429149797571 \cdot 10^{-5} v_{4}\)</span><br><span class="math inline">\(0 = - 2.02429149797571 \cdot 10^{-5} v_{3} + v_{4} \cdot \left(1.47 \cdot 10^{-9} s + 2.02429149797571 \cdot 10^{-5}\right)\)</span><br><span class="math inline">\(1.0 = v_{1}\)</span><br><span class="math inline">\(0 = v_{2} - v_{4}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="12">
+<p><span class="math inline">\(0 = I_{V1} + 2.02429149797571 \cdot 10^{-5} v_{1} - 2.02429149797571 \cdot 10^{-5} v_{3}\)</span><br><span class="math inline">\(0 = I_{O1} + 1.0 \cdot 10^{-8} s v_{2} - 1.0 \cdot 10^{-8} s v_{3}\)</span><br><span class="math inline">\(0 = - 1.0 \cdot 10^{-8} s v_{2} - 2.02429149797571 \cdot 10^{-5} v_{1} + v_{3} \left(1.0 \cdot 10^{-8} s + 4.04858299595142 \cdot 10^{-5}\right) - 2.02429149797571 \cdot 10^{-5} v_{4}\)</span><br><span class="math inline">\(0 = - 2.02429149797571 \cdot 10^{-5} v_{3} + v_{4} \left(1.47 \cdot 10^{-9} s + 2.02429149797571 \cdot 10^{-5}\right)\)</span><br><span class="math inline">\(1.0 = v_{1}\)</span><br><span class="math inline">\(0 = v_{2} - v_{4}\)</span><br></p>
 </div>
 </div>
 <p>Solve for voltages and currents and display the results.</p>
-<div id="ca0ce2a6-0270-48b0-ae9d-42ce816a2c86" class="cell" data-execution_count="35">
+<div id="ca0ce2a6-0270-48b0-ae9d-42ce816a2c86" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> solve(NE,X)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -744,19 +744,19 @@ C1 = 1e-08</code></pre>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U[i]))</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="35">
-<p><span class="math inline">\(v_{1} = 1.0\)</span><br><span class="math inline">\(v_{2} = \frac{1.36591868959225 \cdot 10^{28}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span><br><span class="math inline">\(v_{3} = \frac{9.91902834008098 \cdot 10^{23} s + 1.36591868959225 \cdot 10^{28}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span><br><span class="math inline">\(v_{4} = \frac{1.36591868959225 \cdot 10^{28}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span><br><span class="math inline">\(I_{V1} = \frac{- 9.91902834008098 \cdot 10^{26} s^{2} - 2.0079004737006 \cdot 10^{30} s}{4.9 \cdot 10^{31} s^{2} + 1.9838056680162 \cdot 10^{35} s + 1.36591868959225 \cdot 10^{39}}\)</span><br><span class="math inline">\(I_{O1} = \frac{9.91902834008098 \cdot 10^{15} s^{2}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="13">
+<p><span class="math inline">\(I_{O1} = \frac{9.91902834008098 \cdot 10^{15} s^{2}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span><br><span class="math inline">\(I_{V1} = \frac{- 9.91902834008098 \cdot 10^{26} s^{2} - 2.0079004737006 \cdot 10^{30} s}{4.9 \cdot 10^{31} s^{2} + 1.9838056680162 \cdot 10^{35} s + 1.36591868959225 \cdot 10^{39}}\)</span><br><span class="math inline">\(v_{1} = 1.0\)</span><br><span class="math inline">\(v_{2} = \frac{1.36591868959225 \cdot 10^{28}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span><br><span class="math inline">\(v_{3} = \frac{9.91902834008098 \cdot 10^{23} s + 1.36591868959225 \cdot 10^{28}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span><br><span class="math inline">\(v_{4} = \frac{1.36591868959225 \cdot 10^{28}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span><br></p>
 </div>
 </div>
 <p>Plot the frequency response of the transfer function</p>
-<div id="5ec41587-3de6-4542-ae02-86db1b5080b4" class="cell" data-execution_count="36">
+<div id="5ec41587-3de6-4542-ae02-86db1b5080b4" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> U[v2]<span class="op">/</span>U[v1]</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>H</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="36">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="14">
 <p><span class="math inline">\(\displaystyle \frac{1.36591868959225 \cdot 10^{28}}{4.9 \cdot 10^{20} s^{2} + 1.9838056680162 \cdot 10^{24} s + 1.36591868959225 \cdot 10^{28}}\)</span></p>
 </div>
 </div>
-<div id="d2b3a003-5587-430f-a2b3-c5547861259e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="57">
+<div id="d2b3a003-5587-430f-a2b3-c5547861259e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>num, denom <span class="op">=</span> fraction(H) <span class="co">#returns numerator and denominator</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># convert symbolic to numpy polynomial</span></span>
@@ -768,7 +768,7 @@ C1 = 1e-08</code></pre>
 </div>
 <p>The magnitude response and phase response together form the frequency response of a transfer function, <span class="math inline">\(H(s)\)</span>, which is essential for understanding how a circuit processes different sinusoidal input signals. The frequency response is obtained by substituting <span class="math inline">\(s = j\omega\)</span> into the transfer function, yielding the complex function <span class="math inline">\(H(j\omega)\)</span>. The magnitude response, <span class="math inline">\(|H(j\omega)|\)</span>, represents the gain or attenuation of the circuit at a specific angular frequency <span class="math inline">\(\omega\)</span>. It shows how the amplitude of the output signal changes relative to the input signal’s amplitude as the input frequency varies. The phase response, <span class="math inline">\(\angle H(j\omega)\)</span>, represents the phase shift (or delay) introduced by the circuit between the output and input signals at that same frequency <span class="math inline">\(\omega\)</span>. These two components are typically plotted separately against frequency on a Bode plot and are crucial for applications like filter design, where specific gain and phase characteristics are required over a range of frequencies.</p>
 <p>Plot the results.</p>
-<div id="d043f82e-f8eb-48b6-9849-bdf677584ae5" class="cell" data-execution_count="58">
+<div id="d043f82e-f8eb-48b6-9849-bdf677584ae5" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax1 <span class="op">=</span> plt.subplots()</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">'magnitude, dB'</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">'frequency, Hz'</span>)</span>
@@ -801,7 +801,7 @@ C1 = 1e-08</code></pre>
 <p>The pole-zero plot, also known as the s-plane plot, is a graphical representation of a transfer function, <span class="math inline">\(H(s)\)</span>, where the locations of its poles and zeros are marked on the complex <span class="math inline">\(s\)</span>-plane. The zeros (roots of the numerator <span class="math inline">\(N(s)\)</span>) are traditionally marked with a circle (<span class="math inline">\(\circ\)</span>), and the poles (roots of the denominator <span class="math inline">\(D(s)\)</span>) are marked with a cross (<span class="math inline">\(\times\)</span>). The horizontal axis of the <span class="math inline">\(s\)</span>-plane represents the real part (<span class="math inline">\(\sigma\)</span>) which relates to the damping and transient response (decay or growth), while the vertical axis represents the imaginary part (<span class="math inline">\(j\omega\)</span>) which relates to the oscillation frequency and sinusoidal steady-state response. This plot is a crucial visual aid because the relative positions of the poles and zeros immediately reveal key insights into the circuit’s characteristics, such as its stability, natural frequencies, and how it will selectively amplify or attenuate signals at different frequencies, which is fundamental in filter design.</p>
 <p>The proximity of a poles to the imaginary axis (<span class="math inline">\(j\omega\)</span> axis) in the pole-zero plot has a profound impact on the frequency response of the circuit. The closer a pole is to the <span class="math inline">\(j\omega\)</span> axis, the greater its influence on the magnitude of the transfer function <span class="math inline">\(|H(j\omega)|\)</span> for frequencies near the pole’s imaginary part. Specifically, a pole close to the axis corresponds to a higher Q-factor (quality factor), resulting in a sharp peak or resonance in the magnitude response curve at the pole’s natural frequency, <span class="math inline">\(\omega_d\)</span> (which is the imaginary part of the pole). This means the circuit will selectively amplify signals at that specific frequency. Conversely, a pole located farther to the left (more negative real part <span class="math inline">\(\sigma\)</span>) corresponds to a highly damped system, resulting in a much broader and flatter frequency response peak, or potentially no noticeable peak at all, as the system’s energy quickly dissipates.</p>
 <p>The poles and zeros of the preamp transfer function are plotted.</p>
-<div id="56aa0a89-01e0-403c-a507-97bbd76e2f77" class="cell" data-execution_count="62">
+<div id="56aa0a89-01e0-403c-a507-97bbd76e2f77" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>sys <span class="op">=</span> signal.TransferFunction(a,b)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>sys_zeros <span class="op">=</span> np.roots(sys.num)</span>
@@ -827,7 +827,7 @@ C1 = 1e-08</code></pre>
 </div>
 <p>Poles and zeros of the transfer function plotted on the complex plane. The units are in radian frequency.</p>
 <p>Printing these values in Hz.</p>
-<div id="25a92e70-0242-4293-aff4-66d0c57b16ce" class="cell" data-execution_count="54">
+<div id="25a92e70-0242-4293-aff4-66d0c57b16ce" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'number of zeros: </span><span class="sc">{:d}</span><span class="st">'</span>.<span class="bu">format</span>(<span class="bu">len</span>(sys_zeros)))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> sys_zeros:</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'</span><span class="sc">{:,.2f}</span><span class="st"> Hz'</span>.<span class="bu">format</span>(i<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -835,7 +835,7 @@ C1 = 1e-08</code></pre>
 <pre><code>number of zeros: 0</code></pre>
 </div>
 </div>
-<div id="9b870fd2-4ddd-4d87-8242-7ce8f86ba23f" class="cell" data-execution_count="55">
+<div id="9b870fd2-4ddd-4d87-8242-7ce8f86ba23f" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'number of poles: </span><span class="sc">{:d}</span><span class="st">'</span>.<span class="bu">format</span>(<span class="bu">len</span>(sys_poles)))</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> sys_poles:</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'</span><span class="sc">{:,.2f}</span><span class="st"> Hz'</span>.<span class="bu">format</span>(i<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -853,7 +853,7 @@ C1 = 1e-08</code></pre>
 </ul>
 <p>Both measurements are essential for evaluating system performance, where rise time reflects the initial speed, and settling time reflects the overall stability and convergence of the output.</p>
 <p>Use the SciPy functions <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.impulse.html">impulse</a> and <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.step.html">step</a> to plot the impulse and step response of the system.</p>
-<div id="0c3c21ff-de39-48d7-995f-80c2bc7d0962" class="cell" data-execution_count="56">
+<div id="0c3c21ff-de39-48d7-995f-80c2bc7d0962" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>plt.subplots(<span class="dv">1</span>,<span class="dv">2</span>,figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">5</span>))</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co"># using subplot function and creating</span></span>
