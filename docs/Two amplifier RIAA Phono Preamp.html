@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>23&nbsp; Two Amplifier RIAA Phono Preamp – Symbolic Modified Nodal Analysis&lt;br&gt;using Python</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -69,15 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./Op Amp circuits.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d6667c7b59069bf82d0268b148e64a53.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-13524459970bd257a6f32e50be834f73.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -107,7 +113,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -138,17 +144,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Two amplifier RIAA Phono Preamp.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Two Amplifier RIAA Phono Preamp</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Two amplifier RIAA Phono Preamp.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Two Amplifier RIAA Phono Preamp</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -159,10 +165,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Symbolic Modified Nodal Analysis<br>using Python</a> 
         <div class="sidebar-tools-main">
@@ -252,12 +256,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./Example-problems.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Example Problems</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Example Problems</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Example Problems">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Two port parameters.html" class="sidebar-item-text sidebar-link">
@@ -377,12 +381,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./Validation-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Validation Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Validation Tests</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Validation Tests">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./test_1.html" class="sidebar-item-text sidebar-link">
@@ -483,13 +487,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./SymMNA_py.html" class="sidebar-item-text sidebar-link">
@@ -523,7 +524,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./History_of_Electric_Circuit_Analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">History of Electric Circuit Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">The History of Electric Circuit Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -540,7 +541,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -570,9 +571,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Two amplifier RIAA Phono Preamp.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Two Amplifier RIAA Phono Preamp</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Two amplifier RIAA Phono Preamp.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Two Amplifier RIAA Phono Preamp</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-phono-preamp" class="quarto-section-identifier"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Two Amplifier RIAA Phono Preamp</span></span></h1>
 </div>
@@ -942,7 +943,7 @@ Table&nbsp;23.1: Variable names used in this notebook
 </div>
 </div>
 <p>Plot the magnitude and phase of the RIAA curve.</p>
-<div id="cell-37" class="cell" data-execution_count="20">
+<div id="cell-37" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fig, ax1 <span class="op">=</span> plt.subplots()</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">'magnitude, dB'</span>)</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">'frequency, Hz'</span>)</span>
@@ -981,7 +982,7 @@ Table&nbsp;23.1: Variable names used in this notebook
 <span id="cb32-36"><a href="#cb32-36" aria-hidden="true" tabindex="-1"></a>ax2.tick_params(axis<span class="op">=</span><span class="st">'y'</span>, labelcolor<span class="op">=</span><span class="st">'b'</span>)</span>
 <span id="cb32-37"><a href="#cb32-37" aria-hidden="true" tabindex="-1"></a>ax2.set_ylim((<span class="dv">0</span>,<span class="dv">100</span>))</span>
 <span id="cb32-38"><a href="#cb32-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-39"><a href="#cb32-39" aria-hidden="true" tabindex="-1"></a>ax2.plot(np.NaN, np.NaN, color<span class="op">=</span><span class="st">'k'</span>, label<span class="op">=</span><span class="st">'magnitude'</span>)</span>
+<span id="cb32-39"><a href="#cb32-39" aria-hidden="true" tabindex="-1"></a>ax2.plot(np.nan, np.nan, color<span class="op">=</span><span class="st">'k'</span>, label<span class="op">=</span><span class="st">'magnitude'</span>)</span>
 <span id="cb32-40"><a href="#cb32-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-41"><a href="#cb32-41" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
 <span id="cb32-42"><a href="#cb32-42" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'RIAA pre-emphasis magnitude and frequency plot'</span>)</span>
@@ -1005,7 +1006,7 @@ Table&nbsp;23.1: Variable names used in this notebook
 <li><p>Choose 1 kHz gain, A1 of the first amplifier. This will typically be around 20 dB to 30 dB. Example: Choose A1 = 26 dB = 20</p></li>
 <li><p>Calculate <span class="math inline">\(R_11 = 8.058 \times R_o \times A_1\)</span></p></li>
 </ol>
-<div id="cell-39" class="cell" data-execution_count="21">
+<div id="cell-39" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>A1 <span class="op">=</span> <span class="dv">20</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>Ro <span class="op">=</span> <span class="dv">500</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>R1 <span class="op">=</span> <span class="fl">8.058</span> <span class="op">*</span> Ro <span class="op">*</span> A1</span>
@@ -1018,7 +1019,7 @@ Table&nbsp;23.1: Variable names used in this notebook
 <li>Calculate C1</li>
 </ol>
 <p><span class="math inline">\(C_1 = \frac {3.18 \times 10^{-3}}{R_1}\)</span></p>
-<div id="cell-41" class="cell" data-execution_count="22">
+<div id="cell-41" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>C1 <span class="op">=</span> <span class="fl">3.18e-3</span><span class="op">/</span>R1</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'C1=</span><span class="sc">{:.4e}</span><span class="st">'</span>.<span class="bu">format</span>(C1))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1031,7 +1032,7 @@ Table&nbsp;23.1: Variable names used in this notebook
 </ol>
 <p><span class="math inline">\(R_1 = \frac {3.18 \times 10^{-3}}{3.9 \times 10^{-8}}\)</span></p>
 <p>Choose C1 to be 0.039<span class="math inline">\(\mu\)</span>, which is a standard capacitor value.</p>
-<div id="cell-43" class="cell" data-execution_count="23">
+<div id="cell-43" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>C1 <span class="op">=</span> <span class="fl">0.039e-6</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>R1 <span class="op">=</span> <span class="fl">3.18e-3</span><span class="op">/</span>C1</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'R1=</span><span class="sc">{:,.0f}</span><span class="st">'</span>.<span class="bu">format</span>(R1))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1041,12 +1042,12 @@ Table&nbsp;23.1: Variable names used in this notebook
 </div>
 <p>Now choose a standard resistor value close to the calculated value, which is 80.6k.</p>
 <p>E96 resistor values are a set of preferred values for 1% resistors. When doing the calculations to determine the resistor values, the closest standard value is chosen from the E96 series. The <a href="https://en.wikipedia.org/wiki/E_series_of_preferred_numbers">E series of preferred numbers</a> derived for use in electronic components. It consists of the E3, E6, E12, E24, E48, E96 and E192 series, where the number after the ‘E’ designates the quantity of logarithmic value “steps” per decade.</p>
-<div id="cell-45" class="cell" data-execution_count="24">
+<div id="cell-45" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>R1 <span class="op">=</span> <span class="fl">80.6e3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Calculate a new value for Ro.</p>
 <p><span class="math inline">\(R_o=\frac {R_1}{8.058A_1}\)</span></p>
-<div id="cell-47" class="cell" data-execution_count="25">
+<div id="cell-47" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>Ro <span class="op">=</span> R1<span class="op">/</span>(<span class="fl">8.058</span><span class="op">*</span>A1)</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'R1=</span><span class="sc">{:,.0f}</span><span class="st">'</span>.<span class="bu">format</span>(Ro))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1054,14 +1055,14 @@ Table&nbsp;23.1: Variable names used in this notebook
 </div>
 </div>
 <p>Choose a standard value close to this value, which is 499.</p>
-<div id="cell-49" class="cell" data-execution_count="26">
+<div id="cell-49" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>Ro <span class="op">=</span> <span class="dv">499</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="6" type="1">
 <li>Calculate R2<br>
 <span class="math inline">\(R_2=\frac {R_1}{9} - R_o\)</span></li>
 </ol>
-<div id="cell-51" class="cell" data-execution_count="27">
+<div id="cell-51" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>R2 <span class="op">=</span> R1<span class="op">/</span><span class="dv">9</span><span class="op">-</span>Ro</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'R1=</span><span class="sc">{:,.0f}</span><span class="st">'</span>.<span class="bu">format</span>(R2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1069,14 +1070,14 @@ Table&nbsp;23.1: Variable names used in this notebook
 </div>
 </div>
 <p>Choose a standard value close to this value, which is 8.45k.</p>
-<div id="cell-53" class="cell" data-execution_count="28">
+<div id="cell-53" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>R2 <span class="op">=</span> <span class="fl">8.45e3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="7" type="1">
 <li>Choose a convenient value for C3 in the range from 0.01 <span class="math inline">\(\mu\)</span>F to 0.05 <span class="math inline">\(\mu\)</span>F.<br>
 Example: C3 = 0.033 <span class="math inline">\(\mu\)</span>F</li>
 </ol>
-<div id="cell-55" class="cell" data-execution_count="29">
+<div id="cell-55" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>C3 <span class="op">=</span> <span class="fl">0.033e-6</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'C3=</span><span class="sc">{:,.3f}</span><span class="ch">\u03BC</span><span class="st">'</span>.<span class="bu">format</span>(C3<span class="op">*</span><span class="fl">1e6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1088,7 +1089,7 @@ Example: C3 = 0.033 <span class="math inline">\(\mu\)</span>F</li>
 <span class="math inline">\(R_p=\frac {75 \mu s }{C_3}\)</span></li>
 </ol>
 <p><span class="math inline">\(75 \mu s\)</span> is one of the RIAA time constants.</p>
-<div id="cell-57" class="cell" data-execution_count="30">
+<div id="cell-57" class="cell" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>Rp <span class="op">=</span> <span class="fl">75e-6</span><span class="op">/</span>C3</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Rp=</span><span class="sc">{:,.0f}</span><span class="st">'</span>.<span class="bu">format</span>(Rp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1099,13 +1100,13 @@ Example: C3 = 0.033 <span class="math inline">\(\mu\)</span>F</li>
 <li>Choose a standard value for R3 that is slightly larger than Rp.<br>
 Example: R3 = 2.37k, which is a standard resistor value.</li>
 </ol>
-<div id="cell-59" class="cell" data-execution_count="31">
+<div id="cell-59" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>R3 <span class="op">=</span> <span class="fl">2.37e3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="10" type="1">
 <li>Calculate R6 from <span class="math inline">\(1/R_6 = 1/R_P − 1/R_3\)</span></li>
 </ol>
-<div id="cell-61" class="cell" data-execution_count="32">
+<div id="cell-61" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>R6 <span class="op">=</span> <span class="dv">1</span><span class="op">/</span>(<span class="dv">1</span><span class="op">/</span>Rp<span class="op">-</span><span class="dv">1</span><span class="op">/</span>R3)</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'R6=</span><span class="sc">{:,.0f}</span><span class="st">'</span>.<span class="bu">format</span>(R6))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1113,7 +1114,7 @@ Example: R3 = 2.37k, which is a standard resistor value.</li>
 </div>
 </div>
 <p>54.9k is the closest standard value.</p>
-<div id="cell-63" class="cell" data-execution_count="33">
+<div id="cell-63" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>R6 <span class="op">=</span> <span class="fl">54.9e3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="11" type="1">
@@ -1124,7 +1125,7 @@ Example: R3 = 2.37k, which is a standard resistor value.</li>
 <p>In the application note, there is a comment on page 4:<br>
 &gt; If the preamplifier is to follow the IEC recommendation (IEC Publication 98, Amendment #4), fL should equal 20.2 Hz.</p>
 <p>The calculations in the app note use 1 Hz.</p>
-<div id="cell-65" class="cell" data-execution_count="34">
+<div id="cell-65" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>f_L <span class="op">=</span> <span class="fl">1.0</span> <span class="co"># Hz</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>C4 <span class="op">=</span> <span class="dv">1</span><span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>f_L<span class="op">*</span>(R3<span class="op">+</span>R6))</span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'C4=</span><span class="sc">{:,.3f}</span><span class="ch">\u03BC</span><span class="st">'</span>.<span class="bu">format</span>(C4<span class="op">*</span><span class="fl">1e6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1141,13 +1142,13 @@ Example: The 1 kHz gain up to the input of the second amplifier is about 26 dB f
 <li><p>Choose value for R4.<br>
 Example: R4 = 2k</p></li>
 </ol>
-<div id="cell-67" class="cell" data-execution_count="35">
+<div id="cell-67" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>R4 <span class="op">=</span> <span class="fl">2e3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="14" type="1">
 <li>Calculate <span class="math inline">\(R_5 = (A_2 − 1) R_4\)</span></li>
 </ol>
-<div id="cell-69" class="cell" data-execution_count="36">
+<div id="cell-69" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> <span class="fl">3.16</span></span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>R5 <span class="op">=</span> (A2<span class="op">-</span><span class="dv">1</span>)<span class="op">*</span>R4</span>
 <span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'R5=</span><span class="sc">{:,.0f}</span><span class="st">'</span>.<span class="bu">format</span>(R5))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1156,7 +1157,7 @@ Example: R4 = 2k</p></li>
 </div>
 </div>
 <p>4.3k is a standard value close to the calculated value.</p>
-<div id="cell-71" class="cell" data-execution_count="37">
+<div id="cell-71" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>R5 <span class="op">=</span> <span class="fl">4.3e3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="15" type="1">
@@ -1164,7 +1165,7 @@ Example: R4 = 2k</p></li>
 </ol>
 <p><span class="math inline">\(C_o=\frac {1}{2\pi f_o R_o}\)</span></p>
 <p>where fo is the low-frequency −3 dB corner of the first amplifier. fo is chosen to be 1Hz for the calculations since this frequency is well below the audible frequency range.</p>
-<div id="cell-73" class="cell" data-execution_count="38">
+<div id="cell-73" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>fo <span class="op">=</span> <span class="dv">1</span> <span class="co"># 1 Hz</span></span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>Co <span class="op">=</span> <span class="dv">1</span><span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>fo<span class="op">*</span>Ro)</span>
 <span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Co=</span><span class="sc">{:,.3f}</span><span class="ch">\u03BC</span><span class="st">'</span>.<span class="bu">format</span>(Co<span class="op">*</span><span class="fl">1e6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1173,10 +1174,10 @@ Example: R4 = 2k</p></li>
 </div>
 </div>
 <p>The value chosen in the app note for this component is 200<span class="math inline">\(\mu\)</span>F.</p>
-<div id="cell-75" class="cell" data-execution_count="39">
+<div id="cell-75" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>Co <span class="op">=</span> <span class="fl">200e-6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-76" class="cell" data-execution_count="40">
+<div id="cell-76" class="cell" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'resonant frequency of Ro and Co: </span><span class="sc">{:.2f}</span><span class="st">Hz'</span>.<span class="bu">format</span>(<span class="dv">1</span><span class="op">/</span>(Co<span class="op">*</span>Ro<span class="op">*</span><span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>resonant frequency of Ro and Co: 1.59Hz</code></pre>
@@ -1225,7 +1226,7 @@ $- v_{7} + v_{8} = 0$
 The symbols and matrices generated by the modified nodal analysis code are copied here so that the circuit equations can be solved symbolically and later numerically.  All the symbols that SymPy needs defined are declared. The A matrix describes the connectivity of the resistors, capacitors and G type (VCCS) circuit elements. The X matrix contains the unknown node voltages and unknown currents. The Z matrix contains the known voltages and currents sources, e.g. V1.  
 -->
 <p>The netlist for the circuit is pasted into the code cell below. In Python a triple-quoted string includes whitespace, tabs and newlines. The newlines characters are needed to mark the end of each SPICE statement in the netlist.</p>
-<div id="cell-79" class="cell" data-execution_count="41">
+<div id="cell-79" class="cell" data-execution_count="42">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="st">V1 1 0 5e-3</span></span>
 <span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a><span class="st">O1 3 1 6 </span></span>
@@ -1246,11 +1247,11 @@ The symbols and matrices generated by the modified nodal analysis code are copie
 <span id="cb66-18"><a href="#cb66-18" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Call the symbolic modified nodal analysis function.</p>
-<div id="cell-81" class="cell" data-execution_count="42">
+<div id="cell-81" class="cell" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>report, network_df, i_unk_df, A, X, Z <span class="op">=</span> SymMNA.smna(net_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The network equations for the circuit can be obtained from the A, X and Z values returned from the SMNA function. The A, X and Z are formulated into equations and displayed below. Markdown is an IPython function and latex is a SymPy printing function.</p>
-<div id="cell-83" class="cell" data-execution_count="43">
+<div id="cell-83" class="cell" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> Matrix(X)</span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> Matrix(Z)</span>
@@ -1261,30 +1262,30 @@ The symbols and matrices generated by the modified nodal analysis code are copie
 <span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE_sym.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_sym.rhs[i]),latex(NE_sym.lhs[i]))</span>
 <span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="43">
-<p><span class="math inline">\(0 = I_{V1} + v_{1} \left(Cp s + \frac{1}{Rp}\right)\)</span><br><span class="math inline">\(0 = I_{O2} + \frac{v_{2}}{R_{5}} - \frac{v_{9}}{R_{5}}\)</span><br><span class="math inline">\(0 = v_{3} \left(C_{1} s + \frac{1}{Ro} + \frac{1}{R_{1}}\right) + v_{5} \left(- C_{1} s - \frac{1}{R_{1}}\right) - \frac{v_{4}}{Ro}\)</span><br><span class="math inline">\(0 = v_{4} \left(Co s + \frac{1}{Ro}\right) - \frac{v_{3}}{Ro}\)</span><br><span class="math inline">\(0 = v_{3} \left(- C_{1} s - \frac{1}{R_{1}}\right) + v_{5} \left(C_{1} s + \frac{1}{R_{2}} + \frac{1}{R_{1}}\right) - \frac{v_{6}}{R_{2}}\)</span><br><span class="math inline">\(0 = I_{O1} + v_{6} \cdot \left(\frac{1}{R_{3}} + \frac{1}{R_{2}}\right) - \frac{v_{7}}{R_{3}} - \frac{v_{5}}{R_{2}}\)</span><br><span class="math inline">\(0 = - C_{4} s v_{8} + v_{7} \left(C_{3} s + C_{4} s + \frac{1}{R_{3}}\right) - \frac{v_{6}}{R_{3}}\)</span><br><span class="math inline">\(0 = - C_{4} s v_{7} + v_{8} \left(C_{4} s + \frac{1}{R_{6}}\right)\)</span><br><span class="math inline">\(0 = v_{9} \cdot \left(\frac{1}{R_{5}} + \frac{1}{R_{4}}\right) - \frac{v_{2}}{R_{5}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = - v_{1} + v_{3}\)</span><br><span class="math inline">\(0 = - v_{8} + v_{9}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="44">
+<p><span class="math inline">\(0 = I_{V1} + v_{1} \left(Cp s + \frac{1}{Rp}\right)\)</span><br><span class="math inline">\(0 = I_{O2} + \frac{v_{2}}{R_{5}} - \frac{v_{9}}{R_{5}}\)</span><br><span class="math inline">\(0 = v_{3} \left(C_{1} s + \frac{1}{Ro} + \frac{1}{R_{1}}\right) + v_{5} \left(- C_{1} s - \frac{1}{R_{1}}\right) - \frac{v_{4}}{Ro}\)</span><br><span class="math inline">\(0 = v_{4} \left(Co s + \frac{1}{Ro}\right) - \frac{v_{3}}{Ro}\)</span><br><span class="math inline">\(0 = v_{3} \left(- C_{1} s - \frac{1}{R_{1}}\right) + v_{5} \left(C_{1} s + \frac{1}{R_{2}} + \frac{1}{R_{1}}\right) - \frac{v_{6}}{R_{2}}\)</span><br><span class="math inline">\(0 = I_{O1} + v_{6} \left(\frac{1}{R_{3}} + \frac{1}{R_{2}}\right) - \frac{v_{7}}{R_{3}} - \frac{v_{5}}{R_{2}}\)</span><br><span class="math inline">\(0 = - C_{4} s v_{8} + v_{7} \left(C_{3} s + C_{4} s + \frac{1}{R_{3}}\right) - \frac{v_{6}}{R_{3}}\)</span><br><span class="math inline">\(0 = - C_{4} s v_{7} + v_{8} \left(C_{4} s + \frac{1}{R_{6}}\right)\)</span><br><span class="math inline">\(0 = v_{9} \left(\frac{1}{R_{5}} + \frac{1}{R_{4}}\right) - \frac{v_{2}}{R_{5}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = - v_{1} + v_{3}\)</span><br><span class="math inline">\(0 = - v_{8} + v_{9}\)</span><br></p>
 </div>
 </div>
 <p>Turn the free symbols into SymPy variables.</p>
-<div id="cell-85" class="cell" data-execution_count="44">
+<div id="cell-85" class="cell" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>var(<span class="bu">str</span>(NE_sym.free_symbols).replace(<span class="st">'{'</span>,<span class="st">''</span>).replace(<span class="st">'}'</span>,<span class="st">''</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="44">
-<p><span class="math inline">\(\displaystyle \left( Cp, \  v_{8}, \  v_{7}, \  s, \  R_{3}, \  R_{1}, \  v_{9}, \  v_{4}, \  R_{6}, \  v_{2}, \  V_{1}, \  I_{V1}, \  C_{3}, \  v_{3}, \  R_{5}, \  Ro, \  v_{1}, \  I_{O2}, \  Rp, \  v_{6}, \  R_{4}, \  R_{2}, \  Co, \  C_{4}, \  C_{1}, \  v_{5}, \  I_{O1}\right)\)</span></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="45">
+<p><span class="math inline">\(\displaystyle \left( Cp, \  v_{4}, \  v_{3}, \  v_{9}, \  R_{5}, \  v_{5}, \  C_{1}, \  v_{7}, \  Ro, \  R_{2}, \  I_{O1}, \  R_{4}, \  v_{8}, \  Co, \  v_{1}, \  v_{2}, \  I_{O2}, \  C_{3}, \  R_{3}, \  s, \  v_{6}, \  R_{1}, \  I_{V1}, \  C_{4}, \  Rp, \  V_{1}, \  R_{6}\right)\)</span></p>
 </div>
 </div>
 <p>These equations can be solved in their symbolic form using the solve function from SymPy. The solution time takes about 3 seconds on my i3 laptop.</p>
-<div id="cell-87" class="cell" data-execution_count="45">
+<div id="cell-87" class="cell" data-execution_count="46">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>U_preamp_sym <span class="op">=</span> solve(NE_sym,X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the symbolic solution to the newtork equations.</p>
-<div id="cell-89" class="cell" data-execution_count="46">
+<div id="cell-89" class="cell" data-execution_count="47">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> U_preamp_sym.keys():</span>
 <span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U_preamp_sym[i]))</span>
 <span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="46">
-<p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{1} C_{4} Co R_{1} R_{2} R_{4} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{2} R_{5} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{5} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{4} R_{6} V_{1} s^{2} + C_{1} C_{4} R_{1} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{4} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{4} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{4} R_{6} Ro V_{1} s^{2} + C_{4} Co R_{5} R_{6} Ro V_{1} s^{2} + C_{4} R_{4} R_{6} V_{1} s + C_{4} R_{5} R_{6} V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{4} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{4} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} R_{1} R_{4} R_{6} s^{2} + C_{1} Co R_{1} R_{4} Ro s^{2} + C_{1} R_{1} R_{4} s + C_{3} C_{4} Co R_{3} R_{4} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{4} R_{6} s^{2} + C_{3} Co R_{3} R_{4} Ro s^{2} + C_{3} R_{3} R_{4} s + C_{4} Co R_{3} R_{4} Ro s^{2} + C_{4} Co R_{4} R_{6} Ro s^{2} + C_{4} R_{3} R_{4} s + C_{4} R_{4} R_{6} s + Co R_{4} Ro s + R_{4}}\)</span><br><span class="math inline">\(v_{3} = V_{1}\)</span><br><span class="math inline">\(v_{4} = \frac{V_{1}}{Co Ro s + 1}\)</span><br><span class="math inline">\(v_{5} = \frac{C_{1} Co R_{1} Ro V_{1} s^{2} + C_{1} R_{1} V_{1} s + Co R_{1} V_{1} s + Co Ro V_{1} s + V_{1}}{C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + Co Ro s + 1}\)</span><br><span class="math inline">\(v_{6} = \frac{C_{1} Co R_{1} R_{2} V_{1} s^{2} + C_{1} Co R_{1} Ro V_{1} s^{2} + C_{1} R_{1} V_{1} s + Co R_{1} V_{1} s + Co R_{2} V_{1} s + Co Ro V_{1} s + V_{1}}{C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + Co Ro s + 1}\)</span><br><span class="math inline">\(v_{7} = \frac{C_{1} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{6} V_{1} s^{2} + C_{1} Co R_{1} R_{2} V_{1} s^{2} + C_{1} Co R_{1} Ro V_{1} s^{2} + C_{1} R_{1} V_{1} s + C_{4} Co R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{6} V_{1} s^{2} + C_{4} Co R_{6} Ro V_{1} s^{2} + C_{4} R_{6} V_{1} s + Co R_{1} V_{1} s + Co R_{2} V_{1} s + Co Ro V_{1} s + V_{1}}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} s^{2} + C_{1} C_{4} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} s^{2} + C_{1} C_{4} R_{1} R_{6} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + C_{3} C_{4} Co R_{3} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} Co R_{3} Ro s^{2} + C_{3} R_{3} s + C_{4} Co R_{3} Ro s^{2} + C_{4} Co R_{6} Ro s^{2} + C_{4} R_{3} s + C_{4} R_{6} s + Co Ro s + 1}\)</span><br><span class="math inline">\(v_{8} = \frac{C_{1} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{6} V_{1} s^{2} + C_{4} Co R_{6} Ro V_{1} s^{2} + C_{4} R_{6} V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} s^{2} + C_{1} C_{4} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} s^{2} + C_{1} C_{4} R_{1} R_{6} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + C_{3} C_{4} Co R_{3} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} Co R_{3} Ro s^{2} + C_{3} R_{3} s + C_{4} Co R_{3} Ro s^{2} + C_{4} Co R_{6} Ro s^{2} + C_{4} R_{3} s + C_{4} R_{6} s + Co Ro s + 1}\)</span><br><span class="math inline">\(v_{9} = \frac{C_{1} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{6} V_{1} s^{2} + C_{4} Co R_{6} Ro V_{1} s^{2} + C_{4} R_{6} V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} s^{2} + C_{1} C_{4} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} s^{2} + C_{1} C_{4} R_{1} R_{6} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + C_{3} C_{4} Co R_{3} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} Co R_{3} Ro s^{2} + C_{3} R_{3} s + C_{4} Co R_{3} Ro s^{2} + C_{4} Co R_{6} Ro s^{2} + C_{4} R_{3} s + C_{4} R_{6} s + Co Ro s + 1}\)</span><br><span class="math inline">\(I_{V1} = \frac{- Cp Rp V_{1} s - V_{1}}{Rp}\)</span><br><span class="math inline">\(I_{O1} = \frac{- C_{1} C_{3} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{4} - C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} V_{1} s^{4} - C_{1} C_{3} C_{4} Co R_{1} R_{6} Ro V_{1} s^{4} - C_{1} C_{3} C_{4} R_{1} R_{6} V_{1} s^{3} - C_{1} C_{3} Co R_{1} R_{2} V_{1} s^{3} - C_{1} C_{3} Co R_{1} R_{3} V_{1} s^{3} - C_{1} C_{3} Co R_{1} Ro V_{1} s^{3} - C_{1} C_{3} R_{1} V_{1} s^{2} - C_{1} C_{4} Co R_{1} R_{2} V_{1} s^{3} - C_{1} C_{4} Co R_{1} R_{3} V_{1} s^{3} - C_{1} C_{4} Co R_{1} R_{6} V_{1} s^{3} - C_{1} C_{4} Co R_{1} Ro V_{1} s^{3} - C_{1} C_{4} R_{1} V_{1} s^{2} - C_{1} Co R_{1} V_{1} s^{2} - C_{3} C_{4} Co R_{1} R_{6} V_{1} s^{3} - C_{3} C_{4} Co R_{2} R_{6} V_{1} s^{3} - C_{3} C_{4} Co R_{3} R_{6} V_{1} s^{3} - C_{3} C_{4} Co R_{6} Ro V_{1} s^{3} - C_{3} C_{4} R_{6} V_{1} s^{2} - C_{3} Co R_{1} V_{1} s^{2} - C_{3} Co R_{2} V_{1} s^{2} - C_{3} Co R_{3} V_{1} s^{2} - C_{3} Co Ro V_{1} s^{2} - C_{3} V_{1} s - C_{4} Co R_{1} V_{1} s^{2} - C_{4} Co R_{2} V_{1} s^{2} - C_{4} Co R_{3} V_{1} s^{2} - C_{4} Co R_{6} V_{1} s^{2} - C_{4} Co Ro V_{1} s^{2} - C_{4} V_{1} s - Co V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} s^{2} + C_{1} C_{4} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} s^{2} + C_{1} C_{4} R_{1} R_{6} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + C_{3} C_{4} Co R_{3} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} Co R_{3} Ro s^{2} + C_{3} R_{3} s + C_{4} Co R_{3} Ro s^{2} + C_{4} Co R_{6} Ro s^{2} + C_{4} R_{3} s + C_{4} R_{6} s + Co Ro s + 1}\)</span><br><span class="math inline">\(I_{O2} = \frac{- C_{1} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{3} - C_{1} C_{4} Co R_{1} R_{6} Ro V_{1} s^{3} - C_{1} C_{4} R_{1} R_{6} V_{1} s^{2} - C_{4} Co R_{1} R_{6} V_{1} s^{2} - C_{4} Co R_{2} R_{6} V_{1} s^{2} - C_{4} Co R_{6} Ro V_{1} s^{2} - C_{4} R_{6} V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{4} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{4} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} R_{1} R_{4} R_{6} s^{2} + C_{1} Co R_{1} R_{4} Ro s^{2} + C_{1} R_{1} R_{4} s + C_{3} C_{4} Co R_{3} R_{4} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{4} R_{6} s^{2} + C_{3} Co R_{3} R_{4} Ro s^{2} + C_{3} R_{3} R_{4} s + C_{4} Co R_{3} R_{4} Ro s^{2} + C_{4} Co R_{4} R_{6} Ro s^{2} + C_{4} R_{3} R_{4} s + C_{4} R_{4} R_{6} s + Co R_{4} Ro s + R_{4}}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="47">
+<p><span class="math inline">\(I_{O1} = \frac{- C_{1} C_{3} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{4} - C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} V_{1} s^{4} - C_{1} C_{3} C_{4} Co R_{1} R_{6} Ro V_{1} s^{4} - C_{1} C_{3} C_{4} R_{1} R_{6} V_{1} s^{3} - C_{1} C_{3} Co R_{1} R_{2} V_{1} s^{3} - C_{1} C_{3} Co R_{1} R_{3} V_{1} s^{3} - C_{1} C_{3} Co R_{1} Ro V_{1} s^{3} - C_{1} C_{3} R_{1} V_{1} s^{2} - C_{1} C_{4} Co R_{1} R_{2} V_{1} s^{3} - C_{1} C_{4} Co R_{1} R_{3} V_{1} s^{3} - C_{1} C_{4} Co R_{1} R_{6} V_{1} s^{3} - C_{1} C_{4} Co R_{1} Ro V_{1} s^{3} - C_{1} C_{4} R_{1} V_{1} s^{2} - C_{1} Co R_{1} V_{1} s^{2} - C_{3} C_{4} Co R_{1} R_{6} V_{1} s^{3} - C_{3} C_{4} Co R_{2} R_{6} V_{1} s^{3} - C_{3} C_{4} Co R_{3} R_{6} V_{1} s^{3} - C_{3} C_{4} Co R_{6} Ro V_{1} s^{3} - C_{3} C_{4} R_{6} V_{1} s^{2} - C_{3} Co R_{1} V_{1} s^{2} - C_{3} Co R_{2} V_{1} s^{2} - C_{3} Co R_{3} V_{1} s^{2} - C_{3} Co Ro V_{1} s^{2} - C_{3} V_{1} s - C_{4} Co R_{1} V_{1} s^{2} - C_{4} Co R_{2} V_{1} s^{2} - C_{4} Co R_{3} V_{1} s^{2} - C_{4} Co R_{6} V_{1} s^{2} - C_{4} Co Ro V_{1} s^{2} - C_{4} V_{1} s - Co V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} s^{2} + C_{1} C_{4} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} s^{2} + C_{1} C_{4} R_{1} R_{6} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + C_{3} C_{4} Co R_{3} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} Co R_{3} Ro s^{2} + C_{3} R_{3} s + C_{4} Co R_{3} Ro s^{2} + C_{4} Co R_{6} Ro s^{2} + C_{4} R_{3} s + C_{4} R_{6} s + Co Ro s + 1}\)</span><br><span class="math inline">\(I_{O2} = \frac{- C_{1} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{3} - C_{1} C_{4} Co R_{1} R_{6} Ro V_{1} s^{3} - C_{1} C_{4} R_{1} R_{6} V_{1} s^{2} - C_{4} Co R_{1} R_{6} V_{1} s^{2} - C_{4} Co R_{2} R_{6} V_{1} s^{2} - C_{4} Co R_{6} Ro V_{1} s^{2} - C_{4} R_{6} V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{4} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{4} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} R_{1} R_{4} R_{6} s^{2} + C_{1} Co R_{1} R_{4} Ro s^{2} + C_{1} R_{1} R_{4} s + C_{3} C_{4} Co R_{3} R_{4} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{4} R_{6} s^{2} + C_{3} Co R_{3} R_{4} Ro s^{2} + C_{3} R_{3} R_{4} s + C_{4} Co R_{3} R_{4} Ro s^{2} + C_{4} Co R_{4} R_{6} Ro s^{2} + C_{4} R_{3} R_{4} s + C_{4} R_{4} R_{6} s + Co R_{4} Ro s + R_{4}}\)</span><br><span class="math inline">\(I_{V1} = \frac{- Cp Rp V_{1} s - V_{1}}{Rp}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{1} C_{4} Co R_{1} R_{2} R_{4} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{2} R_{5} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{5} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{4} R_{6} V_{1} s^{2} + C_{1} C_{4} R_{1} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{4} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{4} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{4} R_{6} Ro V_{1} s^{2} + C_{4} Co R_{5} R_{6} Ro V_{1} s^{2} + C_{4} R_{4} R_{6} V_{1} s + C_{4} R_{5} R_{6} V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{4} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{4} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} R_{1} R_{4} R_{6} s^{2} + C_{1} Co R_{1} R_{4} Ro s^{2} + C_{1} R_{1} R_{4} s + C_{3} C_{4} Co R_{3} R_{4} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{4} R_{6} s^{2} + C_{3} Co R_{3} R_{4} Ro s^{2} + C_{3} R_{3} R_{4} s + C_{4} Co R_{3} R_{4} Ro s^{2} + C_{4} Co R_{4} R_{6} Ro s^{2} + C_{4} R_{3} R_{4} s + C_{4} R_{4} R_{6} s + Co R_{4} Ro s + R_{4}}\)</span><br><span class="math inline">\(v_{3} = V_{1}\)</span><br><span class="math inline">\(v_{4} = \frac{V_{1}}{Co Ro s + 1}\)</span><br><span class="math inline">\(v_{5} = \frac{C_{1} Co R_{1} Ro V_{1} s^{2} + C_{1} R_{1} V_{1} s + Co R_{1} V_{1} s + Co Ro V_{1} s + V_{1}}{C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + Co Ro s + 1}\)</span><br><span class="math inline">\(v_{6} = \frac{C_{1} Co R_{1} R_{2} V_{1} s^{2} + C_{1} Co R_{1} Ro V_{1} s^{2} + C_{1} R_{1} V_{1} s + Co R_{1} V_{1} s + Co R_{2} V_{1} s + Co Ro V_{1} s + V_{1}}{C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + Co Ro s + 1}\)</span><br><span class="math inline">\(v_{7} = \frac{C_{1} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{6} V_{1} s^{2} + C_{1} Co R_{1} R_{2} V_{1} s^{2} + C_{1} Co R_{1} Ro V_{1} s^{2} + C_{1} R_{1} V_{1} s + C_{4} Co R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{6} V_{1} s^{2} + C_{4} Co R_{6} Ro V_{1} s^{2} + C_{4} R_{6} V_{1} s + Co R_{1} V_{1} s + Co R_{2} V_{1} s + Co Ro V_{1} s + V_{1}}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} s^{2} + C_{1} C_{4} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} s^{2} + C_{1} C_{4} R_{1} R_{6} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + C_{3} C_{4} Co R_{3} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} Co R_{3} Ro s^{2} + C_{3} R_{3} s + C_{4} Co R_{3} Ro s^{2} + C_{4} Co R_{6} Ro s^{2} + C_{4} R_{3} s + C_{4} R_{6} s + Co Ro s + 1}\)</span><br><span class="math inline">\(v_{8} = \frac{C_{1} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{6} V_{1} s^{2} + C_{4} Co R_{6} Ro V_{1} s^{2} + C_{4} R_{6} V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} s^{2} + C_{1} C_{4} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} s^{2} + C_{1} C_{4} R_{1} R_{6} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + C_{3} C_{4} Co R_{3} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} Co R_{3} Ro s^{2} + C_{3} R_{3} s + C_{4} Co R_{3} Ro s^{2} + C_{4} Co R_{6} Ro s^{2} + C_{4} R_{3} s + C_{4} R_{6} s + Co Ro s + 1}\)</span><br><span class="math inline">\(v_{9} = \frac{C_{1} C_{4} Co R_{1} R_{2} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{6} V_{1} s^{2} + C_{4} Co R_{6} Ro V_{1} s^{2} + C_{4} R_{6} V_{1} s}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} s^{2} + C_{1} C_{4} Co R_{1} R_{3} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} s^{2} + C_{1} C_{4} R_{1} R_{6} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + C_{3} C_{4} Co R_{3} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} Co R_{3} Ro s^{2} + C_{3} R_{3} s + C_{4} Co R_{3} Ro s^{2} + C_{4} Co R_{6} Ro s^{2} + C_{4} R_{3} s + C_{4} R_{6} s + Co Ro s + 1}\)</span><br></p>
 </div>
 </div>
 <!--
@@ -1304,27 +1305,27 @@ These equations can be solved in their symbolic form using the solve function fr
 U_preamp_sym = solve(preamp_equ_sym,X)
 -->
 <p>The transfer function for the preamp is the equation for the output node, 2, divided by the equation for the input node 1.</p>
-<div id="cell-97" class="cell" data-execution_count="47">
+<div id="cell-97" class="cell" data-execution_count="48">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>H_preamp_sym <span class="op">=</span> U_preamp_sym[v2]<span class="op">/</span>U_preamp_sym[v1]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The symbolic solution obtained by SymPy, while not being very interesting since they are unwieldy, illustrate the power of SymPy to easily obtain symbolic solutions that would be very difficult to obtain by hand.</p>
-<div id="cell-99" class="cell" data-execution_count="48">
+<div id="cell-99" class="cell" data-execution_count="49">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>H_preamp_sym</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="48">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="49">
 <p><span class="math inline">\(\displaystyle \frac{C_{1} C_{4} Co R_{1} R_{2} R_{4} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{2} R_{5} R_{6} V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} Co R_{1} R_{5} R_{6} Ro V_{1} s^{3} + C_{1} C_{4} R_{1} R_{4} R_{6} V_{1} s^{2} + C_{1} C_{4} R_{1} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{4} R_{6} V_{1} s^{2} + C_{4} Co R_{1} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{4} R_{6} V_{1} s^{2} + C_{4} Co R_{2} R_{5} R_{6} V_{1} s^{2} + C_{4} Co R_{4} R_{6} Ro V_{1} s^{2} + C_{4} Co R_{5} R_{6} Ro V_{1} s^{2} + C_{4} R_{4} R_{6} V_{1} s + C_{4} R_{5} R_{6} V_{1} s}{V_{1} \left(C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{4} R_{6} Ro s^{4} + C_{1} C_{3} C_{4} R_{1} R_{3} R_{4} R_{6} s^{3} + C_{1} C_{3} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{3} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} Co R_{1} R_{3} R_{4} Ro s^{3} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro s^{3} + C_{1} C_{4} R_{1} R_{3} R_{4} s^{2} + C_{1} C_{4} R_{1} R_{4} R_{6} s^{2} + C_{1} Co R_{1} R_{4} Ro s^{2} + C_{1} R_{1} R_{4} s + C_{3} C_{4} Co R_{3} R_{4} R_{6} Ro s^{3} + C_{3} C_{4} R_{3} R_{4} R_{6} s^{2} + C_{3} Co R_{3} R_{4} Ro s^{2} + C_{3} R_{3} R_{4} s + C_{4} Co R_{3} R_{4} Ro s^{2} + C_{4} Co R_{4} R_{6} Ro s^{2} + C_{4} R_{3} R_{4} s + C_{4} R_{4} R_{6} s + Co R_{4} Ro s + R_{4}\right)}\)</span></p>
 </div>
 </div>
 <p>The SymPy function, cancel(), can be used to put the preamp transfer function in to standard canonical form, where the polynomials are expanded with no common factors and the leading coefficients do not have denominators (i.e., are integers).</p>
-<div id="cell-101" class="cell" data-execution_count="49">
+<div id="cell-101" class="cell" data-execution_count="50">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>cancel(H_preamp_sym,s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="49">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="50">
 <p><span class="math inline">\(\displaystyle \frac{s^{3} \left(C_{1} C_{4} Co R_{1} R_{2} R_{4} R_{6} + C_{1} C_{4} Co R_{1} R_{2} R_{5} R_{6} + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro + C_{1} C_{4} Co R_{1} R_{5} R_{6} Ro\right) + s^{2} \left(C_{1} C_{4} R_{1} R_{4} R_{6} + C_{1} C_{4} R_{1} R_{5} R_{6} + C_{4} Co R_{1} R_{4} R_{6} + C_{4} Co R_{1} R_{5} R_{6} + C_{4} Co R_{2} R_{4} R_{6} + C_{4} Co R_{2} R_{5} R_{6} + C_{4} Co R_{4} R_{6} Ro + C_{4} Co R_{5} R_{6} Ro\right) + s \left(C_{4} R_{4} R_{6} + C_{4} R_{5} R_{6}\right)}{C_{1} C_{3} C_{4} Co R_{1} R_{3} R_{4} R_{6} Ro s^{4} + R_{4} + s^{3} \left(C_{1} C_{3} C_{4} R_{1} R_{3} R_{4} R_{6} + C_{1} C_{3} Co R_{1} R_{3} R_{4} Ro + C_{1} C_{4} Co R_{1} R_{3} R_{4} Ro + C_{1} C_{4} Co R_{1} R_{4} R_{6} Ro + C_{3} C_{4} Co R_{3} R_{4} R_{6} Ro\right) + s^{2} \left(C_{1} C_{3} R_{1} R_{3} R_{4} + C_{1} C_{4} R_{1} R_{3} R_{4} + C_{1} C_{4} R_{1} R_{4} R_{6} + C_{1} Co R_{1} R_{4} Ro + C_{3} C_{4} R_{3} R_{4} R_{6} + C_{3} Co R_{3} R_{4} Ro + C_{4} Co R_{3} R_{4} Ro + C_{4} Co R_{4} R_{6} Ro\right) + s \left(C_{1} R_{1} R_{4} + C_{3} R_{3} R_{4} + C_{4} R_{3} R_{4} + C_{4} R_{4} R_{6} + Co R_{4} Ro\right)}\)</span></p>
 </div>
 </div>
 <p>The Sympy function, factor(), can be used to factor the polynomials into irreducible factors over the rational numbers.</p>
-<div id="cell-103" class="cell" data-execution_count="50">
+<div id="cell-103" class="cell" data-execution_count="51">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>H_preamp_sym.factor()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="50">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="51">
 <p><span class="math inline">\(\displaystyle \frac{C_{4} R_{6} s \left(R_{4} + R_{5}\right) \left(C_{1} Co R_{1} R_{2} s^{2} + C_{1} Co R_{1} Ro s^{2} + C_{1} R_{1} s + Co R_{1} s + Co R_{2} s + Co Ro s + 1\right)}{R_{4} \left(C_{1} R_{1} s + 1\right) \left(Co Ro s + 1\right) \left(C_{3} C_{4} R_{3} R_{6} s^{2} + C_{3} R_{3} s + C_{4} R_{3} s + C_{4} R_{6} s + 1\right)}\)</span></p>
 </div>
 </div>
@@ -1332,7 +1333,7 @@ U_preamp_sym = solve(preamp_equ_sym,X)
 <section id="numerical-solution" class="level4" data-number="23.3.1.1">
 <h4 data-number="23.3.1.1" class="anchored" data-anchor-id="numerical-solution"><span class="header-section-number">23.3.1.1</span> Numerical solution</h4>
 <p>The element values are put into the Python dictionary format so that numerical values can be substituted into the equations.</p>
-<div id="cell-105" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="51">
+<div id="cell-105" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="52">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>nominal_component_value <span class="op">=</span> {V1:<span class="fl">5.0000e-03</span>, C1:<span class="fl">3.9000e-08</span>, Co:<span class="fl">2.0000e-04</span>, Ro:<span class="fl">4.9900e+02</span>, R3:<span class="fl">2.3700e+03</span>, R1:<span class="fl">8.0600e+04</span>, </span>
 <span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>    R2:<span class="fl">8.4500e+03</span>, Cp:<span class="fl">1.0000e-10</span>, Rp:<span class="fl">4.7000e+04</span>, C3:<span class="fl">3.3000e-08</span>, C4:<span class="fl">2.0000e-06</span>, R6:<span class="fl">5.4900e+04</span>, R4:<span class="fl">2.0000e+03</span>, R5:<span class="fl">4.3000e+03</span>}</span>
 <span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1340,19 +1341,19 @@ U_preamp_sym = solve(preamp_equ_sym,X)
 <span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>preamp_equ <span class="op">=</span> NE_sym.subs(nominal_component_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now we can display the network equations with values for the components instead of symbols.</p>
-<div id="cell-107" class="cell" data-execution_count="52">
+<div id="cell-107" class="cell" data-execution_count="53">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(preamp_equ.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(preamp_equ.rhs[i]),latex(preamp_equ.lhs[i]))</span>
 <span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="52">
-<p><span class="math inline">\(0 = I_{V1} + v_{1} \cdot \left(1.0 \cdot 10^{-10} s + 2.12765957446809 \cdot 10^{-5}\right)\)</span><br><span class="math inline">\(0 = I_{O2} + 0.000232558139534884 v_{2} - 0.000232558139534884 v_{9}\)</span><br><span class="math inline">\(0 = v_{3} \cdot \left(3.9 \cdot 10^{-8} s + 0.00201641496392288\right) - 0.00200400801603206 v_{4} + v_{5} \left(- 3.9 \cdot 10^{-8} s - 1.24069478908189 \cdot 10^{-5}\right)\)</span><br><span class="math inline">\(0 = - 0.00200400801603206 v_{3} + v_{4} \cdot \left(0.0002 s + 0.00200400801603206\right)\)</span><br><span class="math inline">\(0 = v_{3} \left(- 3.9 \cdot 10^{-8} s - 1.24069478908189 \cdot 10^{-5}\right) + v_{5} \cdot \left(3.9 \cdot 10^{-8} s + 0.000130750143157091\right) - 0.000118343195266272 v_{6}\)</span><br><span class="math inline">\(0 = I_{O1} - 0.000118343195266272 v_{5} + 0.000540284123536314 v_{6} - 0.000421940928270042 v_{7}\)</span><br><span class="math inline">\(0 = - 2.0 \cdot 10^{-6} s v_{8} - 0.000421940928270042 v_{6} + v_{7} \cdot \left(2.033 \cdot 10^{-6} s + 0.000421940928270042\right)\)</span><br><span class="math inline">\(0 = - 2.0 \cdot 10^{-6} s v_{7} + v_{8} \cdot \left(2.0 \cdot 10^{-6} s + 1.82149362477231 \cdot 10^{-5}\right)\)</span><br><span class="math inline">\(0 = - 0.000232558139534884 v_{2} + 0.000732558139534884 v_{9}\)</span><br><span class="math inline">\(0.005 = v_{1}\)</span><br><span class="math inline">\(0 = - v_{1} + v_{3}\)</span><br><span class="math inline">\(0 = - v_{8} + v_{9}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="53">
+<p><span class="math inline">\(0 = I_{V1} + v_{1} \left(1.0 \cdot 10^{-10} s + 2.12765957446809 \cdot 10^{-5}\right)\)</span><br><span class="math inline">\(0 = I_{O2} + 0.000232558139534884 v_{2} - 0.000232558139534884 v_{9}\)</span><br><span class="math inline">\(0 = v_{3} \left(3.9 \cdot 10^{-8} s + 0.00201641496392288\right) - 0.00200400801603206 v_{4} + v_{5} \left(- 3.9 \cdot 10^{-8} s - 1.24069478908189 \cdot 10^{-5}\right)\)</span><br><span class="math inline">\(0 = - 0.00200400801603206 v_{3} + v_{4} \left(0.0002 s + 0.00200400801603206\right)\)</span><br><span class="math inline">\(0 = v_{3} \left(- 3.9 \cdot 10^{-8} s - 1.24069478908189 \cdot 10^{-5}\right) + v_{5} \left(3.9 \cdot 10^{-8} s + 0.000130750143157091\right) - 0.000118343195266272 v_{6}\)</span><br><span class="math inline">\(0 = I_{O1} - 0.000118343195266272 v_{5} + 0.000540284123536314 v_{6} - 0.000421940928270042 v_{7}\)</span><br><span class="math inline">\(0 = - 2.0 \cdot 10^{-6} s v_{8} - 0.000421940928270042 v_{6} + v_{7} \left(2.033 \cdot 10^{-6} s + 0.000421940928270042\right)\)</span><br><span class="math inline">\(0 = - 2.0 \cdot 10^{-6} s v_{7} + v_{8} \left(2.0 \cdot 10^{-6} s + 1.82149362477231 \cdot 10^{-5}\right)\)</span><br><span class="math inline">\(0 = - 0.000232558139534884 v_{2} + 0.000732558139534884 v_{9}\)</span><br><span class="math inline">\(0.005 = v_{1}\)</span><br><span class="math inline">\(0 = - v_{1} + v_{3}\)</span><br><span class="math inline">\(0 = - v_{8} + v_{9}\)</span><br></p>
 </div>
 </div>
 <p>Solve for voltages and currents.</p>
 <p>Using the SymPy solve function we can solve the system of equations.</p>
-<div id="cell-110" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="53">
+<div id="cell-110" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="54">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>U_preamp <span class="op">=</span> solve(preamp_equ,X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The values of the exponents are very large in the solution. The numerator and denominator for v2 could be normalized. Another option for avoiding large exponents is to 1st normalize the component values by frequency scaling. I suppose that large exponents don’t become a problem as long as they remain under two digits.</p>
@@ -1371,17 +1372,17 @@ The maximum exponent that Python can use is 308.
 
 -->
 <p>Letting SciPy do the math and not worrying about the size of the exponents. The transfer function can be obtained by dividing the equation for node 2 by the equation for node 1. The system transfer function, is <span class="math inline">\(H(s) = \frac {v2}{V1}\)</span></p>
-<div id="cell-118" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="54">
+<div id="cell-118" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="55">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>H_preamp <span class="op">=</span> U_preamp[v2]<span class="op">/</span>U_preamp[v1]</span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>H_preamp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="54">
-<p><span class="math inline">\(\displaystyle \frac{200.0 \cdot \left(2.76499422921242 \cdot 10^{69} s^{3} + 8.80353368479522 \cdot 10^{72} s^{2} + 4.91462150480132 \cdot 10^{71} s\right)}{7.65600122987477 \cdot 10^{65} s^{4} + 1.0469819689888 \cdot 10^{70} s^{3} + 3.44479259637884 \cdot 10^{72} s^{2} + 6.18286042227129 \cdot 10^{73} s + 2.84188944100537 \cdot 10^{74}}\)</span></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="55">
+<p><span class="math inline">\(\displaystyle \frac{200.0 \left(2.76499422921242 \cdot 10^{69} s^{3} + 8.80353368479522 \cdot 10^{72} s^{2} + 4.91462150480132 \cdot 10^{71} s\right)}{7.65600122987477 \cdot 10^{65} s^{4} + 1.0469819689888 \cdot 10^{70} s^{3} + 3.44479259637884 \cdot 10^{72} s^{2} + 6.18286042227129 \cdot 10^{73} s + 2.84188944100537 \cdot 10^{74}}\)</span></p>
 </div>
 </div>
 <p>factor() takes a polynomial and factors it into irreducible factors over the rational numbers. For example:</p>
-<div id="cell-120" class="cell" data-execution_count="55">
+<div id="cell-120" class="cell" data-execution_count="56">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>H_preamp.factor()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="55">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="56">
 <p><span class="math inline">\(\displaystyle \frac{6.19554973375798 s \left(0.000314077770155853 s^{2} + 1.0 s + 0.0558255546098434\right)}{2.69398278462456 \cdot 10^{-9} s^{4} + 3.68410520790143 \cdot 10^{-5} s^{3} + 0.012121487017314 s^{2} + 0.21756161 s + 1.0}\)</span></p>
 </div>
 </div>
@@ -1390,18 +1391,18 @@ The maximum exponent that Python can use is 308.
 <h4 data-number="23.3.1.2" class="anchored" data-anchor-id="convert-transfer-function-to-scipy-system"><span class="header-section-number">23.3.1.2</span> Convert transfer function to SciPy system</h4>
 <p>In this section we convert the SymPy equations into NumPy format.</p>
 <p>Extract the numerator and denominator polynomials so that the system can be defined in SciPy.</p>
-<div id="cell-122" class="cell" data-tags="[]" data-execution_count="56">
+<div id="cell-122" class="cell" data-tags="[]" data-execution_count="57">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>H_preamp_num, H_preamp_denom <span class="op">=</span> fraction(H_preamp) <span class="co">#returns numerator and denominator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The SciPy function, TransferFunction(), represents the system as the continuous-time transfer function and takes as inputs the coefficients of the numerator and denominator polynomials.</p>
-<div id="cell-124" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="57">
+<div id="cell-124" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="58">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co"># convert symbolic to numpy polynomial</span></span>
 <span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>a2 <span class="op">=</span> np.array(Poly(H_preamp_num, s).all_coeffs(), dtype<span class="op">=</span><span class="bu">float</span>)</span>
 <span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>b2 <span class="op">=</span> np.array(Poly(H_preamp_denom, s).all_coeffs(), dtype<span class="op">=</span><span class="bu">float</span>)</span>
 <span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>preamp_sys <span class="op">=</span> signal.TransferFunction(a2,b2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The poles and zeros of the transfer function can easily be obtained with the following code:</p>
-<div id="cell-126" class="cell" data-execution_count="58">
+<div id="cell-126" class="cell" data-execution_count="59">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>preamp_sys_zeros <span class="op">=</span> np.roots(preamp_sys.num)</span>
 <span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>preamp_sys_poles <span class="op">=</span> np.roots(preamp_sys.den)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1410,7 +1411,7 @@ The maximum exponent that Python can use is 308.
 <section id="pole-zero-plot" class="level3" data-number="23.3.2">
 <h3 data-number="23.3.2" class="anchored" data-anchor-id="pole-zero-plot"><span class="header-section-number">23.3.2</span> Pole zero plot</h3>
 <p>The poles and zeros of the preamp transfer function are plotted.</p>
-<div id="cell-128" class="cell" data-execution_count="59">
+<div id="cell-128" class="cell" data-execution_count="60">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>plt.plot(np.real(preamp_sys_zeros), np.imag(preamp_sys_zeros), <span class="st">'ob'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>)</span>
 <span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>plt.plot(np.real(preamp_sys_poles), np.imag(preamp_sys_poles), <span class="st">'xr'</span>)</span>
 <span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>plt.legend([<span class="st">'Zeros'</span>, <span class="st">'Poles'</span>], loc<span class="op">=</span><span class="dv">2</span>)</span>
@@ -1429,7 +1430,7 @@ The maximum exponent that Python can use is 308.
 </div>
 <p>Poles and zeros of the transfer function plotted on the complex plane. The units are in radian frequency.</p>
 <p>Printing these values in Hz.</p>
-<div id="cell-130" class="cell" data-execution_count="60">
+<div id="cell-130" class="cell" data-execution_count="61">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'number of zeros: </span><span class="sc">{:d}</span><span class="st">'</span>.<span class="bu">format</span>(<span class="bu">len</span>(preamp_sys_zeros)))</span>
 <span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> preamp_sys_zeros:</span>
 <span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'</span><span class="sc">{:,.2f}</span><span class="st"> Hz'</span>.<span class="bu">format</span>(i<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1440,7 +1441,7 @@ The maximum exponent that Python can use is 308.
 0.00 Hz</code></pre>
 </div>
 </div>
-<div id="cell-131" class="cell" data-execution_count="61">
+<div id="cell-131" class="cell" data-execution_count="62">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'number of poles: </span><span class="sc">{:d}</span><span class="st">'</span>.<span class="bu">format</span>(<span class="bu">len</span>(preamp_sys_poles)))</span>
 <span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> preamp_sys_poles:</span>
 <span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'</span><span class="sc">{:,.2f}</span><span class="st"> Hz'</span>.<span class="bu">format</span>(i<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1458,7 +1459,7 @@ The maximum exponent that Python can use is 308.
 <h3 data-number="23.3.3" class="anchored" data-anchor-id="stability"><span class="header-section-number">23.3.3</span> Stability</h3>
 <p>By inspecting the plot above, we can tell the preamplifier is stable since the phase shift at 0 dB of gain is less than 180 degrees. Additionally, all the poles of the transfer function are in the left hand plane.</p>
 <p>Now we can find the preamp gain at 1 kHz, so that the bode plots can be normalized.</p>
-<div id="cell-133" class="cell" data-execution_count="62">
+<div id="cell-133" class="cell" data-execution_count="63">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>preamp_gain_1kHz <span class="op">=</span> get_gain(<span class="dv">1000</span>, preamp_sys)</span>
 <span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'preamp gain at 1kHz: </span><span class="sc">{:f}</span><span class="st"> dB'</span>.<span class="bu">format</span>(preamp_gain_1kHz))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1469,7 +1470,7 @@ The maximum exponent that Python can use is 308.
 <section id="bode-plot-frequency-and-phase-response" class="level3" data-number="23.3.4">
 <h3 data-number="23.3.4" class="anchored" data-anchor-id="bode-plot-frequency-and-phase-response"><span class="header-section-number">23.3.4</span> Bode plot, Frequency and phase response</h3>
 <p>Use the SciPy function <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.bode.html">bode</a> to plot the magnitude and phase of the filter.</p>
-<div id="cell-135" class="cell" data-execution_count="63">
+<div id="cell-135" class="cell" data-execution_count="65">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>extended_x_axis_range <span class="op">=</span> np.logspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">5000</span>, endpoint<span class="op">=</span><span class="va">True</span>)<span class="op">*</span><span class="dv">2</span><span class="op">*</span>np.pi</span>
 <span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>w_preamp, mag_preamp, phase_preamp <span class="op">=</span> preamp_sys.bode(w<span class="op">=</span>extended_x_axis_range)</span>
 <span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1491,7 +1492,7 @@ The maximum exponent that Python can use is 308.
 <span id="cb91-19"><a href="#cb91-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb91-20"><a href="#cb91-20" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="st">'phase, deg'</span>,color<span class="op">=</span>color)</span>
 <span id="cb91-21"><a href="#cb91-21" aria-hidden="true" tabindex="-1"></a>ax2.tick_params(axis<span class="op">=</span><span class="st">'y'</span>, labelcolor<span class="op">=</span>color)</span>
-<span id="cb91-22"><a href="#cb91-22" aria-hidden="true" tabindex="-1"></a>ax2.plot(np.NaN, np.NaN, <span class="st">'-'</span>, color<span class="op">=</span><span class="st">'k'</span>, label<span class="op">=</span><span class="st">'magnitude'</span>)</span>
+<span id="cb91-22"><a href="#cb91-22" aria-hidden="true" tabindex="-1"></a>ax2.plot(np.nan, np.nan, <span class="st">'-'</span>, color<span class="op">=</span><span class="st">'k'</span>, label<span class="op">=</span><span class="st">'magnitude'</span>)</span>
 <span id="cb91-23"><a href="#cb91-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb91-24"><a href="#cb91-24" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb91-25"><a href="#cb91-25" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Magnitude and phase response'</span>)</span>
@@ -1511,7 +1512,7 @@ The maximum exponent that Python can use is 308.
 <p>Use the SciPy functions <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.impulse.html">impulse</a> and <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.step.html">step</a> to plot the impulse and step response of the system.</p>
 <p>The <a href="https://en.wikipedia.org/wiki/Impulse_response">impulse</a> and <a href="https://en.wikipedia.org/wiki/Step_response">step response</a> of the filter are plotted below. Any linear, time-invariant is completely characterized by its impulse response. The transfer function is the Laplace transform of the impulse response. The impulse response defines the response of a linear time-invariant system for all frequencies.</p>
 <p>In electronic engineering and control theory, step response is the time behavior of the outputs of a general system when its inputs change from zero to one in a very short time.</p>
-<div id="cell-137" class="cell" data-execution_count="64">
+<div id="cell-137" class="cell" data-execution_count="66">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>plt.subplots(<span class="dv">1</span>,<span class="dv">2</span>,figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">5</span>))</span>
 <span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a><span class="co"># using subplot function and creating</span></span>
@@ -1554,7 +1555,7 @@ The maximum exponent that Python can use is 308.
 <h3 data-number="23.3.6" class="anchored" data-anchor-id="group-delay"><span class="header-section-number">23.3.6</span> Group delay</h3>
 <p>The following python code calculates and plots <a href="https://en.wikipedia.org/wiki/Group_delay_and_phase_delay#">group delay</a>. Frequency components of a signal are delayed when passed through a circuit and the signal delay will be different for the various frequencies unless the circuit has the property of being linear phase. The delay variation means that signals consisting of multiple frequency components will suffer distortion because these components are not delayed by the same amount of time at the output of the device.</p>
 <p>Group delay: <span class="math inline">\(\tau _{g}(\omega )=-\frac  {d\phi (\omega )}{d\omega }\)</span></p>
-<div id="cell-139" class="cell" data-execution_count="65">
+<div id="cell-139" class="cell" data-execution_count="67">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>w_preamp, mag_preamp, phase_preamp <span class="op">=</span> preamp_sys.bode(w<span class="op">=</span>x_axis_range)</span>
 <span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'AN-346 phono preamplifier group delay'</span>)</span>
@@ -1671,7 +1672,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="preamplifier-deviation-from-riaa-response" class="level3" data-number="23.3.7">
 <h3 data-number="23.3.7" class="anchored" data-anchor-id="preamplifier-deviation-from-riaa-response"><span class="header-section-number">23.3.7</span> Preamplifier deviation from RIAA response</h3>
 <p>The plot below shows the deviation of the preamplifier from the RIAA response. The TI app note says conformance to the RIAA curve is within 0.1 dB from 20 Hz to 20 kHz. The series response of the RIAA curve with that of the preamp response curve can be obtained by adding the magnitude quantities. If the preamp response is the exact inverse of the RIAA curve, the result will be a flat line.</p>
-<div id="cell-150" class="cell" data-execution_count="66">
+<div id="cell-150" class="cell" data-execution_count="69">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>fig, ax1 <span class="op">=</span> plt.subplots()</span>
 <span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">'magnitude difference, dB'</span>)</span>
 <span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">'frequency, Hz'</span>)</span>
@@ -1692,7 +1693,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <span id="cb94-18"><a href="#cb94-18" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="st">'phase difference preamplifier, deg'</span>,color<span class="op">=</span>color)</span>
 <span id="cb94-19"><a href="#cb94-19" aria-hidden="true" tabindex="-1"></a>ax2.tick_params(axis<span class="op">=</span><span class="st">'y'</span>, labelcolor<span class="op">=</span>color)</span>
 <span id="cb94-20"><a href="#cb94-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb94-21"><a href="#cb94-21" aria-hidden="true" tabindex="-1"></a>ax2.plot(np.NaN, np.NaN, <span class="st">'-'</span>, color<span class="op">=</span><span class="st">'k'</span>, label<span class="op">=</span><span class="st">'magnitude of S1'</span>)</span>
+<span id="cb94-21"><a href="#cb94-21" aria-hidden="true" tabindex="-1"></a>ax2.plot(np.nan, np.nan, <span class="st">'-'</span>, color<span class="op">=</span><span class="st">'k'</span>, label<span class="op">=</span><span class="st">'magnitude of S1'</span>)</span>
 <span id="cb94-22"><a href="#cb94-22" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb94-23"><a href="#cb94-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb94-24"><a href="#cb94-24" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Preamp deviation from RIAA response'</span>)</span>
@@ -1706,7 +1707,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 </div>
 </div>
 <p>The calculations below will find the minimum and maximun deviation of the amplitude response from the RIAA curve.</p>
-<div id="cell-152" class="cell" data-execution_count="67">
+<div id="cell-152" class="cell" data-execution_count="70">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>idx_low <span class="op">=</span> np.where(w_preamp<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi) <span class="op">&gt;</span> <span class="dv">20</span>)[<span class="dv">0</span>][<span class="dv">0</span>]</span>
 <span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>idx_high <span class="op">=</span> np.where(w_preamp<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi) <span class="op">&gt;</span> <span class="fl">20e3</span>)[<span class="dv">0</span>][<span class="dv">0</span>]</span>
 <span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'preamp deviation from RIAA curve: </span><span class="sc">{:.3f}</span><span class="st"> to </span><span class="sc">{:.3f}</span><span class="st"> dB'</span>.<span class="bu">format</span>(((mag_RIAA<span class="op">-</span>RIAA_gain_1kHz) <span class="op">+</span> mag_preamp<span class="op">-</span>preamp_gain_1kHz)[idx_low:idx_high].<span class="bu">min</span>(),((mag_RIAA<span class="op">-</span>RIAA_gain_1kHz) <span class="op">+</span> mag_preamp<span class="op">-</span>preamp_gain_1kHz)[idx_low:idx_high].<span class="bu">max</span>()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1724,18 +1725,18 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <p><span class="math inline">\(S_x^y = \frac {x}{y} \frac{\delta y}{\delta x}\)</span></p>
 <p>Where x is the filter component that is varied and y is the filter characteristic (<span class="math inline">\(\omega_n,\)</span> or Q etc.) that we wish to evaluate as x is varied.</p>
 <p>The preamp transfer function in symbolic form is, H_preamp_sym, and we can get the numerator and denominator with the SymPy fraction function.</p>
-<div id="cell-154" class="cell" data-execution_count="68">
+<div id="cell-154" class="cell" data-execution_count="71">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>H_sym_num, H_sym_denom <span class="op">=</span> fraction(H_preamp_sym)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The SymPy solve function is used to find the root of the numerator and denominator polynomials.</p>
-<div id="cell-156" class="cell" data-execution_count="69">
+<div id="cell-156" class="cell" data-execution_count="72">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>H_sym_zeros <span class="op">=</span> solve(H_sym_num,s)</span>
 <span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>H_sym_poles <span class="op">=</span> solve(H_sym_denom,s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="zeros" class="level4" data-number="23.3.8.1">
 <h4 data-number="23.3.8.1" class="anchored" data-anchor-id="zeros"><span class="header-section-number">23.3.8.1</span> Zeros</h4>
 <p>How many roots are there for the numerator polynomial?</p>
-<div id="cell-158" class="cell" data-execution_count="70">
+<div id="cell-158" class="cell" data-execution_count="73">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'there are </span><span class="sc">{:d}</span><span class="st"> zeros'</span>.<span class="bu">format</span>(<span class="bu">len</span>(H_sym_zeros)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>there are 3 zeros</code></pre>
@@ -1745,10 +1746,10 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="z0" class="level4" data-number="23.3.8.2">
 <h4 data-number="23.3.8.2" class="anchored" data-anchor-id="z0"><span class="header-section-number">23.3.8.2</span> Z0</h4>
 <p>The first zero is at DC.</p>
-<div id="cell-160" class="cell" data-execution_count="71">
+<div id="cell-160" class="cell" data-execution_count="74">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>H_sym_Z0 <span class="op">=</span> H_sym_zeros[<span class="dv">0</span>]</span>
 <span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a>H_sym_Z0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="71">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="74">
 <p><span class="math inline">\(\displaystyle 0\)</span></p>
 </div>
 </div>
@@ -1756,22 +1757,22 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="z1" class="level4" data-number="23.3.8.3">
 <h4 data-number="23.3.8.3" class="anchored" data-anchor-id="z1"><span class="header-section-number">23.3.8.3</span> Z1</h4>
 <p>The second zero is given symbolically by the expression:</p>
-<div id="cell-162" class="cell" data-execution_count="72">
+<div id="cell-162" class="cell" data-execution_count="75">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>H_sym_Z1 <span class="op">=</span> H_sym_zeros[<span class="dv">1</span>]</span>
 <span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>H_sym_Z1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="72">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="75">
 <p><span class="math inline">\(\displaystyle - \frac{C_{1} R_{1} + Co R_{1} + Co R_{2} + Co Ro}{2 C_{1} Co R_{1} \left(R_{2} + Ro\right)} - \frac{\sqrt{C_{1}^{2} R_{1}^{2} + 2 C_{1} Co R_{1}^{2} - 2 C_{1} Co R_{1} R_{2} - 2 C_{1} Co R_{1} Ro + Co^{2} R_{1}^{2} + 2 Co^{2} R_{1} R_{2} + 2 Co^{2} R_{1} Ro + Co^{2} R_{2}^{2} + 2 Co^{2} R_{2} Ro + Co^{2} Ro^{2}}}{2 C_{1} Co R_{1} \left(R_{2} + Ro\right)}\)</span></p>
 </div>
 </div>
 <p>What are the components that determine Z1?</p>
-<div id="cell-164" class="cell" data-execution_count="73">
+<div id="cell-164" class="cell" data-execution_count="76">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the components that determine Z1 are: </span><span class="sc">{:s}</span><span class="st"> '</span>.<span class="bu">format</span>(<span class="bu">str</span>(H_sym_Z1.free_symbols)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>the components that determine Z1 are: {Ro, R1, R2, Co, C1} </code></pre>
+<pre><code>the components that determine Z1 are: {R1, C1, Ro, R2, Co} </code></pre>
 </div>
 </div>
 <p>What is the locations of Z1?</p>
-<div id="cell-166" class="cell" data-execution_count="74">
+<div id="cell-166" class="cell" data-execution_count="77">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'location of zero: </span><span class="sc">{:.2f}</span><span class="st"> Hz'</span>.<span class="bu">format</span>(N(H_sym_Z1.subs(nominal_component_value))<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>location of zero: -506.73 Hz</code></pre>
@@ -1779,43 +1780,43 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 </div>
 <p>Z1 is the zero at 500 Hz and is one of the RIAA time constants.</p>
 <p>We can find the sensitivity of Z1 to C1 with the following operation.</p>
-<div id="cell-169" class="cell" data-execution_count="75">
+<div id="cell-169" class="cell" data-execution_count="78">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>S_C1_H_sym_Z1 <span class="op">=</span> (C1<span class="op">/</span>H_sym_Z1)<span class="op">*</span>(H_sym_Z1.diff(C1))</span>
 <span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>S_C1_H_sym_Z1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="75">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="78">
 <p><span class="math inline">\(\displaystyle \frac{C_{1} \left(- \frac{1}{2 C_{1} Co \left(R_{2} + Ro\right)} - \frac{C_{1} R_{1}^{2} + Co R_{1}^{2} - Co R_{1} R_{2} - Co R_{1} Ro}{2 C_{1} Co R_{1} \left(R_{2} + Ro\right) \sqrt{C_{1}^{2} R_{1}^{2} + 2 C_{1} Co R_{1}^{2} - 2 C_{1} Co R_{1} R_{2} - 2 C_{1} Co R_{1} Ro + Co^{2} R_{1}^{2} + 2 Co^{2} R_{1} R_{2} + 2 Co^{2} R_{1} Ro + Co^{2} R_{2}^{2} + 2 Co^{2} R_{2} Ro + Co^{2} Ro^{2}}} + \frac{C_{1} R_{1} + Co R_{1} + Co R_{2} + Co Ro}{2 C_{1}^{2} Co R_{1} \left(R_{2} + Ro\right)} + \frac{\sqrt{C_{1}^{2} R_{1}^{2} + 2 C_{1} Co R_{1}^{2} - 2 C_{1} Co R_{1} R_{2} - 2 C_{1} Co R_{1} Ro + Co^{2} R_{1}^{2} + 2 Co^{2} R_{1} R_{2} + 2 Co^{2} R_{1} Ro + Co^{2} R_{2}^{2} + 2 Co^{2} R_{2} Ro + Co^{2} Ro^{2}}}{2 C_{1}^{2} Co R_{1} \left(R_{2} + Ro\right)}\right)}{- \frac{C_{1} R_{1} + Co R_{1} + Co R_{2} + Co Ro}{2 C_{1} Co R_{1} \left(R_{2} + Ro\right)} - \frac{\sqrt{C_{1}^{2} R_{1}^{2} + 2 C_{1} Co R_{1}^{2} - 2 C_{1} Co R_{1} R_{2} - 2 C_{1} Co R_{1} Ro + Co^{2} R_{1}^{2} + 2 Co^{2} R_{1} R_{2} + 2 Co^{2} R_{1} Ro + Co^{2} R_{2}^{2} + 2 Co^{2} R_{2} Ro + Co^{2} Ro^{2}}}{2 C_{1} Co R_{1} \left(R_{2} + Ro\right)}}\)</span></p>
 </div>
 </div>
 <p>Evaluating this numerically with the component values, we get the sensitivity of Z1 to C1.</p>
-<div id="cell-171" class="cell" data-execution_count="76">
+<div id="cell-171" class="cell" data-execution_count="79">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z1 to C1 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_C1_H_sym_Z1.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of Z1 to C1 is: -1.00</code></pre>
 </div>
 </div>
 <p>Doing the math with SymPy, we can get the sensitivity of Z1 to the other components.</p>
-<div id="cell-173" class="cell" data-execution_count="77">
+<div id="cell-173" class="cell" data-execution_count="80">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>S_R1_H_sym_Z1 <span class="op">=</span> (R1<span class="op">/</span>H_sym_Z1)<span class="op">*</span>(H_sym_Z1.diff(R1))</span>
 <span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z1 to R1 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R1_H_sym_Z1.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of Z1 to R1 is: -0.10</code></pre>
 </div>
 </div>
-<div id="cell-174" class="cell" data-execution_count="78">
+<div id="cell-174" class="cell" data-execution_count="81">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>S_R2_H_sym_Z1 <span class="op">=</span> (R2<span class="op">/</span>H_sym_Z1)<span class="op">*</span>(H_sym_Z1.diff(R2))</span>
 <span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z1 to R2 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R2_H_sym_Z1.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of Z1 to R2 is: -0.85</code></pre>
 </div>
 </div>
-<div id="cell-175" class="cell" data-execution_count="79">
+<div id="cell-175" class="cell" data-execution_count="82">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>S_Co_H_sym_Z1 <span class="op">=</span> (Co<span class="op">/</span>H_sym_Z1)<span class="op">*</span>(H_sym_Z1.diff(Co))</span>
 <span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z1 to Co is: </span><span class="sc">{:.4f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_Co_H_sym_Z1.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of Z1 to Co is: -0.0002</code></pre>
 </div>
 </div>
-<div id="cell-176" class="cell" data-execution_count="80">
+<div id="cell-176" class="cell" data-execution_count="83">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>S_Ro_H_sym_Z1 <span class="op">=</span> (Ro<span class="op">/</span>H_sym_Z1)<span class="op">*</span>(H_sym_Z1.diff(Ro))</span>
 <span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z1 to Ro is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_Ro_H_sym_Z1.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1827,55 +1828,55 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="z2" class="level4" data-number="23.3.8.4">
 <h4 data-number="23.3.8.4" class="anchored" data-anchor-id="z2"><span class="header-section-number">23.3.8.4</span> Z2</h4>
 <p>The third zero of the transfer function is Z2.</p>
-<div id="cell-178" class="cell" data-execution_count="81">
+<div id="cell-178" class="cell" data-execution_count="84">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>H_sym_Z2 <span class="op">=</span> H_sym_zeros[<span class="dv">2</span>]</span>
 <span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>H_sym_Z2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="81">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="84">
 <p><span class="math inline">\(\displaystyle - \frac{C_{1} R_{1} + Co R_{1} + Co R_{2} + Co Ro}{2 C_{1} Co R_{1} \left(R_{2} + Ro\right)} + \frac{\sqrt{C_{1}^{2} R_{1}^{2} + 2 C_{1} Co R_{1}^{2} - 2 C_{1} Co R_{1} R_{2} - 2 C_{1} Co R_{1} Ro + Co^{2} R_{1}^{2} + 2 Co^{2} R_{1} R_{2} + 2 Co^{2} R_{1} Ro + Co^{2} R_{2}^{2} + 2 Co^{2} R_{2} Ro + Co^{2} Ro^{2}}}{2 C_{1} Co R_{1} \left(R_{2} + Ro\right)}\)</span></p>
 </div>
 </div>
-<div id="cell-179" class="cell" data-execution_count="82">
+<div id="cell-179" class="cell" data-execution_count="85">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the components that determine Z2 are: </span><span class="sc">{:s}</span><span class="st"> '</span>.<span class="bu">format</span>(<span class="bu">str</span>(H_sym_Z2.free_symbols)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>the components that determine Z2 are: {Ro, R1, R2, Co, C1} </code></pre>
+<pre><code>the components that determine Z2 are: {R1, C1, Ro, R2, Co} </code></pre>
 </div>
 </div>
-<div id="cell-180" class="cell" data-execution_count="83">
+<div id="cell-180" class="cell" data-execution_count="86">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Z2: </span><span class="sc">{:.3e}</span><span class="st"> Hz'</span>.<span class="bu">format</span>(N(H_sym_Z2.subs(nominal_component_value))<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Z2: -8.885e-3 Hz</code></pre>
 </div>
 </div>
 <p>The zero Z2, evaluates to a system zero at DC and is not one of the RIAA time constants.</p>
-<div id="cell-182" class="cell" data-execution_count="84">
+<div id="cell-182" class="cell" data-execution_count="87">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a>S_C1_H_sym_Z2 <span class="op">=</span> (C1<span class="op">/</span>H_sym_Z2)<span class="op">*</span>(H_sym_Z2.diff(C1))</span>
 <span id="cb123-2"><a href="#cb123-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z2 to C1 is: </span><span class="sc">{:.3e}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_C1_H_sym_Z2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of Z2 to C1 is: -1.580e-4</code></pre>
 </div>
 </div>
-<div id="cell-183" class="cell" data-execution_count="85">
+<div id="cell-183" class="cell" data-execution_count="88">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>S_Co_H_sym_Z2 <span class="op">=</span> (Co<span class="op">/</span>H_sym_Z2)<span class="op">*</span>(H_sym_Z2.diff(Co))</span>
 <span id="cb125-2"><a href="#cb125-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z2 to Co is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_Co_H_sym_Z2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of Z2 to Co is: -1.00</code></pre>
 </div>
 </div>
-<div id="cell-184" class="cell" data-execution_count="86">
+<div id="cell-184" class="cell" data-execution_count="89">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb127"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a>S_R1_H_sym_Z2 <span class="op">=</span> (R1<span class="op">/</span>H_sym_Z2)<span class="op">*</span>(H_sym_Z2.diff(R1))</span>
 <span id="cb127-2"><a href="#cb127-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z2 to R1 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R1_H_sym_Z2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of Z2 to R1 is: -0.90</code></pre>
 </div>
 </div>
-<div id="cell-185" class="cell" data-execution_count="87">
+<div id="cell-185" class="cell" data-execution_count="90">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a>S_R2_H_sym_Z2 <span class="op">=</span> (R2<span class="op">/</span>H_sym_Z2)<span class="op">*</span>(H_sym_Z2.diff(R2))</span>
 <span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z2 to R2 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R2_H_sym_Z2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of Z2 to R2 is: -0.09</code></pre>
 </div>
 </div>
-<div id="cell-186" class="cell" data-execution_count="88">
+<div id="cell-186" class="cell" data-execution_count="91">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb131"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a>S_Ro_H_sym_Z2 <span class="op">=</span> (Ro<span class="op">/</span>H_sym_Z2)<span class="op">*</span>(H_sym_Z2.diff(Ro))</span>
 <span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of Z2 to Ro is: </span><span class="sc">{:.3f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_Ro_H_sym_Z2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1886,7 +1887,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="poles" class="level4" data-number="23.3.8.5">
 <h4 data-number="23.3.8.5" class="anchored" data-anchor-id="poles"><span class="header-section-number">23.3.8.5</span> Poles</h4>
 <p>How many poles are there in the preamp transfer function?</p>
-<div id="cell-188" class="cell" data-execution_count="89">
+<div id="cell-188" class="cell" data-execution_count="92">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'there are </span><span class="sc">{:d}</span><span class="st"> poles in the transfer function'</span>.<span class="bu">format</span>(<span class="bu">len</span>(H_sym_poles)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>there are 4 poles in the transfer function</code></pre>
@@ -1896,28 +1897,28 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="p0" class="level4" data-number="23.3.8.6">
 <h4 data-number="23.3.8.6" class="anchored" data-anchor-id="p0"><span class="header-section-number">23.3.8.6</span> P0</h4>
 <p>The first pole is:</p>
-<div id="cell-190" class="cell" data-execution_count="90">
+<div id="cell-190" class="cell" data-execution_count="93">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a>H_sym_P0 <span class="op">=</span> H_sym_poles[<span class="dv">0</span>]</span>
 <span id="cb135-2"><a href="#cb135-2" aria-hidden="true" tabindex="-1"></a>H_sym_P0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="90">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="93">
 <p><span class="math inline">\(\displaystyle - \frac{1}{C_{1} R_{1}}\)</span></p>
 </div>
 </div>
 <p>The pole P0 evaluates to one of the RIAA time constants.</p>
-<div id="cell-192" class="cell" data-execution_count="91">
+<div id="cell-192" class="cell" data-execution_count="94">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'P0: </span><span class="sc">{:.2f}</span><span class="st">Hz'</span>.<span class="bu">format</span>(N(H_sym_P0.subs(nominal_component_value))<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>P0: -50.63Hz</code></pre>
 </div>
 </div>
-<div id="cell-193" class="cell" data-execution_count="92">
+<div id="cell-193" class="cell" data-execution_count="95">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb138"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a>S_C1_H_sym_P0 <span class="op">=</span> (C1<span class="op">/</span>H_sym_P0)<span class="op">*</span>(H_sym_P0.diff(C1))</span>
 <span id="cb138-2"><a href="#cb138-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P0 to C1 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_C1_H_sym_P0.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of P0 to C1 is: -1.00</code></pre>
 </div>
 </div>
-<div id="cell-194" class="cell" data-execution_count="93">
+<div id="cell-194" class="cell" data-execution_count="96">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a>S_R1_H_sym_P0 <span class="op">=</span> (R1<span class="op">/</span>H_sym_P0)<span class="op">*</span>(H_sym_P0.diff(R1))</span>
 <span id="cb140-2"><a href="#cb140-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P0 to R1 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R1_H_sym_P0.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1928,28 +1929,28 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="p1" class="level4" data-number="23.3.8.7">
 <h4 data-number="23.3.8.7" class="anchored" data-anchor-id="p1"><span class="header-section-number">23.3.8.7</span> P1</h4>
 <p>The second pole is:</p>
-<div id="cell-196" class="cell" data-execution_count="94">
+<div id="cell-196" class="cell" data-execution_count="97">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb142"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a>H_sym_P1 <span class="op">=</span> H_sym_poles[<span class="dv">1</span>]</span>
 <span id="cb142-2"><a href="#cb142-2" aria-hidden="true" tabindex="-1"></a>H_sym_P1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="94">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="97">
 <p><span class="math inline">\(\displaystyle - \frac{1}{Co Ro}\)</span></p>
 </div>
 </div>
 <p>The pole P1 evaluates to a frequency near DC.</p>
-<div id="cell-198" class="cell" data-execution_count="95">
+<div id="cell-198" class="cell" data-execution_count="98">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb143"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb143-1"><a href="#cb143-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'P1: </span><span class="sc">{:.2f}</span><span class="st">Hz'</span>.<span class="bu">format</span>(N(H_sym_P1.subs(nominal_component_value))<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>P1: -1.59Hz</code></pre>
 </div>
 </div>
-<div id="cell-199" class="cell" data-execution_count="96">
+<div id="cell-199" class="cell" data-execution_count="99">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb145"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb145-1"><a href="#cb145-1" aria-hidden="true" tabindex="-1"></a>S_Co_H_sym_P1 <span class="op">=</span> (Co<span class="op">/</span>H_sym_P1)<span class="op">*</span>(H_sym_P1.diff(Co))</span>
 <span id="cb145-2"><a href="#cb145-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P1 to Co is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_Co_H_sym_P1.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of P1 to Co is: -1.00</code></pre>
 </div>
 </div>
-<div id="cell-200" class="cell" data-execution_count="97">
+<div id="cell-200" class="cell" data-execution_count="100">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb147"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb147-1"><a href="#cb147-1" aria-hidden="true" tabindex="-1"></a>S_Ro_H_sym_P1 <span class="op">=</span> (Ro<span class="op">/</span>H_sym_P1)<span class="op">*</span>(H_sym_P1.diff(Ro))</span>
 <span id="cb147-2"><a href="#cb147-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P1 to Ro is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_Ro_H_sym_P1.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1960,47 +1961,47 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="p2" class="level4" data-number="23.3.8.8">
 <h4 data-number="23.3.8.8" class="anchored" data-anchor-id="p2"><span class="header-section-number">23.3.8.8</span> P2</h4>
 <p>The 3rd pole is:</p>
-<div id="cell-202" class="cell" data-execution_count="98">
+<div id="cell-202" class="cell" data-execution_count="101">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb149"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a>H_sym_P2 <span class="op">=</span> H_sym_poles[<span class="dv">2</span>]</span>
 <span id="cb149-2"><a href="#cb149-2" aria-hidden="true" tabindex="-1"></a>H_sym_P2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="98">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="101">
 <p><span class="math inline">\(\displaystyle \frac{- C_{3} R_{3} - C_{4} R_{3} - C_{4} R_{6} - \sqrt{C_{3}^{2} R_{3}^{2} + 2 C_{3} C_{4} R_{3}^{2} - 2 C_{3} C_{4} R_{3} R_{6} + C_{4}^{2} R_{3}^{2} + 2 C_{4}^{2} R_{3} R_{6} + C_{4}^{2} R_{6}^{2}}}{2 C_{3} C_{4} R_{3} R_{6}}\)</span></p>
 </div>
 </div>
-<div id="cell-203" class="cell" data-execution_count="99">
+<div id="cell-203" class="cell" data-execution_count="102">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb150-1"><a href="#cb150-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the components that determine P2 are: </span><span class="sc">{:s}</span><span class="st"> '</span>.<span class="bu">format</span>(<span class="bu">str</span>(H_sym_P2.free_symbols)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>the components that determine P2 are: {R3, R6, C4, C3} </code></pre>
+<pre><code>the components that determine P2 are: {C3, R3, C4, R6} </code></pre>
 </div>
 </div>
-<div id="cell-204" class="cell" data-execution_count="100">
+<div id="cell-204" class="cell" data-execution_count="103">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb152"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb152-1"><a href="#cb152-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'P2: </span><span class="sc">{:.2f}</span><span class="st">Hz'</span>.<span class="bu">format</span>(N(H_sym_P2.subs(nominal_component_value))<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>P2: -2122.88Hz</code></pre>
 </div>
 </div>
-<div id="cell-205" class="cell" data-execution_count="101">
+<div id="cell-205" class="cell" data-execution_count="104">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb154"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb154-1"><a href="#cb154-1" aria-hidden="true" tabindex="-1"></a>S_C3_H_sym_P2 <span class="op">=</span> (C3<span class="op">/</span>H_sym_P2)<span class="op">*</span>(H_sym_P2.diff(C3))</span>
 <span id="cb154-2"><a href="#cb154-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P2 to C3 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_C3_H_sym_P2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of P2 to C3 is: -1.00</code></pre>
 </div>
 </div>
-<div id="cell-206" class="cell" data-execution_count="102">
+<div id="cell-206" class="cell" data-execution_count="105">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb156"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb156-1"><a href="#cb156-1" aria-hidden="true" tabindex="-1"></a>S_C4_H_sym_P2 <span class="op">=</span> (C4<span class="op">/</span>H_sym_P2)<span class="op">*</span>(H_sym_P2.diff(C4))</span>
 <span id="cb156-2"><a href="#cb156-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P2 to C4 is: </span><span class="sc">{:.3e}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_C4_H_sym_P2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of P2 to C4 is: -2.829e-5</code></pre>
 </div>
 </div>
-<div id="cell-207" class="cell" data-execution_count="103">
+<div id="cell-207" class="cell" data-execution_count="106">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb158"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb158-1"><a href="#cb158-1" aria-hidden="true" tabindex="-1"></a>S_R3_H_sym_P2 <span class="op">=</span> (R3<span class="op">/</span>H_sym_P2)<span class="op">*</span>(H_sym_P2.diff(R3))</span>
 <span id="cb158-2"><a href="#cb158-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P2 to R3 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R3_H_sym_P2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of P2 to R3 is: -0.96</code></pre>
 </div>
 </div>
-<div id="cell-208" class="cell" data-execution_count="104">
+<div id="cell-208" class="cell" data-execution_count="107">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb160"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb160-1"><a href="#cb160-1" aria-hidden="true" tabindex="-1"></a>S_R6_H_sym_P2 <span class="op">=</span> (R6<span class="op">/</span>H_sym_P2)<span class="op">*</span>(H_sym_P2.diff(R6))</span>
 <span id="cb160-2"><a href="#cb160-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P2 to R6 is: </span><span class="sc">{:.3f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R6_H_sym_P2.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2011,47 +2012,47 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <section id="p3" class="level4" data-number="23.3.8.9">
 <h4 data-number="23.3.8.9" class="anchored" data-anchor-id="p3"><span class="header-section-number">23.3.8.9</span> P3</h4>
 <p>The 4th pole is:</p>
-<div id="cell-210" class="cell" data-execution_count="105">
+<div id="cell-210" class="cell" data-execution_count="108">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb162"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb162-1"><a href="#cb162-1" aria-hidden="true" tabindex="-1"></a>H_sym_P3 <span class="op">=</span> H_sym_poles[<span class="dv">3</span>]</span>
 <span id="cb162-2"><a href="#cb162-2" aria-hidden="true" tabindex="-1"></a>H_sym_P3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="105">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="108">
 <p><span class="math inline">\(\displaystyle \frac{- C_{3} R_{3} - C_{4} R_{3} - C_{4} R_{6} + \sqrt{C_{3}^{2} R_{3}^{2} + 2 C_{3} C_{4} R_{3}^{2} - 2 C_{3} C_{4} R_{3} R_{6} + C_{4}^{2} R_{3}^{2} + 2 C_{4}^{2} R_{3} R_{6} + C_{4}^{2} R_{6}^{2}}}{2 C_{3} C_{4} R_{3} R_{6}}\)</span></p>
 </div>
 </div>
-<div id="cell-211" class="cell" data-execution_count="106">
+<div id="cell-211" class="cell" data-execution_count="109">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb163"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb163-1"><a href="#cb163-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the components that determine P3 are: </span><span class="sc">{:s}</span><span class="st"> '</span>.<span class="bu">format</span>(<span class="bu">str</span>(H_sym_P3.free_symbols)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>the components that determine P3 are: {R3, R6, C4, C3} </code></pre>
+<pre><code>the components that determine P3 are: {C3, R3, C4, R6} </code></pre>
 </div>
 </div>
-<div id="cell-212" class="cell" data-execution_count="107">
+<div id="cell-212" class="cell" data-execution_count="110">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb165"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb165-1"><a href="#cb165-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'P3: </span><span class="sc">{:.2f}</span><span class="st">Hz'</span>.<span class="bu">format</span>(N(H_sym_P3.subs(nominal_component_value))<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>P3: -1.39Hz</code></pre>
 </div>
 </div>
-<div id="cell-213" class="cell" data-execution_count="108">
+<div id="cell-213" class="cell" data-execution_count="111">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb167"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb167-1"><a href="#cb167-1" aria-hidden="true" tabindex="-1"></a>S_C3_H_sym_P3 <span class="op">=</span> (C3<span class="op">/</span>H_sym_P3)<span class="op">*</span>(H_sym_P3.diff(C3))</span>
 <span id="cb167-2"><a href="#cb167-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P3 to C3 is: </span><span class="sc">{:.2e}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_C3_H_sym_P3.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of P3 to C3 is: -2.83e-5</code></pre>
 </div>
 </div>
-<div id="cell-214" class="cell" data-execution_count="109">
+<div id="cell-214" class="cell" data-execution_count="112">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb169"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb169-1"><a href="#cb169-1" aria-hidden="true" tabindex="-1"></a>S_C4_H_sym_P3 <span class="op">=</span> (C4<span class="op">/</span>H_sym_P3)<span class="op">*</span>(H_sym_P3.diff(C4))</span>
 <span id="cb169-2"><a href="#cb169-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P3 to C5 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_C4_H_sym_P3.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of P3 to C5 is: -1.00</code></pre>
 </div>
 </div>
-<div id="cell-215" class="cell" data-execution_count="110">
+<div id="cell-215" class="cell" data-execution_count="113">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb171"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb171-1"><a href="#cb171-1" aria-hidden="true" tabindex="-1"></a>S_R3_H_sym_P3 <span class="op">=</span> (R3<span class="op">/</span>H_sym_P3)<span class="op">*</span>(H_sym_P3.diff(R3))</span>
 <span id="cb171-2"><a href="#cb171-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P3 to R3 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R3_H_sym_P3.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>the sensitivity of P3 to R3 is: -0.04</code></pre>
 </div>
 </div>
-<div id="cell-216" class="cell" data-execution_count="111">
+<div id="cell-216" class="cell" data-execution_count="114">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb173"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb173-1"><a href="#cb173-1" aria-hidden="true" tabindex="-1"></a>S_R6_H_sym_P3 <span class="op">=</span> (R6<span class="op">/</span>H_sym_P3)<span class="op">*</span>(H_sym_P3.diff(R6))</span>
 <span id="cb173-2"><a href="#cb173-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'the sensitivity of P3 to R6 is: </span><span class="sc">{:.2f}</span><span class="st">'</span>.<span class="bu">format</span>(N(S_R6_H_sym_P3.subs(nominal_component_value))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2169,7 +2170,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <h3 data-number="23.3.10" class="anchored" data-anchor-id="monte-carlo-simulation"><span class="header-section-number">23.3.10</span> Monte Carlo simulation</h3>
 <p>In this analysis the circuit equations are solved after assigning random element values from within the tolerance band to the components. This simulates building a large number of circuits with components chosen at random from bins or reals of components during the board stuffing process. All the components are required to meet their specifications, but are allowed to have some variation according to their tolerance. For example a 1% 2k resistor can range from 1980 to 2020 <span class="math inline">\(\Omega\)</span>. In addition to the components initial tolerance, the temperature coefficient and aging of parameters can also be included.</p>
 <p>In this simulation, I’m only including the initial tolerances of parameters and I’m assuming the distribution is uniform. The NumPy function random.uniform is used to generate the random values within the tolerance range, however, for this function, the high end-point value may or may not be included in the range depending on floating-point rounding, so if this is important, some adjustments to the code are required. The NumPy function random.seed is used to re-seed the random number generator.</p>
-<div id="cell-218" class="cell" data-execution_count="112">
+<div id="cell-218" class="cell" data-execution_count="115">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb175"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb175-1"><a href="#cb175-1" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> <span class="dv">20</span> <span class="co"># number of simulations to run</span></span>
 <span id="cb175-2"><a href="#cb175-2" aria-hidden="true" tabindex="-1"></a>new_x_axis_range <span class="op">=</span> np.logspace(<span class="dv">1</span>, <span class="fl">5.5</span>, <span class="dv">100</span>, endpoint<span class="op">=</span><span class="va">True</span>)<span class="op">*</span><span class="dv">2</span><span class="op">*</span>np.pi</span>
 <span id="cb175-3"><a href="#cb175-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2182,7 +2183,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <span id="cb175-10"><a href="#cb175-10" aria-hidden="true" tabindex="-1"></a>random.seed(a<span class="op">=</span><span class="va">None</span>, version<span class="op">=</span><span class="dv">2</span>) <span class="co"># re-seed the random number generator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The following takes about 15 seconds to run on for num=20 on an i3 machine.</p>
-<div id="cell-220" class="cell" data-execution_count="113">
+<div id="cell-220" class="cell" data-execution_count="116">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb176"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb176-1"><a href="#cb176-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>,num):</span>
 <span id="cb176-2"><a href="#cb176-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb176-3"><a href="#cb176-3" aria-hidden="true" tabindex="-1"></a>    component_values_tol[Ro] <span class="op">=</span> random.uniform(nominal_component_value[Ro]<span class="op">-</span>nominal_component_value[Ro]<span class="op">*</span><span class="fl">0.01</span>,nominal_component_value[Ro]<span class="op">+</span>nominal_component_value[Ro]<span class="op">*</span><span class="fl">0.01</span>)</span>
@@ -2225,7 +2226,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 </section>
 <section id="preamplifier-deviation-from-riaa-response-1" class="level3" data-number="23.3.11">
 <h3 data-number="23.3.11" class="anchored" data-anchor-id="preamplifier-deviation-from-riaa-response-1"><span class="header-section-number">23.3.11</span> Preamplifier deviation from RIAA response</h3>
-<div id="cell-222" class="cell" data-execution_count="114">
+<div id="cell-222" class="cell" data-execution_count="117">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb177"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb177-1"><a href="#cb177-1" aria-hidden="true" tabindex="-1"></a>fig, ax1 <span class="op">=</span> plt.subplots()</span>
 <span id="cb177-2"><a href="#cb177-2" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">'magnitude, dB'</span>)</span>
 <span id="cb177-3"><a href="#cb177-3" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">'frequency, Hz'</span>)</span>
@@ -2271,14 +2272,14 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <li>maximum aging or drift of parameter values</li>
 </ul>
 <p>Since we usually can’t tell by inspection which combination of minimum and maximum values will give the worst case, we can run a number of simulations in which all combinations of minimum and maximum variations are included. From the family of results we can look for the worst case.</p>
-<div id="cell-224" class="cell" data-execution_count="115">
+<div id="cell-224" class="cell" data-execution_count="118">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb178"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb178-1"><a href="#cb178-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'number of components: </span><span class="sc">{:d}</span><span class="st">'</span>.<span class="bu">format</span>(<span class="bu">len</span>(nominal_component_value)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>number of components: 14</code></pre>
 </div>
 </div>
 <p>How many min and max combinations?</p>
-<div id="cell-226" class="cell" data-execution_count="116">
+<div id="cell-226" class="cell" data-execution_count="119">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb180"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb180-1"><a href="#cb180-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'number of min and max combinations: </span><span class="sc">{:,d}</span><span class="st">'</span>.<span class="bu">format</span>(<span class="dv">2</span><span class="op">**</span><span class="dv">14</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>number of min and max combinations: 16,384</code></pre>
@@ -2286,12 +2287,12 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 </div>
 <p>16 thousand simulation runs too many. From the sensitivity analysis above, only R1, R2, R3, R6, Ro, C1 and C3 are sensitive. Running all combinations of the min and max tolerance for this set is reasonable and is <span class="math inline">\(2^7=128\)</span> combinations.</p>
 <p>The tolerances for each of the components is defined below:</p>
-<div id="cell-228" class="cell" data-execution_count="117">
+<div id="cell-228" class="cell" data-execution_count="120">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb182"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb182-1"><a href="#cb182-1" aria-hidden="true" tabindex="-1"></a>Tol <span class="op">=</span> {Ro:<span class="fl">0.01</span>,R1:<span class="fl">0.01</span>,R2:<span class="fl">0.01</span>,R3:<span class="fl">0.01</span>,R6:<span class="fl">0.01</span>,C1:<span class="fl">0.02</span>,C3:<span class="fl">0.01</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Only C1 has a tolerance other than 1%.</p>
 <p>The array ‘run’ is created that consists of a binary count, with leading zeros from 0 to 127. Then the zero values are replaced with -1.</p>
-<div id="cell-230" class="cell" data-execution_count="118">
+<div id="cell-230" class="cell" data-execution_count="121">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb183"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb183-1"><a href="#cb183-1" aria-hidden="true" tabindex="-1"></a>run <span class="op">=</span> []</span>
 <span id="cb183-2"><a href="#cb183-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>,<span class="dv">2</span><span class="op">**</span>(<span class="bu">len</span>(Tol))):</span>
 <span id="cb183-3"><a href="#cb183-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">=</span> <span class="bu">list</span>(<span class="st">'</span><span class="sc">{:07b}</span><span class="st">'</span>.<span class="bu">format</span>(i)) <span class="co"># include leading zeros</span></span>
@@ -2303,21 +2304,21 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <span id="cb183-9"><a href="#cb183-9" aria-hidden="true" tabindex="-1"></a>run <span class="op">=</span> np.where(run <span class="op">==</span> <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, run)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The first row of run is:</p>
-<div id="cell-232" class="cell" data-execution_count="119">
+<div id="cell-232" class="cell" data-execution_count="122">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb184"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb184-1"><a href="#cb184-1" aria-hidden="true" tabindex="-1"></a>run[<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="119">
+<div class="cell-output cell-output-display" data-execution_count="122">
 <pre><code>array([-1, -1, -1, -1, -1, -1, -1])</code></pre>
 </div>
 </div>
 <p>In the for loop below, at i = 0, run[0] would be all -1’s and this could apply the low tolerance range to the nominal component values.</p>
-<div id="cell-234" class="cell" data-execution_count="120">
+<div id="cell-234" class="cell" data-execution_count="123">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb186"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb186-1"><a href="#cb186-1" aria-hidden="true" tabindex="-1"></a>run[<span class="op">-</span><span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="120">
+<div class="cell-output cell-output-display" data-execution_count="123">
 <pre><code>array([1, 1, 1, 1, 1, 1, 1])</code></pre>
 </div>
 </div>
 <p>The last time through the for loop, where i = 127, run[-1] is all 1’s and this would apply the high tolerance range to the nominal component values. Between i = 0 and i = 127, all combinations of minimum and maximum tolerance are applied.</p>
-<div id="cell-236" class="cell" data-execution_count="121">
+<div id="cell-236" class="cell" data-execution_count="124">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb188"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb188-1"><a href="#cb188-1" aria-hidden="true" tabindex="-1"></a>new_x_axis_range <span class="op">=</span> np.logspace(<span class="dv">1</span>, <span class="fl">5.5</span>, <span class="dv">100</span>, endpoint<span class="op">=</span><span class="va">True</span>)<span class="op">*</span><span class="dv">2</span><span class="op">*</span>np.pi</span>
 <span id="cb188-2"><a href="#cb188-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb188-3"><a href="#cb188-3" aria-hidden="true" tabindex="-1"></a><span class="co"># make some arrays to hold the results</span></span>
@@ -2325,7 +2326,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <span id="cb188-5"><a href="#cb188-5" aria-hidden="true" tabindex="-1"></a>phase_ans <span class="op">=</span> np.zeros(shape<span class="op">=</span>(<span class="bu">len</span>(run),<span class="bu">len</span>(new_x_axis_range)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The following cell takes about 90 seconds to run on my i3-8130U 2.20GHz laptop.</p>
-<div id="cell-238" class="cell" data-execution_count="122">
+<div id="cell-238" class="cell" data-execution_count="125">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb189"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb189-1"><a href="#cb189-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(run)):</span>
 <span id="cb189-2"><a href="#cb189-2" aria-hidden="true" tabindex="-1"></a>    component_values_tol[Ro] <span class="op">=</span> nominal_component_value[Ro]<span class="op">*</span>(<span class="dv">1</span><span class="op">+</span>run[i][<span class="dv">0</span>]<span class="op">*</span>Tol[Ro])</span>
 <span id="cb189-3"><a href="#cb189-3" aria-hidden="true" tabindex="-1"></a>    component_values_tol[Rp] <span class="op">=</span> nominal_component_value[Rp]</span>
@@ -2363,7 +2364,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
 <span id="cb189-35"><a href="#cb189-35" aria-hidden="true" tabindex="-1"></a>    mag_ans[i] <span class="op">=</span> mag_preamp_sys_tol</span>
 <span id="cb189-36"><a href="#cb189-36" aria-hidden="true" tabindex="-1"></a>    phase_ans[i] <span class="op">=</span> phase_preamp_sys_tol</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-239" class="cell" data-execution_count="123">
+<div id="cell-239" class="cell" data-execution_count="126">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb190"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb190-1"><a href="#cb190-1" aria-hidden="true" tabindex="-1"></a>fig, ax1 <span class="op">=</span> plt.subplots()</span>
 <span id="cb190-2"><a href="#cb190-2" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">'magnitude, dB'</span>)</span>
 <span id="cb190-3"><a href="#cb190-3" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">'frequency, Hz'</span>)</span>
@@ -2500,16 +2501,16 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -2537,7 +2538,8 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2546,8 +2548,69 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2561,6 +2624,7 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2723,44 +2787,54 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2859,7 +2933,10 @@ Update this comment - As is evident in the plot above, the results from LTSpice 
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./Op Amp circuits.html" class="pagination-link" aria-label="Op Amp Circuits">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Op Amp Circuits</span></span>

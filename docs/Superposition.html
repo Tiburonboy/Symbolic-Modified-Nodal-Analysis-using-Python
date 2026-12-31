@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>14&nbsp; Superposition – Symbolic Modified Nodal Analysis&lt;br&gt;using Python</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -69,15 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./State-variable-filter.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d6667c7b59069bf82d0268b148e64a53.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-13524459970bd257a6f32e50be834f73.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -110,7 +116,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -141,17 +147,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Superposition.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Superposition</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Superposition.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Superposition</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -162,10 +168,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Symbolic Modified Nodal Analysis<br>using Python</a> 
         <div class="sidebar-tools-main">
@@ -255,12 +259,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./Example-problems.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Example Problems</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Example Problems</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Example Problems">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Two port parameters.html" class="sidebar-item-text sidebar-link">
@@ -380,12 +384,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./Validation-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Validation Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Validation Tests</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Validation Tests">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./test_1.html" class="sidebar-item-text sidebar-link">
@@ -486,13 +490,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./SymMNA_py.html" class="sidebar-item-text sidebar-link">
@@ -526,7 +527,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./History_of_Electric_Circuit_Analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">History of Electric Circuit Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">The History of Electric Circuit Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -543,7 +544,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -562,9 +563,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Superposition.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Superposition</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Superposition.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Superposition</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-superposition" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Superposition</span></span></h1>
 </div>
@@ -667,7 +668,7 @@ R8 9 0 100
 R2 3 12 20
 K1 L3 L4 0.4</code></pre>
 <p>The following Python modules are used in this analysis.</p>
-<div id="cell-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="24">
+<div id="cell-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tabulate <span class="im">import</span> tabulate</span>
@@ -677,7 +678,7 @@ K1 L3 L4 0.4</code></pre>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>init_printing()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>In electrical engineering, a time invarient sinusudial signals can be represented either by polar or rectangular notation. The function polar converts the polar representation, also called a phasor to rectangular notation and the second function converts rectangular notation to magnitude and phase.</p>
-<div id="cell-4" class="cell" data-execution_count="25">
+<div id="cell-4" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> polar2rec(mag, ang, units<span class="op">=</span><span class="st">'deg'</span>):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">''' polar to rectangular conversion</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">        mag: float</span></span>
@@ -705,7 +706,7 @@ K1 L3 L4 0.4</code></pre>
 <section id="load-the-netlist" class="level3" data-number="14.2.1">
 <h3 data-number="14.2.1" class="anchored" data-anchor-id="load-the-netlist"><span class="header-section-number">14.2.1</span> Load the netlist</h3>
 <p>The netlist generated by LTSpice is pasted into the cell below and some edits were made to remove the inductor series resistance and the independent sources are set to their DC values.</p>
-<div id="cell-6" class="cell" data-execution_count="26">
+<div id="cell-6" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="st">V1 6 1 5 </span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="st">V2 10 12 0 </span></span>
@@ -734,7 +735,7 @@ K1 L3 L4 0.4</code></pre>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Generate the network equations.</p>
-<div id="cell-8" class="cell" data-execution_count="27">
+<div id="cell-8" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>report, network_df, df2, A, X, Z <span class="op">=</span> SymMNA.smna(net_list)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matricies into SymPy </span></span>
@@ -750,14 +751,14 @@ K1 L3 L4 0.4</code></pre>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>element_values <span class="op">=</span> SymMNA.get_part_values(network_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Generate markdown text to display the network equations.</p>
-<div id="cell-10" class="cell" data-execution_count="28">
+<div id="cell-10" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(X)):</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(Eq((A<span class="op">*</span>X)[i:i<span class="op">+</span><span class="dv">1</span>][<span class="dv">0</span>],Z[i])))</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="28">
-<p><span class="math inline">\(- C_{1} s v_{3} + I_{L1} - I_{V1} + v_{1} \left(C_{1} s + \frac{1}{R_{1}}\right) - \frac{v_{2}}{R_{1}} = 0\)</span><br><span class="math inline">\(v_{2} \cdot \left(\frac{1}{R_{9}} + \frac{1}{R_{1}}\right) - \frac{v_{10}}{R_{9}} - \frac{v_{1}}{R_{1}} = 0\)</span><br><span class="math inline">\(- C_{1} s v_{1} - I_{H1} + v_{3} \left(C_{1} s + \frac{1}{R_{3}} + \frac{1}{R_{2}}\right) - \frac{v_{4}}{R_{3}} - \frac{v_{12}}{R_{2}} = - I_{1}\)</span><br><span class="math inline">\(- C_{2} s v_{13} + I_{L2} + v_{4} \left(C_{2} s + \frac{1}{R_{3}}\right) - \frac{v_{3}}{R_{3}} = I_{1}\)</span><br><span class="math inline">\(- I_{L1} - \frac{v_{14}}{R_{4}} + \frac{v_{5}}{R_{4}} = 0\)</span><br><span class="math inline">\(I_{V1} + \frac{v_{6}}{R_{5}} - \frac{v_{9}}{R_{5}} = 0\)</span><br><span class="math inline">\(I_{H1} + \frac{v_{7}}{R_{6}} = 0\)</span><br><span class="math inline">\(- I_{L2} + \frac{v_{8}}{R_{7}} = 0\)</span><br><span class="math inline">\(v_{9} \cdot \left(\frac{1}{R_{8}} + \frac{1}{R_{5}} + \frac{1}{R_{10}}\right) - \frac{v_{6}}{R_{5}} - \frac{v_{11}}{R_{10}} = 0\)</span><br><span class="math inline">\(I_{V2} + \frac{v_{10}}{R_{9}} - \frac{v_{2}}{R_{9}} = 0\)</span><br><span class="math inline">\(I_{L3} + \frac{v_{11}}{R_{10}} - \frac{v_{9}}{R_{10}} = 0\)</span><br><span class="math inline">\(- C_{3} s v_{13} - I_{V2} - g_{1} v_{2} + g_{1} v_{8} + v_{12} \left(C_{3} s + \frac{1}{R_{2}} + \frac{1}{R_{11}}\right) - \frac{v_{3}}{R_{2}} - \frac{v_{14}}{R_{11}} = 0\)</span><br><span class="math inline">\(- C_{2} s v_{4} - C_{3} s v_{12} - I_{L4} + v_{13} \left(C_{2} s + C_{3} s\right) = 0\)</span><br><span class="math inline">\(- I_{L3} + I_{L4} + g_{1} v_{2} - g_{1} v_{8} + v_{14} \cdot \left(\frac{1}{R_{4}} + \frac{1}{R_{11}}\right) - \frac{v_{5}}{R_{4}} - \frac{v_{12}}{R_{11}} = 0\)</span><br><span class="math inline">\(- v_{1} + v_{6} = V_{1}\)</span><br><span class="math inline">\(v_{10} - v_{12} = V_{2}\)</span><br><span class="math inline">\(- I_{L3} L_{3} s - I_{L4} M_{1} s + v_{11} - v_{14} = 0\)</span><br><span class="math inline">\(- I_{L1} L_{1} s + v_{1} - v_{5} = 0\)</span><br><span class="math inline">\(- I_{L3} M_{1} s - I_{L4} L_{4} s - v_{13} + v_{14} = 0\)</span><br><span class="math inline">\(- I_{L2} L_{2} s + v_{4} - v_{8} = 0\)</span><br><span class="math inline">\(- I_{V2} h_{1} - v_{3} + v_{7} = 0\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
+<p><span class="math inline">\(- C_{1} s v_{3} + I_{L1} - I_{V1} + v_{1} \left(C_{1} s + \frac{1}{R_{1}}\right) - \frac{v_{2}}{R_{1}} = 0\)</span><br><span class="math inline">\(v_{2} \left(\frac{1}{R_{9}} + \frac{1}{R_{1}}\right) - \frac{v_{10}}{R_{9}} - \frac{v_{1}}{R_{1}} = 0\)</span><br><span class="math inline">\(- C_{1} s v_{1} - I_{H1} + v_{3} \left(C_{1} s + \frac{1}{R_{3}} + \frac{1}{R_{2}}\right) - \frac{v_{4}}{R_{3}} - \frac{v_{12}}{R_{2}} = - I_{1}\)</span><br><span class="math inline">\(- C_{2} s v_{13} + I_{L2} + v_{4} \left(C_{2} s + \frac{1}{R_{3}}\right) - \frac{v_{3}}{R_{3}} = I_{1}\)</span><br><span class="math inline">\(- I_{L1} - \frac{v_{14}}{R_{4}} + \frac{v_{5}}{R_{4}} = 0\)</span><br><span class="math inline">\(I_{V1} + \frac{v_{6}}{R_{5}} - \frac{v_{9}}{R_{5}} = 0\)</span><br><span class="math inline">\(I_{H1} + \frac{v_{7}}{R_{6}} = 0\)</span><br><span class="math inline">\(- I_{L2} + \frac{v_{8}}{R_{7}} = 0\)</span><br><span class="math inline">\(v_{9} \left(\frac{1}{R_{8}} + \frac{1}{R_{5}} + \frac{1}{R_{10}}\right) - \frac{v_{6}}{R_{5}} - \frac{v_{11}}{R_{10}} = 0\)</span><br><span class="math inline">\(I_{V2} + \frac{v_{10}}{R_{9}} - \frac{v_{2}}{R_{9}} = 0\)</span><br><span class="math inline">\(I_{L3} + \frac{v_{11}}{R_{10}} - \frac{v_{9}}{R_{10}} = 0\)</span><br><span class="math inline">\(- C_{3} s v_{13} - I_{V2} - g_{1} v_{2} + g_{1} v_{8} + v_{12} \left(C_{3} s + \frac{1}{R_{2}} + \frac{1}{R_{11}}\right) - \frac{v_{3}}{R_{2}} - \frac{v_{14}}{R_{11}} = 0\)</span><br><span class="math inline">\(- C_{2} s v_{4} - C_{3} s v_{12} - I_{L4} + v_{13} \left(C_{2} s + C_{3} s\right) = 0\)</span><br><span class="math inline">\(- I_{L3} + I_{L4} + g_{1} v_{2} - g_{1} v_{8} + v_{14} \left(\frac{1}{R_{4}} + \frac{1}{R_{11}}\right) - \frac{v_{5}}{R_{4}} - \frac{v_{12}}{R_{11}} = 0\)</span><br><span class="math inline">\(- v_{1} + v_{6} = V_{1}\)</span><br><span class="math inline">\(v_{10} - v_{12} = V_{2}\)</span><br><span class="math inline">\(- I_{L3} L_{3} s - I_{L4} M_{1} s + v_{11} - v_{14} = 0\)</span><br><span class="math inline">\(- I_{L1} L_{1} s + v_{1} - v_{5} = 0\)</span><br><span class="math inline">\(- I_{L3} M_{1} s - I_{L4} L_{4} s - v_{13} + v_{14} = 0\)</span><br><span class="math inline">\(- I_{L2} L_{2} s + v_{4} - v_{8} = 0\)</span><br><span class="math inline">\(- I_{V2} h_{1} - v_{3} + v_{7} = 0\)</span><br></p>
 </div>
 </div>
 <p>As shown above MNA generated many equations and these would be difficult to solve by hand and a symbolic soultion would take a lot of computing time. The equations are displace in matrix notation.</p>
@@ -766,7 +767,7 @@ K1 L3 L4 0.4</code></pre>
 <section id="dc-operating-point" class="level2" data-number="14.3">
 <h2 data-number="14.3" class="anchored" data-anchor-id="dc-operating-point"><span class="header-section-number">14.3</span> DC operating point</h2>
 <p>Determin the mutual inductance from <span class="math inline">\(K1\)</span></p>
-<div id="cell-14" class="cell" data-execution_count="29">
+<div id="cell-14" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>K1 <span class="op">=</span> symbols(<span class="st">'K1'</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate the coupling constant from the mutual inductance</span></span>
@@ -777,7 +778,7 @@ K1 L3 L4 0.4</code></pre>
 </div>
 </div>
 <p>Use the elements numerical values.</p>
-<div id="cell-16" class="cell" data-execution_count="30">
+<div id="cell-16" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>NE_dc <span class="op">=</span> NE.subs({s:<span class="dv">0</span>})</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -786,12 +787,12 @@ K1 L3 L4 0.4</code></pre>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_dc.rhs[i]),latex(NE_dc.lhs[i]))</span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="30">
-<p><span class="math inline">\(0 = I_{L1} - I_{V1} + 0.01 v_{1} - 0.01 v_{2}\)</span><br><span class="math inline">\(0 = - 0.01 v_{1} - 0.1 v_{10} + 0.11 v_{2}\)</span><br><span class="math inline">\(-2.0 = - I_{H1} - 0.05 v_{12} + 0.0633333333333333 v_{3} - 0.0133333333333333 v_{4}\)</span><br><span class="math inline">\(2.0 = I_{L2} - 0.0133333333333333 v_{3} + 0.0133333333333333 v_{4}\)</span><br><span class="math inline">\(0 = - I_{L1} - 1.0 v_{14} + 1.0 v_{5}\)</span><br><span class="math inline">\(0 = I_{V1} + 0.1 v_{6} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = I_{H1} + 0.02 v_{7}\)</span><br><span class="math inline">\(0 = - I_{L2} + 0.005 v_{8}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} - 0.1 v_{6} + 1.11 v_{9}\)</span><br><span class="math inline">\(0 = I_{V2} + 0.1 v_{10} - 0.1 v_{2}\)</span><br><span class="math inline">\(0 = I_{L3} + 1.0 v_{11} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - I_{V2} + 0.15 v_{12} - 0.1 v_{14} - 2.0 v_{2} - 0.05 v_{3} + 2.0 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L4}\)</span><br><span class="math inline">\(0 = - I_{L3} + I_{L4} - 0.1 v_{12} + 1.1 v_{14} + 2.0 v_{2} - 1.0 v_{5} - 2.0 v_{8}\)</span><br><span class="math inline">\(5.0 = - v_{1} + v_{6}\)</span><br><span class="math inline">\(0 = v_{10} - v_{12}\)</span><br><span class="math inline">\(0 = v_{11} - v_{14}\)</span><br><span class="math inline">\(0 = v_{1} - v_{5}\)</span><br><span class="math inline">\(0 = - v_{13} + v_{14}\)</span><br><span class="math inline">\(0 = v_{4} - v_{8}\)</span><br><span class="math inline">\(0 = - 2.0 I_{V2} - v_{3} + v_{7}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="7">
+<p><span class="math inline">\(0 = I_{L1} - I_{V1} + 0.01 v_{1} - 0.01 v_{2}\)</span><br><span class="math inline">\(0 = - 0.01 v_{1} - 0.1 v_{10} + 0.11 v_{2}\)</span><br><span class="math inline">\(-2.0 = - I_{H1} - 0.05 v_{12} + 0.0633333333333333 v_{3} - 0.0133333333333333 v_{4}\)</span><br><span class="math inline">\(2.0 = I_{L2} - 0.0133333333333333 v_{3} + 0.0133333333333333 v_{4}\)</span><br><span class="math inline">\(0 = - I_{L1} - 1.0 v_{14} + 1.0 v_{5}\)</span><br><span class="math inline">\(0 = I_{V1} + 0.1 v_{6} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = I_{H1} + 0.02 v_{7}\)</span><br><span class="math inline">\(0 = - I_{L2} + 0.005 v_{8}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} - 0.1 v_{6} + 1.11 v_{9}\)</span><br><span class="math inline">\(0 = I_{V2} + 0.1 v_{10} - 0.1 v_{2}\)</span><br><span class="math inline">\(0 = I_{L3} + 1.0 v_{11} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - I_{V2} + 0.15 v_{12} - 0.1 v_{14} - 2.0 v_{2} - 0.05 v_{3} + 2.0 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L4}\)</span><br><span class="math inline">\(0 = - I_{L3} + I_{L4} - 0.1 v_{12} + 1.1 v_{14} + 2.0 v_{2} - 1.0 v_{5} - 2.0 v_{8}\)</span><br><span class="math inline">\(5.0 = - v_{1} + v_{6}\)</span><br><span class="math inline">\(0.0 = v_{10} - v_{12}\)</span><br><span class="math inline">\(0 = v_{11} - v_{14}\)</span><br><span class="math inline">\(0 = v_{1} - v_{5}\)</span><br><span class="math inline">\(0 = - v_{13} + v_{14}\)</span><br><span class="math inline">\(0 = v_{4} - v_{8}\)</span><br><span class="math inline">\(0 = - 2.0 I_{V2} - v_{3} + v_{7}\)</span><br></p>
 </div>
 </div>
 <p>Solve the network equations and display the results.</p>
-<div id="cell-18" class="cell" data-execution_count="31">
+<div id="cell-18" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>U_dc <span class="op">=</span> solve(NE_dc,X)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>]</span>
@@ -804,7 +805,19 @@ K1 L3 L4 0.4</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>unknown             mag
 ---------  ------------
+I_H1         -11.672055
+I_L1          20.466765
+I_L2           2.823749
+I_L3          15.493164
+I_L4           0.000000
+I_V1          -0.997360
+I_V2         -21.464126
 v1         -1444.606764
+v10          916.447056
+v11        -1465.073530
+v12          916.447056
+v13        -1465.073530
+v14        -1465.073530
 v2           701.805800
 v3           626.530983
 v4           564.749806
@@ -812,19 +825,7 @@ v5         -1444.606764
 v6         -1439.606764
 v7           583.602732
 v8           564.749806
-v9         -1449.580366
-v10          916.447056
-v11        -1465.073530
-v12          916.447056
-v13        -1465.073530
-v14        -1465.073530
-I_V1          -0.997360
-I_V2         -21.464126
-I_L3          15.493164
-I_L1          20.466765
-I_L4           0.000000
-I_L2           2.823749
-I_H1         -11.672055</code></pre>
+v9         -1449.580366</code></pre>
 </div>
 </div>
 <p>LTSpice results:</p>
@@ -868,7 +869,7 @@ I(G1):   -274.112    device_current
 I(V1):   -0.99736    device_current
 I(V2):   -21.4641    device_current</code></pre>
 <p>Store the results in a Pandas dataframe.</p>
-<div id="cell-21" class="cell" data-execution_count="32">
+<div id="cell-21" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>solutions <span class="op">=</span> pd.DataFrame(U_dc.items(), columns<span class="op">=</span>[<span class="st">'unk'</span>, <span class="st">'w=DC'</span>])</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>solutions <span class="op">=</span> solutions.set_index(<span class="st">'unk'</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>solutions[<span class="st">'w=DC'</span>] <span class="op">=</span> solutions[<span class="st">'w=DC'</span>].astype(<span class="bu">float</span>)</span>
@@ -878,12 +879,12 @@ I(V2):   -21.4641    device_current</code></pre>
 <section id="independent-sources-each-with-a-different-frequency" class="level2" data-number="14.4">
 <h2 data-number="14.4" class="anchored" data-anchor-id="independent-sources-each-with-a-different-frequency"><span class="header-section-number">14.4</span> Independent sources each with a different frequency</h2>
 <p>The independent sources V1 and I1 each have different amplitudes, phases and frequencies. First we will solve the network equations for when V1 is active and I1 is set to zero. The following code set I1 to zero and calls the function polar2rec to convert the amplitude and phase to rectangular notation.</p>
-<div id="cell-23" class="cell" data-execution_count="33">
+<div id="cell-23" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>element_values[I1] <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>element_values[V1] <span class="op">=</span> polar2rec(<span class="dv">7</span>, <span class="dv">135</span>, units<span class="op">=</span><span class="st">'deg'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Solve equations for <span class="math inline">\(\omega\)</span> equal to 3 Hz. The value for <span class="math inline">\(\omega\)</span> is calculated by: <span class="math inline">\(\omega = 2 \pi 3\)</span>, then use the substitute function to set <span class="math inline">\(s = 2 \pi 3j\)</span>. Then display the network equations with numerical values.</p>
-<div id="cell-25" class="cell" data-execution_count="34">
+<div id="cell-25" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>omega <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span><span class="dv">3</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>NE_w1 <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>NE_w1 <span class="op">=</span> NE_w1.subs({s:omega<span class="op">*</span><span class="ot">1j</span>})</span>
@@ -893,12 +894,12 @@ I(V2):   -21.4641    device_current</code></pre>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_w1.rhs[i]),latex(NE_w1.lhs[i]))</span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="34">
-<p><span class="math inline">\(0 = I_{L1} - I_{V1} + v_{1} \cdot \left(0.01 + 0.429581379451868 i\right) - 0.01 v_{2} - 0.429581379451868 i v_{3}\)</span><br><span class="math inline">\(0 = - 0.01 v_{1} - 0.1 v_{10} + 0.11 v_{2}\)</span><br><span class="math inline">\(0 = - I_{H1} - 0.429581379451868 i v_{1} - 0.05 v_{12} + v_{3} \cdot \left(0.0633333333333333 + 0.429581379451868 i\right) - 0.0133333333333333 v_{4}\)</span><br><span class="math inline">\(0 = I_{L2} - 0.159146800645552 i v_{13} - 0.0133333333333333 v_{3} + v_{4} \cdot \left(0.0133333333333333 + 0.159146800645552 i\right)\)</span><br><span class="math inline">\(0 = - I_{L1} - 1.0 v_{14} + 1.0 v_{5}\)</span><br><span class="math inline">\(0 = I_{V1} + 0.1 v_{6} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = I_{H1} + 0.02 v_{7}\)</span><br><span class="math inline">\(0 = - I_{L2} + 0.005 v_{8}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} - 0.1 v_{6} + 1.11 v_{9}\)</span><br><span class="math inline">\(0 = I_{V2} + 0.1 v_{10} - 0.1 v_{2}\)</span><br><span class="math inline">\(0 = I_{L3} + 1.0 v_{11} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - I_{V2} + v_{12} \cdot \left(0.15 + 0.238635377966681 i\right) - 0.238635377966681 i v_{13} - 0.1 v_{14} - 2.0 v_{2} - 0.05 v_{3} + 2.0 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.238635377966681 i v_{12} + 0.397782178612232 i v_{13} - 0.159146800645552 i v_{4}\)</span><br><span class="math inline">\(0 = - I_{L3} + I_{L4} - 0.1 v_{12} + 1.1 v_{14} + 2.0 v_{2} - 1.0 v_{5} - 2.0 v_{8}\)</span><br><span class="math inline">\(-4.94974746830583 + 4.94974746830583 i = - v_{1} + v_{6}\)</span><br><span class="math inline">\(0 = v_{10} - v_{12}\)</span><br><span class="math inline">\(0 = - 56.5486677646163 i I_{L3} - 18.4687175543308 i I_{L4} + v_{11} - v_{14}\)</span><br><span class="math inline">\(0 = - 94.2477796076938 i I_{L1} + v_{1} - v_{5}\)</span><br><span class="math inline">\(0 = - 18.4687175543308 i I_{L3} - 37.6991118430775 i I_{L4} - v_{13} + v_{14}\)</span><br><span class="math inline">\(0 = - 131.946891450771 i I_{L2} + v_{4} - v_{8}\)</span><br><span class="math inline">\(0 = - 2.0 I_{V2} - v_{3} + v_{7}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="11">
+<p><span class="math inline">\(0 = I_{L1} - I_{V1} + v_{1} \left(0.01 + 0.429581379451868 i\right) - 0.01 v_{2} - 0.429581379451868 i v_{3}\)</span><br><span class="math inline">\(0 = - 0.01 v_{1} - 0.1 v_{10} + 0.11 v_{2}\)</span><br><span class="math inline">\(0 = - I_{H1} - 0.429581379451868 i v_{1} - 0.05 v_{12} + v_{3} \left(0.0633333333333333 + 0.429581379451868 i\right) - 0.0133333333333333 v_{4}\)</span><br><span class="math inline">\(0 = I_{L2} - 0.159146800645552 i v_{13} - 0.0133333333333333 v_{3} + v_{4} \left(0.0133333333333333 + 0.159146800645552 i\right)\)</span><br><span class="math inline">\(0 = - I_{L1} - 1.0 v_{14} + 1.0 v_{5}\)</span><br><span class="math inline">\(0 = I_{V1} + 0.1 v_{6} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = I_{H1} + 0.02 v_{7}\)</span><br><span class="math inline">\(0 = - I_{L2} + 0.005 v_{8}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} - 0.1 v_{6} + 1.11 v_{9}\)</span><br><span class="math inline">\(0 = I_{V2} + 0.1 v_{10} - 0.1 v_{2}\)</span><br><span class="math inline">\(0 = I_{L3} + 1.0 v_{11} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - I_{V2} + v_{12} \left(0.15 + 0.238635377966681 i\right) - 0.238635377966681 i v_{13} - 0.1 v_{14} - 2.0 v_{2} - 0.05 v_{3} + 2.0 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.238635377966681 i v_{12} + 0.397782178612232 i v_{13} - 0.159146800645552 i v_{4}\)</span><br><span class="math inline">\(0 = - I_{L3} + I_{L4} - 0.1 v_{12} + 1.1 v_{14} + 2.0 v_{2} - 1.0 v_{5} - 2.0 v_{8}\)</span><br><span class="math inline">\(-4.94974746830583 + 4.94974746830583 i = - v_{1} + v_{6}\)</span><br><span class="math inline">\(0.0 = v_{10} - v_{12}\)</span><br><span class="math inline">\(0 = - 56.5486677646163 i I_{L3} - 18.4687175543308 i I_{L4} + v_{11} - v_{14}\)</span><br><span class="math inline">\(0 = - 94.2477796076938 i I_{L1} + v_{1} - v_{5}\)</span><br><span class="math inline">\(0 = - 18.4687175543308 i I_{L3} - 37.6991118430775 i I_{L4} - v_{13} + v_{14}\)</span><br><span class="math inline">\(0 = - 131.946891450771 i I_{L2} + v_{4} - v_{8}\)</span><br><span class="math inline">\(0 = - 2.0 I_{V2} - v_{3} + v_{7}\)</span><br></p>
 </div>
 </div>
 <p>Solve the network equations and display the results.</p>
-<div id="cell-27" class="cell" data-execution_count="35">
+<div id="cell-27" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>U_w1 <span class="op">=</span> solve(NE_w1,X)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>,<span class="st">'phase, deg'</span>]</span>
@@ -911,7 +912,19 @@ I(V2):   -21.4641    device_current</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>unknown         mag    phase, deg
 ---------  --------  ------------
+I_H1       0.039547    144.847514
+I_L1       0.068631     70.722730
+I_L2       0.022962     33.669731
+I_L3       0.342104     62.074687
+I_L4       0.389029   -137.950576
+I_V1       0.330707   -109.201912
+I_V2       0.050272   -127.028107
 v1         1.214165    -42.658172
+v10        5.544043     40.383410
+v11        5.350944    172.465292
+v12        5.544043     40.383410
+v13        5.619390     60.869229
+v14        7.602773    -23.429285
 v2         5.054599     39.141345
 v3         1.983213    -32.248064
 v4         5.501867     67.083943
@@ -919,19 +932,7 @@ v5         7.598113    -22.913101
 v6         5.787062    134.508799
 v7         1.977375    -35.152486
 v8         4.592470     33.669731
-v9         5.241567    168.957875
-v10        5.544043     40.383410
-v11        5.350944    172.465292
-v12        5.544043     40.383410
-v13        5.619390     60.869229
-v14        7.602773    -23.429285
-I_V1       0.330707   -109.201912
-I_V2       0.050272   -127.028107
-I_L3       0.342104     62.074687
-I_L1       0.068631     70.722730
-I_L4       0.389029   -137.950576
-I_L2       0.022962     33.669731
-I_H1       0.039547    144.847514</code></pre>
+v9         5.241567    168.957875</code></pre>
 </div>
 </div>
 <p>The results from LTSpice as shown below and they agree with the Python results. The DC values for the sources, V1 and I1, are set to zero.</p>
@@ -975,7 +976,7 @@ I(R2):  mag:   0.265071 phase:   -118.698°  device_current
 I(G1):  mag:      1.304 phase:   -98.6653°  device_current
 I(V1):  mag:   0.330707 phase:   -109.202°  device_current
 I(V2):  mag:  0.0502717 phase:   -127.028°  device_current</code></pre>
-<div id="cell-29" class="cell" data-execution_count="36">
+<div id="cell-29" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>w1 <span class="op">=</span> pd.DataFrame(U_w1.items(), columns<span class="op">=</span>[<span class="st">'unk'</span>, <span class="st">'w=3Hz'</span>])</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>w1 <span class="op">=</span> w1.set_index(<span class="st">'unk'</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>w1[<span class="st">'w=3Hz'</span>] <span class="op">=</span> w1[<span class="st">'w=3Hz'</span>].astype(<span class="bu">complex</span>)</span>
@@ -983,12 +984,12 @@ I(V2):  mag:  0.0502717 phase:   -127.028°  device_current</code></pre>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co">#solutions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Solve the network equations with V1 set to zero and I1 active with a frequency of 7 Hz, an amplitude of 3 at a phase angle of 300.</p>
-<div id="cell-31" class="cell" data-execution_count="37">
+<div id="cell-31" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>element_values[I1] <span class="op">=</span> polar2rec(<span class="dv">3</span>, <span class="dv">300</span>, units<span class="op">=</span><span class="st">'deg'</span>)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>element_values[V1] <span class="op">=</span> <span class="dv">0</span> <span class="co">#polar2rec(7, 135, units='deg')</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Solve equations for <span class="math inline">\(\omega\)</span> equal to 7 Hz. The value for <span class="math inline">\(\omega\)</span> is calculated by: <span class="math inline">\(\omega = 2 \pi 7\)</span></p>
-<div id="cell-33" class="cell" data-execution_count="38">
+<div id="cell-33" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>omega <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span><span class="dv">7</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>NE_w2 <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>NE_w2 <span class="op">=</span> NE_w2.subs({s:omega<span class="op">*</span><span class="ot">1j</span>})</span>
@@ -998,12 +999,12 @@ I(V2):  mag:  0.0502717 phase:   -127.028°  device_current</code></pre>
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_w2.rhs[i]),latex(NE_w2.lhs[i]))</span>
 <span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="38">
-<p><span class="math inline">\(0 = I_{L1} - I_{V1} + v_{1} \cdot \left(0.01 + 1.00235655205436 i\right) - 0.01 v_{2} - 1.00235655205436 i v_{3}\)</span><br><span class="math inline">\(0 = - 0.01 v_{1} - 0.1 v_{10} + 0.11 v_{2}\)</span><br><span class="math inline">\(-1.5 + 2.59807621135332 i = - I_{H1} - 1.00235655205436 i v_{1} - 0.05 v_{12} + v_{3} \cdot \left(0.0633333333333333 + 1.00235655205436 i\right) - 0.0133333333333333 v_{4}\)</span><br><span class="math inline">\(1.5 - 2.59807621135332 i = I_{L2} - 0.371342534839621 i v_{13} - 0.0133333333333333 v_{3} + v_{4} \cdot \left(0.0133333333333333 + 0.371342534839621 i\right)\)</span><br><span class="math inline">\(0 = - I_{L1} - 1.0 v_{14} + 1.0 v_{5}\)</span><br><span class="math inline">\(0 = I_{V1} + 0.1 v_{6} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = I_{H1} + 0.02 v_{7}\)</span><br><span class="math inline">\(0 = - I_{L2} + 0.005 v_{8}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} - 0.1 v_{6} + 1.11 v_{9}\)</span><br><span class="math inline">\(0 = I_{V2} + 0.1 v_{10} - 0.1 v_{2}\)</span><br><span class="math inline">\(0 = I_{L3} + 1.0 v_{11} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - I_{V2} + v_{12} \cdot \left(0.15 + 0.556815881922255 i\right) - 0.556815881922255 i v_{13} - 0.1 v_{14} - 2.0 v_{2} - 0.05 v_{3} + 2.0 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.556815881922255 i v_{12} + 0.928158416761876 i v_{13} - 0.371342534839621 i v_{4}\)</span><br><span class="math inline">\(0 = - I_{L3} + I_{L4} - 0.1 v_{12} + 1.1 v_{14} + 2.0 v_{2} - 1.0 v_{5} - 2.0 v_{8}\)</span><br><span class="math inline">\(0 = - v_{1} + v_{6}\)</span><br><span class="math inline">\(0 = v_{10} - v_{12}\)</span><br><span class="math inline">\(0 = - 131.946891450771 i I_{L3} - 43.0936742934386 i I_{L4} + v_{11} - v_{14}\)</span><br><span class="math inline">\(0 = - 219.911485751286 i I_{L1} + v_{1} - v_{5}\)</span><br><span class="math inline">\(0 = - 43.0936742934386 i I_{L3} - 87.9645943005142 i I_{L4} - v_{13} + v_{14}\)</span><br><span class="math inline">\(0 = - 307.8760800518 i I_{L2} + v_{4} - v_{8}\)</span><br><span class="math inline">\(0 = - 2.0 I_{V2} - v_{3} + v_{7}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="15">
+<p><span class="math inline">\(0 = I_{L1} - I_{V1} + v_{1} \left(0.01 + 1.00235655205436 i\right) - 0.01 v_{2} - 1.00235655205436 i v_{3}\)</span><br><span class="math inline">\(0 = - 0.01 v_{1} - 0.1 v_{10} + 0.11 v_{2}\)</span><br><span class="math inline">\(-1.5 + 2.59807621135332 i = - I_{H1} - 1.00235655205436 i v_{1} - 0.05 v_{12} + v_{3} \left(0.0633333333333333 + 1.00235655205436 i\right) - 0.0133333333333333 v_{4}\)</span><br><span class="math inline">\(1.5 - 2.59807621135332 i = I_{L2} - 0.371342534839621 i v_{13} - 0.0133333333333333 v_{3} + v_{4} \left(0.0133333333333333 + 0.371342534839621 i\right)\)</span><br><span class="math inline">\(0 = - I_{L1} - 1.0 v_{14} + 1.0 v_{5}\)</span><br><span class="math inline">\(0 = I_{V1} + 0.1 v_{6} - 0.1 v_{9}\)</span><br><span class="math inline">\(0 = I_{H1} + 0.02 v_{7}\)</span><br><span class="math inline">\(0 = - I_{L2} + 0.005 v_{8}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} - 0.1 v_{6} + 1.11 v_{9}\)</span><br><span class="math inline">\(0 = I_{V2} + 0.1 v_{10} - 0.1 v_{2}\)</span><br><span class="math inline">\(0 = I_{L3} + 1.0 v_{11} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - I_{V2} + v_{12} \left(0.15 + 0.556815881922255 i\right) - 0.556815881922255 i v_{13} - 0.1 v_{14} - 2.0 v_{2} - 0.05 v_{3} + 2.0 v_{8}\)</span><br><span class="math inline">\(0 = - I_{L4} - 0.556815881922255 i v_{12} + 0.928158416761876 i v_{13} - 0.371342534839621 i v_{4}\)</span><br><span class="math inline">\(0 = - I_{L3} + I_{L4} - 0.1 v_{12} + 1.1 v_{14} + 2.0 v_{2} - 1.0 v_{5} - 2.0 v_{8}\)</span><br><span class="math inline">\(0 = - v_{1} + v_{6}\)</span><br><span class="math inline">\(0.0 = v_{10} - v_{12}\)</span><br><span class="math inline">\(0 = - 131.946891450771 i I_{L3} - 43.0936742934386 i I_{L4} + v_{11} - v_{14}\)</span><br><span class="math inline">\(0 = - 219.911485751286 i I_{L1} + v_{1} - v_{5}\)</span><br><span class="math inline">\(0 = - 43.0936742934386 i I_{L3} - 87.9645943005142 i I_{L4} - v_{13} + v_{14}\)</span><br><span class="math inline">\(0 = - 307.8760800518 i I_{L2} + v_{4} - v_{8}\)</span><br><span class="math inline">\(0 = - 2.0 I_{V2} - v_{3} + v_{7}\)</span><br></p>
 </div>
 </div>
 <p>Solve the network equations and display the results.</p>
-<div id="cell-35" class="cell" data-execution_count="39">
+<div id="cell-35" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>U_w2 <span class="op">=</span> solve(NE_w2,X)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>,<span class="st">'phase, deg'</span>]</span>
@@ -1016,7 +1017,19 @@ I(V2):  mag:  0.0502717 phase:   -127.028°  device_current</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>unknown           mag    phase, deg
 ---------  ----------  ------------
+I_H1         0.146041    -46.284221
+I_L1         1.248412    130.841984
+I_L2         0.130213    116.325861
+I_L3         3.753386    134.053052
+I_L4         5.167787    -51.606488
+I_V1         3.483553    -45.280685
+I_V2         0.242382    -43.377657
 v1           9.005916    163.707427
+v10         34.921833    143.365554
+v11         31.025759    -53.448958
+v12         34.921833    143.365554
+v13         41.722434    164.330384
+v14        269.726939     42.183778
 v2          32.516027    143.867055
 v3           7.786210    133.896662
 v4          47.805605    173.317623
@@ -1024,19 +1037,7 @@ v5         269.759059     42.448864
 v6           9.005916    163.707427
 v7           7.302031    133.715779
 v8          26.042563    116.325861
-v9          27.308899    -54.477160
-v10         34.921833    143.365554
-v11         31.025759    -53.448958
-v12         34.921833    143.365554
-v13         41.722434    164.330384
-v14        269.726939     42.183778
-I_V1         3.483553    -45.280685
-I_V2         0.242382    -43.377657
-I_L3         3.753386    134.053052
-I_L1         1.248412    130.841984
-I_L4         5.167787    -51.606488
-I_L2         0.130213    116.325861
-I_H1         0.146041    -46.284221</code></pre>
+v9          27.308899    -54.477160</code></pre>
 </div>
 </div>
 <p>The results from LTSpice as shown below and they agree with the Python results.</p>
@@ -1081,7 +1082,7 @@ I(G1):  mag:    30.5828 phase:     15.818°  device_current
 I(V1):  mag:    3.48355 phase:   -45.2807°  device_current
 I(V2):  mag:   0.242382 phase:   -43.3777°  device_current</code></pre>
 <p>Store the Python results in a dataframe.</p>
-<div id="cell-38" class="cell" data-execution_count="40">
+<div id="cell-38" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>w2 <span class="op">=</span> pd.DataFrame(U_w2.items(), columns<span class="op">=</span>[<span class="st">'unk'</span>, <span class="st">'w=7Hz'</span>])</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>w2 <span class="op">=</span> w2.set_index(<span class="st">'unk'</span>)</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>w2[<span class="st">'w=7Hz'</span>] <span class="op">=</span> w2[<span class="st">'w=7Hz'</span>].astype(<span class="bu">complex</span>)</span>
@@ -1091,11 +1092,11 @@ I(V2):  mag:   0.242382 phase:   -43.3777°  device_current</code></pre>
 <section id="superposition-solution" class="level3" data-number="14.4.1">
 <h3 data-number="14.4.1" class="anchored" data-anchor-id="superposition-solution"><span class="header-section-number">14.4.1</span> Superposition solution</h3>
 <p>Using the principle of <a href="https://en.wikipedia.org/wiki/Superposition_theorem">superposition</a>, we can add the results obtained above to get the solution for the unknown node voltages and inductor and source currents.</p>
-<div id="cell-40" class="cell" data-execution_count="41">
+<div id="cell-40" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>solutions[<span class="st">'w1+w2'</span>] <span class="op">=</span> solutions[<span class="st">'w=3Hz'</span>] <span class="op">+</span> solutions[<span class="st">'w=7Hz'</span>]</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>solutions[<span class="st">'dc+w1+w2'</span>] <span class="op">=</span> solutions[<span class="st">'w1+w2'</span>] <span class="op">+</span> solutions[<span class="st">'w=DC'</span>]</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>solutions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="41">
+<div class="cell-output cell-output-display" data-execution_count="18">
 <div>
 
 
@@ -1120,36 +1121,132 @@ I(V2):  mag:   0.242382 phase:   -43.3777°  device_current</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
+<th data-quarto-table-cell-role="th">I_H1</th>
+<td>-11.672055</td>
+<td>-0.032335+0.022770j</td>
+<td>0.100926-&nbsp;&nbsp;0.105555j</td>
+<td>0.068591-&nbsp;&nbsp;0.082785j</td>
+<td>-11.603464-&nbsp;&nbsp; 0.082785j</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">I_L1</th>
+<td>20.466765</td>
+<td>0.022658+0.064783j</td>
+<td>-0.816431+&nbsp;&nbsp;0.944444j</td>
+<td>-0.793773+&nbsp;&nbsp;1.009227j</td>
+<td>19.672993+&nbsp;&nbsp; 1.009227j</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">I_L2</th>
+<td>2.823749</td>
+<td>0.019110+0.012730j</td>
+<td>-0.057746+&nbsp;&nbsp;0.116708j</td>
+<td>-0.038636+&nbsp;&nbsp;0.129438j</td>
+<td>2.785113+&nbsp;&nbsp; 0.129438j</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">I_L3</th>
+<td>15.493164</td>
+<td>0.160214+0.302269j</td>
+<td>-2.609819+&nbsp;&nbsp;2.697544j</td>
+<td>-2.449605+&nbsp;&nbsp;2.999813j</td>
+<td>13.043558+&nbsp;&nbsp; 2.999813j</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">I_L4</th>
+<td>0.000000</td>
+<td>-0.288881-0.260561j</td>
+<td>3.209501-&nbsp;&nbsp;4.050325j</td>
+<td>2.920621-&nbsp;&nbsp;4.310885j</td>
+<td>2.920621-&nbsp;&nbsp; 4.310885j</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">I_V1</th>
+<td>-0.997360</td>
+<td>-0.108769-0.312308j</td>
+<td>2.451147-&nbsp;&nbsp;2.475281j</td>
+<td>2.342378-&nbsp;&nbsp;2.787590j</td>
+<td>1.345018-&nbsp;&nbsp; 2.787590j</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">I_V2</th>
+<td>-21.464126</td>
+<td>-0.030274-0.040134j</td>
+<td>0.176173-&nbsp;&nbsp;0.166469j</td>
+<td>0.145900-&nbsp;&nbsp;0.206603j</td>
+<td>-21.318226-&nbsp;&nbsp; 0.206603j</td>
+</tr>
+<tr class="even">
 <th data-quarto-table-cell-role="th">v1</th>
 <td>-1444.606764</td>
 <td>0.892908-0.822746j</td>
-<td>-8.64425300+2.52654000j</td>
-<td>-7.75134500+1.70379400j</td>
-<td>-1452.3581009+1.7037940j</td>
+<td>-8.644253+&nbsp;&nbsp;2.526540j</td>
+<td>-7.751345+&nbsp;&nbsp;1.703794j</td>
+<td>-1452.358109+&nbsp;&nbsp; 1.703794j</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">v10</th>
+<td>916.447056</td>
+<td>4.223041+3.591982j</td>
+<td>-28.023335+ 20.838117j</td>
+<td>-23.800294+ 24.430099j</td>
+<td>892.646762+&nbsp;&nbsp;24.430099j</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">v11</th>
+<td>-1465.073530</td>
+<td>-5.304742+0.701652j</td>
+<td>18.477039- 24.923819j</td>
+<td>13.172297- 24.222167j</td>
+<td>-1451.901233-&nbsp;&nbsp;24.222167j</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">v12</th>
+<td>916.447056</td>
+<td>4.223041+3.591982j</td>
+<td>-28.023335+ 20.838117j</td>
+<td>-23.800294+ 24.430099j</td>
+<td>892.646762+&nbsp;&nbsp;24.430099j</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">v13</th>
+<td>-1465.073530</td>
+<td>2.735545+4.908599j</td>
+<td>-40.171825+ 11.268808j</td>
+<td>-37.436280+ 16.177406j</td>
+<td>-1502.509810+&nbsp;&nbsp;16.177406j</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">v14</th>
+<td>-1465.073530</td>
+<td>6.975936-3.022991j</td>
+<td>199.866246+181.124557j</td>
+<td>206.842182+178.101566j</td>
+<td>-1258.231348+ 178.101566j</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">v2</th>
 <td>701.805800</td>
 <td>3.920302+3.190643j</td>
-<td>-26.2616000+19.1734280j</td>
-<td>-22.3412980+22.3640710j</td>
-<td>679.4645010+22.3640710j</td>
+<td>-26.261600+ 19.173428j</td>
+<td>-22.341298+ 22.364071j</td>
+<td>679.464501+&nbsp;&nbsp;22.364071j</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">v3</th>
 <td>626.530983</td>
 <td>1.677294-1.058215j</td>
-<td>-5.39864500+5.61067700j</td>
-<td>-3.72135100+4.55246200j</td>
-<td>622.8096302+4.5524620j</td>
+<td>-5.398645+&nbsp;&nbsp;5.610677j</td>
+<td>-3.721351+&nbsp;&nbsp;4.552462j</td>
+<td>622.809632+&nbsp;&nbsp; 4.552462j</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">v4</th>
 <td>564.749806</td>
 <td>2.142328+5.067639j</td>
-<td>-47.4808370+5.5629110j</td>
-<td>-45.3385090+10.6305500j</td>
-<td>519.4112970+10.6305500j</td>
+<td>-47.480837+&nbsp;&nbsp;5.562911j</td>
+<td>-45.338509+ 10.630550j</td>
+<td>519.411297+&nbsp;&nbsp;10.630550j</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">v5</th>
@@ -1157,135 +1254,39 @@ I(V2):  mag:   0.242382 phase:   -43.3777°  device_current</code></pre>
 <td>6.998594-2.958208j</td>
 <td>199.049815+182.069001j</td>
 <td>206.048410+179.110793j</td>
-<td>-1238.558355+179.110793j</td>
+<td>-1238.558355+ 179.110793j</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">v6</th>
 <td>-1439.606764</td>
 <td>-4.056839+4.127001j</td>
-<td>-8.64425300+2.52654000j</td>
-<td>-12.7010930+6.6535420j</td>
-<td>-1452.3078507+6.6535420j</td>
+<td>-8.644253+&nbsp;&nbsp;2.526540j</td>
+<td>-12.701093+&nbsp;&nbsp;6.653542j</td>
+<td>-1452.307857+&nbsp;&nbsp; 6.653542j</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">v7</th>
 <td>583.602732</td>
 <td>1.616746-1.138482j</td>
-<td>-5.04629800+5.27773900j</td>
-<td>-3.42955200+4.13925700j</td>
-<td>580.1731709+4.1392570j</td>
+<td>-5.046298+&nbsp;&nbsp;5.277739j</td>
+<td>-3.429552+&nbsp;&nbsp;4.139257j</td>
+<td>580.173179+&nbsp;&nbsp; 4.139257j</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">v8</th>
 <td>564.749806</td>
 <td>3.822070+2.546088j</td>
-<td>-11.5492460+23.3415940j</td>
-<td>-7.727175+025.8876810j</td>
-<td>557.0226300+25.8876810j</td>
+<td>-11.549246+ 23.341594j</td>
+<td>-7.727175+ 25.887681j</td>
+<td>557.022630+&nbsp;&nbsp;25.887681j</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">v9</th>
 <td>-1449.580366</td>
 <td>-5.144528+1.003921j</td>
-<td>15.8672200-22.2262750j</td>
-<td>10.7226920-21.2223540j</td>
-<td>-1438.857674-21.222354j</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">v10</th>
-<td>916.447056</td>
-<td>4.223041+3.591982j</td>
-<td>-28.0233350+20.8381170j</td>
-<td>-23.8002940+24.4300990j</td>
-<td>892.6467620+24.4300990j</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">v11</th>
-<td>-1465.073530</td>
-<td>-5.304742+0.701652j</td>
-<td>18.4770390-24.9238190j</td>
-<td>13.1722970-24.2221670j</td>
-<td>-1451.901233-24.222167j</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">v12</th>
-<td>916.447056</td>
-<td>4.223041+3.591982j</td>
-<td>-28.0233350+20.8381170j</td>
-<td>-23.8002940+24.4300990j</td>
-<td>892.6467620+24.4300990j</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">v13</th>
-<td>-1465.073530</td>
-<td>2.735545+4.908599j</td>
-<td>-40.1718250+11.2688080j</td>
-<td>-37.4362800+16.1774060j</td>
-<td>-1502.509810+16.177406j</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">v14</th>
-<td>-1465.073530</td>
-<td>6.975936-3.022991j</td>
-<td>199.866246+181.124557j</td>
-<td>206.842182+178.101566j</td>
-<td>-1258.231348+178.101566j</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">I_V1</th>
-<td>-0.997360</td>
-<td>-0.108769-0.312308j</td>
-<td>2.45114700-2.47528100j</td>
-<td>2.34237800-2.78759000j</td>
-<td>1.34501800-2.78759000j</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">I_V2</th>
-<td>-21.464126</td>
-<td>-0.030274-0.040134j</td>
-<td>0.17617300-0.16646900j</td>
-<td>0.14590000-0.20660300j</td>
-<td>-21.31822600-0.20660300j</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">I_L3</th>
-<td>15.493164</td>
-<td>0.160214+0.302269j</td>
-<td>-2.60981900+2.69754400j</td>
-<td>-2.44960500+2.99981300j</td>
-<td>13.04355800+2.99981300j</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">I_L1</th>
-<td>20.466765</td>
-<td>0.022658+0.064783j</td>
-<td>-0.81643100+0.94444400j</td>
-<td>-0.79377300+1.00922700j</td>
-<td>19.67299300+1.00922700j</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">I_L4</th>
-<td>0.000000</td>
-<td>-0.288881-0.260561j</td>
-<td>3.20950100-4.05032500j</td>
-<td>2.92062100-4.31088500j</td>
-<td>2.92062100-4.31088500j</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">I_L2</th>
-<td>2.823749</td>
-<td>0.019110+0.012730j</td>
-<td>-0.05774600+0.11670800j</td>
-<td>-0.03863600+0.12943800j</td>
-<td>2.78511300+0.12943800j</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">I_H1</th>
-<td>-11.672055</td>
-<td>-0.032335+0.022770j</td>
-<td>0.10092600-0.10555500j</td>
-<td>0.06859100-0.08278500j</td>
-<td>-11.60346400-0.08278500j</td>
+<td>15.867220- 22.226275j</td>
+<td>10.722692- 21.222354j</td>
+<td>-1438.857674-&nbsp;&nbsp;21.222354j</td>
 </tr>
 </tbody>
 </table>
@@ -1294,7 +1295,7 @@ I(V2):  mag:   0.242382 phase:   -43.3777°  device_current</code></pre>
 </div>
 </div>
 <p>Display the superposition results in polar form.</p>
-<div id="cell-42" class="cell" data-execution_count="42">
+<div id="cell-42" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknown'</span>, <span class="st">'mag'</span>,<span class="st">'phase, deg'</span>]</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>table_row <span class="op">=</span> []</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1305,7 +1306,19 @@ I(V2):  mag:   0.242382 phase:   -43.3777°  device_current</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>unknown            mag    phase, deg
 ---------  -----------  ------------
+I_H1         11.603759   -179.591229
+I_L1         19.698863      2.936707
+I_L2          2.788119      2.660912
+I_L3         13.384069     12.951908
+I_L4          5.207087    -55.882399
+I_V1          3.095114    -64.242586
+I_V2         21.319227   -179.444743
 v1         1452.359109    179.932785
+v10         892.981003      1.567689
+v11        1452.103269   -179.044219
+v12         892.981003      1.567689
+v13        1502.596898    179.383125
+v14        1270.773895    171.943355
 v2          679.832450      1.885168
 v3          622.826270      0.418799
 v4          519.520071      1.172482
@@ -1313,19 +1326,7 @@ v5         1251.442158    171.771369
 v6         1452.323098    179.737509
 v7          580.187945      0.408771
 v8          557.623872      2.660912
-v9         1439.014175   -179.154980
-v10         892.981003      1.567689
-v11        1452.103269   -179.044219
-v12         892.981003      1.567689
-v13        1502.596898    179.383125
-v14        1270.773895    171.943355
-I_V1          3.095114    -64.242586
-I_V2         21.319227   -179.444743
-I_L3         13.384069     12.951908
-I_L1         19.698863      2.936707
-I_L4          5.207087    -55.882399
-I_L2          2.788119      2.660912
-I_H1         11.603759   -179.591229</code></pre>
+v9         1439.014175   -179.154980</code></pre>
 </div>
 </div>
 </section>
@@ -1430,16 +1431,16 @@ I_H1         11.603759   -179.591229</code></pre>
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1467,7 +1468,8 @@ I_H1         11.603759   -179.591229</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1476,8 +1478,69 @@ I_H1         11.603759   -179.591229</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1491,6 +1554,7 @@ I_H1         11.603759   -179.591229</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1653,44 +1717,54 @@ I_H1         11.603759   -179.591229</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1789,7 +1863,10 @@ I_H1         11.603759   -179.591229</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./State-variable-filter.html" class="pagination-link" aria-label="State Variable Filter">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">State Variable Filter</span></span>

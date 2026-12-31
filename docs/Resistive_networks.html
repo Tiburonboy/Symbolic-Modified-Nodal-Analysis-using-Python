@@ -773,7 +773,7 @@ Figure&nbsp;5.2: Schematic for exapmple 2.
 </div>
 <p>Additionally, the most efficient way to generate netlists is from a schematic capture program. If the schematic is drawn corretly, the netlist will be correct.</p>
 <p>Load the net list</p>
-<div id="cell-34" class="cell" data-execution_count="14">
+<div id="cell-34" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="st">R1 2 15 2</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">R2 0 2 3</span></span>
@@ -798,7 +798,7 @@ Figure&nbsp;5.2: Schematic for exapmple 2.
 <span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Call the symbolic modified nodal analysis function.</p>
-<div id="cell-36" class="cell" data-execution_count="15">
+<div id="cell-36" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>report, network_df, i_unk_df, A, X, Z <span class="op">=</span> SymMNA.smna(net_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Build and display the network equations.</p>
@@ -830,12 +830,12 @@ Figure&nbsp;5.2: Schematic for exapmple 2.
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>time</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>U_sym <span class="op">=</span> solve(NE_sym,X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>CPU times: user 11min 45s, sys: 263 ms, total: 11min 45s
-Wall time: 11min 46s</code></pre>
+<pre><code>CPU times: user 5min 1s, sys: 127 ms, total: 5min 1s
+Wall time: 5min 1s</code></pre>
 </div>
 </div>
-<p>CPU time refers to the amount of time the CPU spends processing instructions of a program. It specifically measures the time during which the CPU is actively working on executing a task, excluding time spent waiting for input/output operations or when the program is idle. Wall time refers to the total elapsed real-world time taken to execute the code cell. Unlike CPU time, which measures active processing time by the CPU alone, wall time accounts for all the time from the start to the end of a task as experienced by the user. The times displayed above were obtained on an Intel i3-4160 CPU @ 3.60GHz.</p>
-<p>The follwoing code will display the symbolic solutions for the unknown network variables.</p>
+<p>CPU time refers to the amount of time the CPU spends processing instructions of a program. It specifically measures the time during which the CPU is actively working on executing a task, excluding time spent waiting for input/output operations or when the program is idle. Wall time refers to the total elapsed real-world time taken to execute the code cell. Unlike CPU time, which measures active processing time by the CPU alone, wall time accounts for all the time from the start to the end of a task as experienced by the user. The times displayed above were obtained on an Intel Ultra 5 255.</p>
+<p>The following code will display the symbolic solutions for the unknown network variables.</p>
 <div id="cell-42" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> U_sym.keys():</span>
@@ -957,7 +957,7 @@ Figure&nbsp;5.3: Schematic for example 3.
 </figure>
 </div>
 <p>In the schematic, LTSpice assigned the node numbers, which have not been labled in <a href="#fig-circuit_3" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>. Within LTSpice, if the mouse pointer hovers over a node, the node number is displayed in the lower left corner. As you can see, LTSpice numbers the nodes as N001, N002, …</p>
-<div id="cell-54" class="cell" data-execution_count="37">
+<div id="cell-54" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="st">R1 N005 N010 1</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="st">R2 N010 N015 1</span></span>
@@ -1007,7 +1007,7 @@ Figure&nbsp;5.3: Schematic for example 3.
 <span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Using the following code, the netlist was modified to use integer values for the node numbers. The Python <code>re</code> library was used to find and replace the LTSpice assigned node labels in the netlist above with a replacement string consisting of digits. Leading zeros in the replacement node labels are ignored in the parser when the ascii digits are converted to integers.</p>
-<div id="cell-56" class="cell" data-execution_count="38">
+<div id="cell-56" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pattern: 'N' followed by one or more digits</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pattern <span class="op">=</span> <span class="vs">r"N</span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1017,7 +1017,7 @@ Figure&nbsp;5.3: Schematic for example 3.
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>modified_net_list <span class="op">=</span> re.sub(pattern, replacement, net_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Generate and display the network equations.</p>
-<div id="cell-59" class="cell" data-execution_count="40">
+<div id="cell-59" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>report, network_df, i_unk_df, A, X, Z <span class="op">=</span> SymMNA.smna(modified_net_list)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
@@ -1038,37 +1038,37 @@ Figure&nbsp;5.3: Schematic for example 3.
 <span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_sym.rhs[i]),latex(NE_sym.lhs[i]))</span>
 <span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="40">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="26">
 <p><span class="math inline">\(0 = v_{1} \left(\frac{1}{R_{41}} + \frac{1}{R_{34}} + \frac{1}{R_{33}}\right) - \frac{v_{3}}{R_{41}}\)</span><br><span class="math inline">\(0 = v_{2} \left(\frac{1}{R_{39}} + \frac{1}{R_{28}} + \frac{1}{R_{21}} + \frac{1}{R_{16}}\right) - \frac{v_{5}}{R_{28}} - \frac{v_{3}}{R_{21}} - \frac{v_{9}}{R_{16}}\)</span><br><span class="math inline">\(0 = v_{3} \left(\frac{1}{R_{41}} + \frac{1}{R_{22}} + \frac{1}{R_{21}} + \frac{1}{R_{20}}\right) - \frac{v_{1}}{R_{41}} - \frac{v_{4}}{R_{22}} - \frac{v_{2}}{R_{21}} - \frac{v_{6}}{R_{20}}\)</span><br><span class="math inline">\(0 = v_{4} \left(\frac{1}{R_{40}} + \frac{1}{R_{27}} + \frac{1}{R_{22}} + \frac{1}{R_{13}}\right) - \frac{v_{7}}{R_{27}} - \frac{v_{3}}{R_{22}} - \frac{v_{13}}{R_{13}}\)</span><br><span class="math inline">\(0 = v_{5} \left(\frac{1}{R_{5}} + \frac{1}{R_{28}} + \frac{1}{R_{1}}\right) - \frac{v_{6}}{R_{5}} - \frac{v_{2}}{R_{28}} - \frac{v_{10}}{R_{1}}\)</span><br><span class="math inline">\(0 = v_{6} \left(\frac{1}{R_{6}} + \frac{1}{R_{5}} + \frac{1}{R_{20}} + \frac{1}{R_{11}}\right) - \frac{v_{7}}{R_{6}} - \frac{v_{5}}{R_{5}} - \frac{v_{3}}{R_{20}} - \frac{v_{11}}{R_{11}}\)</span><br><span class="math inline">\(0 = v_{7} \left(\frac{1}{R_{6}} + \frac{1}{R_{3}} + \frac{1}{R_{27}}\right) - \frac{v_{6}}{R_{6}} - \frac{v_{12}}{R_{3}} - \frac{v_{4}}{R_{27}}\)</span><br><span class="math inline">\(0 = v_{8} \left(\frac{1}{R_{44}} + \frac{1}{R_{30}} + \frac{1}{R_{29}}\right) - \frac{v_{9}}{R_{44}}\)</span><br><span class="math inline">\(0 = v_{9} \left(\frac{1}{R_{44}} + \frac{1}{R_{17}} + \frac{1}{R_{16}} + \frac{1}{R_{15}}\right) - \frac{v_{8}}{R_{44}} - \frac{v_{10}}{R_{17}} - \frac{v_{2}}{R_{16}} - \frac{v_{18}}{R_{15}}\)</span><br><span class="math inline">\(0 = v_{10} \left(\frac{1}{R_{9}} + \frac{1}{R_{2}} + \frac{1}{R_{17}} + \frac{1}{R_{1}}\right) - \frac{v_{11}}{R_{9}} - \frac{v_{15}}{R_{2}} - \frac{v_{9}}{R_{17}} - \frac{v_{5}}{R_{1}}\)</span><br><span class="math inline">\(I_{1} = v_{11} \left(\frac{1}{R_{9}} + \frac{1}{R_{12}} + \frac{1}{R_{11}} + \frac{1}{R_{10}}\right) - \frac{v_{10}}{R_{9}} - \frac{v_{16}}{R_{12}} - \frac{v_{6}}{R_{11}} - \frac{v_{12}}{R_{10}}\)</span><br><span class="math inline">\(0 = v_{12} \left(\frac{1}{R_{4}} + \frac{1}{R_{3}} + \frac{1}{R_{18}} + \frac{1}{R_{10}}\right) - \frac{v_{17}}{R_{4}} - \frac{v_{7}}{R_{3}} - \frac{v_{13}}{R_{18}} - \frac{v_{11}}{R_{10}}\)</span><br><span class="math inline">\(0 = v_{13} \left(\frac{1}{R_{43}} + \frac{1}{R_{18}} + \frac{1}{R_{14}} + \frac{1}{R_{13}}\right) - \frac{v_{14}}{R_{43}} - \frac{v_{12}}{R_{18}} - \frac{v_{20}}{R_{14}} - \frac{v_{4}}{R_{13}}\)</span><br><span class="math inline">\(0 = v_{14} \left(\frac{1}{R_{43}} + \frac{1}{R_{32}} + \frac{1}{R_{31}}\right) - \frac{v_{13}}{R_{43}} - \frac{v_{22}}{R_{31}}\)</span><br><span class="math inline">\(0 = v_{15} \left(\frac{1}{R_{7}} + \frac{1}{R_{25}} + \frac{1}{R_{2}}\right) - \frac{v_{16}}{R_{7}} - \frac{v_{18}}{R_{25}} - \frac{v_{10}}{R_{2}}\)</span><br><span class="math inline">\(0 = v_{16} \left(\frac{1}{R_{8}} + \frac{1}{R_{7}} + \frac{1}{R_{19}} + \frac{1}{R_{12}}\right) - \frac{v_{17}}{R_{8}} - \frac{v_{15}}{R_{7}} - \frac{v_{19}}{R_{19}} - \frac{v_{11}}{R_{12}}\)</span><br><span class="math inline">\(0 = v_{17} \left(\frac{1}{R_{8}} + \frac{1}{R_{4}} + \frac{1}{R_{26}}\right) - \frac{v_{16}}{R_{8}} - \frac{v_{12}}{R_{4}} - \frac{v_{20}}{R_{26}}\)</span><br><span class="math inline">\(0 = v_{18} \left(\frac{1}{R_{38}} + \frac{1}{R_{25}} + \frac{1}{R_{24}} + \frac{1}{R_{15}}\right) - \frac{v_{15}}{R_{25}} - \frac{v_{19}}{R_{24}} - \frac{v_{9}}{R_{15}}\)</span><br><span class="math inline">\(0 = v_{19} \left(\frac{1}{R_{42}} + \frac{1}{R_{24}} + \frac{1}{R_{23}} + \frac{1}{R_{19}}\right) - \frac{v_{21}}{R_{42}} - \frac{v_{18}}{R_{24}} - \frac{v_{20}}{R_{23}} - \frac{v_{16}}{R_{19}}\)</span><br><span class="math inline">\(0 = v_{20} \left(\frac{1}{R_{37}} + \frac{1}{R_{26}} + \frac{1}{R_{23}} + \frac{1}{R_{14}}\right) - \frac{v_{22}}{R_{37}} - \frac{v_{17}}{R_{26}} - \frac{v_{19}}{R_{23}} - \frac{v_{13}}{R_{14}}\)</span><br><span class="math inline">\(0 = v_{21} \left(\frac{1}{R_{42}} + \frac{1}{R_{36}} + \frac{1}{R_{35}}\right) - \frac{v_{19}}{R_{42}} - \frac{v_{22}}{R_{36}}\)</span><br><span class="math inline">\(0 = v_{22} \left(\frac{1}{R_{37}} + \frac{1}{R_{36}} + \frac{1}{R_{31}}\right) - \frac{v_{20}}{R_{37}} - \frac{v_{21}}{R_{36}} - \frac{v_{14}}{R_{31}}\)</span><br></p>
 </div>
 </div>
 <p>The symbolic solution of the network equations takes a long time, so the following code substitutes numerical values into the network equations.</p>
-<div id="cell-63" class="cell" data-execution_count="44">
+<div id="cell-63" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>NE <span class="op">=</span> NE_sym.subs(element_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the equations with numeric values.</p>
-<div id="cell-65" class="cell" data-execution_count="45">
+<div id="cell-65" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE.rhs[i]),latex(NE.lhs[i]))</span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="45">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="30">
 <p><span class="math inline">\(0 = 3.0 v_{1} - 1.0 v_{3}\)</span><br><span class="math inline">\(0 = 4.0 v_{2} - 1.0 v_{3} - 1.0 v_{5} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - 1.0 v_{1} - 1.0 v_{2} + 4.0 v_{3} - 1.0 v_{4} - 1.0 v_{6}\)</span><br><span class="math inline">\(0 = - 1.0 v_{13} - 1.0 v_{3} + 4.0 v_{4} - 1.0 v_{7}\)</span><br><span class="math inline">\(0 = - 1.0 v_{10} - 1.0 v_{2} + 3.0 v_{5} - 1.0 v_{6}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} - 1.0 v_{3} - 1.0 v_{5} + 4.0 v_{6} - 1.0 v_{7}\)</span><br><span class="math inline">\(0 = - 1.0 v_{12} - 1.0 v_{4} - 1.0 v_{6} + 3.0 v_{7}\)</span><br><span class="math inline">\(0 = 3.0 v_{8} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - 1.0 v_{10} - 1.0 v_{18} - 1.0 v_{2} - 1.0 v_{8} + 4.0 v_{9}\)</span><br><span class="math inline">\(0 = 4.0 v_{10} - 1.0 v_{11} - 1.0 v_{15} - 1.0 v_{5} - 1.0 v_{9}\)</span><br><span class="math inline">\(1.0 = - 1.0 v_{10} + 4.0 v_{11} - 1.0 v_{12} - 1.0 v_{16} - 1.0 v_{6}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} + 4.0 v_{12} - 1.0 v_{13} - 1.0 v_{17} - 1.0 v_{7}\)</span><br><span class="math inline">\(0 = - 1.0 v_{12} + 4.0 v_{13} - 1.0 v_{14} - 1.0 v_{20} - 1.0 v_{4}\)</span><br><span class="math inline">\(0 = - 1.0 v_{13} + 3.0 v_{14} - 1.0 v_{22}\)</span><br><span class="math inline">\(0 = - 1.0 v_{10} + 3.0 v_{15} - 1.0 v_{16} - 1.0 v_{18}\)</span><br><span class="math inline">\(0 = - 1.0 v_{11} - 1.0 v_{15} + 4.0 v_{16} - 1.0 v_{17} - 1.0 v_{19}\)</span><br><span class="math inline">\(0 = - 1.0 v_{12} - 1.0 v_{16} + 3.0 v_{17} - 1.0 v_{20}\)</span><br><span class="math inline">\(0 = - 1.0 v_{15} + 4.0 v_{18} - 1.0 v_{19} - 1.0 v_{9}\)</span><br><span class="math inline">\(0 = - 1.0 v_{16} - 1.0 v_{18} + 4.0 v_{19} - 1.0 v_{20} - 1.0 v_{21}\)</span><br><span class="math inline">\(0 = - 1.0 v_{13} - 1.0 v_{17} - 1.0 v_{19} + 4.0 v_{20} - 1.0 v_{22}\)</span><br><span class="math inline">\(0 = - 1.0 v_{19} + 3.0 v_{21} - 1.0 v_{22}\)</span><br><span class="math inline">\(0 = - 1.0 v_{14} - 1.0 v_{20} - 1.0 v_{21} + 3.0 v_{22}\)</span><br></p>
 </div>
 </div>
 <p>Solve for the node voltages.</p>
-<div id="cell-67" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="46">
+<div id="cell-67" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>time</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> solve(NE,X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>CPU times: user 188 ms, sys: 0 ns, total: 188 ms
-Wall time: 188 ms</code></pre>
+<pre><code>CPU times: user 45.4 ms, sys: 1 μs, total: 45.4 ms
+Wall time: 45 ms</code></pre>
 </div>
 </div>
 <p>As reported by <code>%%time</code>, the time to get a numerical solution is very short.</p>
 <p>Display the numerical solution.</p>
-<div id="cell-69" class="cell" data-execution_count="47">
+<div id="cell-69" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'unknowns'</span>, <span class="st">'values'</span>,<span class="st">'units'</span>]</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>table_row <span class="op">=</span> []</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1132,16 +1132,16 @@ V(n022):     0.160451    voltage
 V(n001):     0.0606015   voltage
 V(n021):     0.126767    voltage</code></pre>
 <p>Since the circuit consists of only resistors and one current source, the <span class="math inline">\(A\)</span> matrix is the Nodal Addmittance Matrix or NAM, which is oftern designated as <span class="math inline">\(Y\)</span> in circuit analysis text books. The following code converts the SymPy matrix to a NumPy matrix. This is done because symbolic matrix inversion takes much longer than numerical inversion.</p>
-<div id="cell-72" class="cell" data-execution_count="48">
+<div id="cell-72" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> np.array(A.subs(element_values), dtype<span class="op">=</span><span class="bu">float</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The inverse of <span class="math inline">\(Y\)</span> is the impedance matrix, <span class="math inline">\(Z\)</span>.</p>
-<div id="cell-74" class="cell" data-execution_count="49">
+<div id="cell-74" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> np.linalg.inv(Y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Driving-point impedance</strong><br>
 The impedance at a single node <span class="math inline">\(k\)</span> with respect to the reference node (the Thevenin impedance <span class="math inline">\(Z_{Th,k}\)</span>), it is simply the diagonal element: <span class="math inline">\(Z_{Th,k} = Z_{kk}\)</span>. This is the impedance seen looking into node <span class="math inline">\(k\)</span> with respect to ground (the reference node) when all independent sources are set to zero (voltage sources short-circuited, current sources open-circuited).</p>
-<div id="cell-76" class="cell" data-execution_count="50">
+<div id="cell-76" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>node_A <span class="op">=</span> <span class="dv">11</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Equalivent resistance between node </span><span class="sc">{</span>node_A<span class="sc">:d}</span><span class="ss"> and ground is: </span><span class="sc">{</span>Z[node_A<span class="op">-</span><span class="dv">1</span>,node_A<span class="op">-</span><span class="dv">1</span>]<span class="sc">:,.3f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1150,7 +1150,7 @@ The impedance at a single node <span class="math inline">\(k\)</span> with respe
 </div>
 <p><strong>Transfer impedance</strong><br>
 The transfer impedance between node <span class="math inline">\(j\)</span> and node <span class="math inline">\(i\)</span> is <span class="math inline">\(Z_{ji}\)</span>, if <span class="math inline">\(i \neq j\)</span>. It is the voltage at node <span class="math inline">\(i\)</span> per unit current injected at node <span class="math inline">\(j\)</span>, with all other current injections being zero. For reciprocal networks (like those made only of resistors, capacitors, and inductors), <span class="math inline">\(Z_{kj} = Z_{jk}\)</span>. A higher transfer impedance indicates a weaker connection and less effective voltage support from that generator to the load.</p>
-<div id="cell-78" class="cell" data-execution_count="51">
+<div id="cell-78" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>node_A <span class="op">=</span> <span class="dv">11</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>node_B <span class="op">=</span> <span class="dv">19</span></span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'The transfer impedance between node </span><span class="sc">{</span>node_A<span class="sc">:d}</span><span class="ss"> and node </span><span class="sc">{</span>node_B<span class="sc">:d}</span><span class="ss"> is: </span><span class="sc">{</span>Z[node_A<span class="op">-</span><span class="dv">1</span>,node_B<span class="op">-</span><span class="dv">1</span>]<span class="sc">:,.4f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

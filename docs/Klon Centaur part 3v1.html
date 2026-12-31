@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>27&nbsp; Klon Centaur, Part 3 – Symbolic Modified Nodal Analysis&lt;br&gt;using Python</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,15 +94,15 @@ div.csl-indent {
 <link href="./Klon Centaur part 2v0.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d6667c7b59069bf82d0268b148e64a53.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-13524459970bd257a6f32e50be834f73.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -127,7 +132,7 @@ div.csl-indent {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -158,17 +163,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Klon Centaur part 3v1.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Klon Centaur, Part 3</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Klon Centaur part 3v1.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Klon Centaur, Part 3</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -179,10 +184,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Symbolic Modified Nodal Analysis<br>using Python</a> 
         <div class="sidebar-tools-main">
@@ -272,12 +275,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./Example-problems.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Example Problems</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Example Problems</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Example Problems">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Two port parameters.html" class="sidebar-item-text sidebar-link">
@@ -397,12 +400,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./Validation-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Validation Tests</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Validation Tests</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Validation Tests">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./test_1.html" class="sidebar-item-text sidebar-link">
@@ -503,13 +506,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./SymMNA_py.html" class="sidebar-item-text sidebar-link">
@@ -543,7 +543,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./History_of_Electric_Circuit_Analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">History of Electric Circuit Analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">The History of Electric Circuit Analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -560,7 +560,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -581,9 +581,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Klon Centaur part 3v1.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Klon Centaur, Part 3</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Example-problems.html">Example Problems</a></li><li class="breadcrumb-item"><a href="./Klon Centaur part 3v1.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Klon Centaur, Part 3</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Klon Centaur, Part 3</span></h1>
 </div>
@@ -765,7 +765,7 @@ Figure&nbsp;27.1: Schematic of reactive branch 1.
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_sym.rhs[i]),latex(NE_sym.lhs[i]))</span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
-<p><span class="math inline">\(0 = C_{3} s v_{1} - C_{3} s v_{3} + I_{V1}\)</span><br><span class="math inline">\(0 = I_{O2a} + \frac{v_{2}}{R_{20}} - \frac{v_{6}}{R_{20}}\)</span><br><span class="math inline">\(0 = - C_{3} s v_{1} + v_{3} \left(C_{3} s + C_{5} s + \frac{1}{R_{7}} + \frac{1}{R_{6}}\right) + v_{4} \left(- C_{5} s - \frac{1}{R_{6}}\right) - \frac{v_{5}}{R_{7}}\)</span><br><span class="math inline">\(0 = v_{3} \left(- C_{5} s - \frac{1}{R_{6}}\right) + v_{4} \left(C_{5} s + \frac{1}{Rp1b} + \frac{1}{R_{6}}\right)\)</span><br><span class="math inline">\(0 = v_{5} \left(C_{16} s + \frac{1}{R_{7}} + \frac{1}{R_{24}}\right) - \frac{v_{3}}{R_{7}} - \frac{v_{6}}{R_{24}}\)</span><br><span class="math inline">\(0 = v_{6} \cdot \left(\frac{1}{R_{24}} + \frac{1}{R_{20}}\right) - \frac{v_{5}}{R_{24}} - \frac{v_{2}}{R_{20}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = v_{6}\)</span><br></p>
+<p><span class="math inline">\(0 = C_{3} s v_{1} - C_{3} s v_{3} + I_{V1}\)</span><br><span class="math inline">\(0 = I_{O2a} + \frac{v_{2}}{R_{20}} - \frac{v_{6}}{R_{20}}\)</span><br><span class="math inline">\(0 = - C_{3} s v_{1} + v_{3} \left(C_{3} s + C_{5} s + \frac{1}{R_{7}} + \frac{1}{R_{6}}\right) + v_{4} \left(- C_{5} s - \frac{1}{R_{6}}\right) - \frac{v_{5}}{R_{7}}\)</span><br><span class="math inline">\(0 = v_{3} \left(- C_{5} s - \frac{1}{R_{6}}\right) + v_{4} \left(C_{5} s + \frac{1}{Rp1b} + \frac{1}{R_{6}}\right)\)</span><br><span class="math inline">\(0 = v_{5} \left(C_{16} s + \frac{1}{R_{7}} + \frac{1}{R_{24}}\right) - \frac{v_{3}}{R_{7}} - \frac{v_{6}}{R_{24}}\)</span><br><span class="math inline">\(0 = v_{6} \left(\frac{1}{R_{24}} + \frac{1}{R_{20}}\right) - \frac{v_{5}}{R_{24}} - \frac{v_{2}}{R_{20}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = v_{6}\)</span><br></p>
 </div>
 </div>
 <p>The free symbols are entered as SymPy variables and the element values are put into a dictionary.</p>
@@ -787,7 +787,7 @@ Figure&nbsp;27.1: Schematic of reactive branch 1.
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="8">
-<p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{- C_{3} C_{5} R_{20} R_{6} Rp1b V_{1} s^{2} - C_{3} R_{20} R_{6} V_{1} s - C_{3} R_{20} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b V_{1} s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} V_{1} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b V_{1} s^{2} + C_{3} C_{5} R_{24} R_{6} Rp1b V_{1} s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b V_{1} s^{2} + C_{3} R_{24} R_{6} V_{1} s + C_{3} R_{24} Rp1b V_{1} s + C_{3} R_{6} R_{7} V_{1} s + C_{3} R_{7} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{4} = \frac{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b V_{1} s^{3} + C_{16} C_{3} R_{24} R_{7} Rp1b V_{1} s^{2} + C_{3} C_{5} R_{24} R_{6} Rp1b V_{1} s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b V_{1} s^{2} + C_{3} R_{24} Rp1b V_{1} s + C_{3} R_{7} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{5} = \frac{C_{3} C_{5} R_{24} R_{6} Rp1b V_{1} s^{2} + C_{3} R_{24} R_{6} V_{1} s + C_{3} R_{24} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{6} = 0\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} V_{1} s^{3} - C_{16} C_{3} C_{5} R_{24} R_{6} Rp1b V_{1} s^{3} - C_{16} C_{3} R_{24} R_{6} V_{1} s^{2} - C_{16} C_{3} R_{24} R_{7} V_{1} s^{2} - C_{16} C_{3} R_{24} Rp1b V_{1} s^{2} - C_{3} C_{5} R_{24} R_{6} V_{1} s^{2} - C_{3} C_{5} R_{6} R_{7} V_{1} s^{2} - C_{3} C_{5} R_{6} Rp1b V_{1} s^{2} - C_{3} R_{24} V_{1} s - C_{3} R_{6} V_{1} s - C_{3} R_{7} V_{1} s - C_{3} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(I_{O2a} = \frac{C_{3} C_{5} R_{6} Rp1b V_{1} s^{2} + C_{3} R_{6} V_{1} s + C_{3} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br></p>
+<p><span class="math inline">\(I_{O2a} = \frac{C_{3} C_{5} R_{6} Rp1b V_{1} s^{2} + C_{3} R_{6} V_{1} s + C_{3} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} V_{1} s^{3} - C_{16} C_{3} C_{5} R_{24} R_{6} Rp1b V_{1} s^{3} - C_{16} C_{3} R_{24} R_{6} V_{1} s^{2} - C_{16} C_{3} R_{24} R_{7} V_{1} s^{2} - C_{16} C_{3} R_{24} Rp1b V_{1} s^{2} - C_{3} C_{5} R_{24} R_{6} V_{1} s^{2} - C_{3} C_{5} R_{6} R_{7} V_{1} s^{2} - C_{3} C_{5} R_{6} Rp1b V_{1} s^{2} - C_{3} R_{24} V_{1} s - C_{3} R_{6} V_{1} s - C_{3} R_{7} V_{1} s - C_{3} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{- C_{3} C_{5} R_{20} R_{6} Rp1b V_{1} s^{2} - C_{3} R_{20} R_{6} V_{1} s - C_{3} R_{20} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b V_{1} s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} V_{1} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b V_{1} s^{2} + C_{3} C_{5} R_{24} R_{6} Rp1b V_{1} s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b V_{1} s^{2} + C_{3} R_{24} R_{6} V_{1} s + C_{3} R_{24} Rp1b V_{1} s + C_{3} R_{6} R_{7} V_{1} s + C_{3} R_{7} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{4} = \frac{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b V_{1} s^{3} + C_{16} C_{3} R_{24} R_{7} Rp1b V_{1} s^{2} + C_{3} C_{5} R_{24} R_{6} Rp1b V_{1} s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b V_{1} s^{2} + C_{3} R_{24} Rp1b V_{1} s + C_{3} R_{7} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{5} = \frac{C_{3} C_{5} R_{24} R_{6} Rp1b V_{1} s^{2} + C_{3} R_{24} R_{6} V_{1} s + C_{3} R_{24} Rp1b V_{1} s}{C_{16} C_{3} C_{5} R_{24} R_{6} R_{7} Rp1b s^{3} + C_{16} C_{3} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{3} R_{24} R_{7} Rp1b s^{2} + C_{16} C_{5} R_{24} R_{6} R_{7} s^{2} + C_{16} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{16} R_{24} R_{6} s + C_{16} R_{24} R_{7} s + C_{16} R_{24} Rp1b s + C_{3} C_{5} R_{24} R_{6} Rp1b s^{2} + C_{3} C_{5} R_{6} R_{7} Rp1b s^{2} + C_{3} R_{24} R_{6} s + C_{3} R_{24} Rp1b s + C_{3} R_{6} R_{7} s + C_{3} R_{7} Rp1b s + C_{5} R_{24} R_{6} s + C_{5} R_{6} R_{7} s + C_{5} R_{6} Rp1b s + R_{24} + R_{6} + R_{7} + Rp1b}\)</span><br><span class="math inline">\(v_{6} = 0\)</span><br></p>
 </div>
 </div>
 <p>The network transfer function, <span class="math inline">\(H(s)=\frac {v_2(s)}{v_1(s)}\)</span> is:</p>
@@ -930,13 +930,13 @@ There are 3 poles, which are:
 <span class="math inline">\(0 = I_{O2a} + 2.55 \cdot 10^{-6} v_{2} - 2.55 \cdot 10^{-6} v_{6}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 1.0 \cdot 10^{-7} s v_{1} + v_{3} \cdot \left(1.7 \cdot 10^{-7} s + 0.00076667\right) + v_{4} \left(- 7.0 \cdot 10^{-8} s - 0.0001\right) - 0.00066667 v_{5}\)</span>
+<span class="math inline">\(0 = - 1.0 \cdot 10^{-7} s v_{1} + v_{3} \left(1.7 \cdot 10^{-7} s + 0.00076667\right) + v_{4} \left(- 7.0 \cdot 10^{-8} s - 0.0001\right) - 0.00066667 v_{5}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = v_{3} \left(- 7.0 \cdot 10^{-8} s - 0.0001\right) + v_{4} \cdot \left(7.0 \cdot 10^{-8} s + 0.00012\right)\)</span>
+<span class="math inline">\(0 = v_{3} \left(- 7.0 \cdot 10^{-8} s - 0.0001\right) + v_{4} \left(7.0 \cdot 10^{-8} s + 0.00012\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 0.00066667 v_{3} + v_{5} \cdot \left(1.0 \cdot 10^{-6} s + 0.00073333\right) - 6.667 \cdot 10^{-5} v_{6}\)</span>
+<span class="math inline">\(0 = - 0.00066667 v_{3} + v_{5} \left(1.0 \cdot 10^{-6} s + 0.00073333\right) - 6.667 \cdot 10^{-5} v_{6}\)</span>
 </p>
 <p>
 <span class="math inline">\(0 = - 2.55 \cdot 10^{-6} v_{2} - 6.667 \cdot 10^{-5} v_{5} + 6.922 \cdot 10^{-5} v_{6}\)</span>
@@ -1047,7 +1047,7 @@ There are 3 poles, which are:
 <pre><code>Zeros, Hz    Poles, Hz
 -----------  -----------
 -280.86      -1198.55
-0.00         -279.87
+0            -279.87
              -12.02</code></pre>
 </div>
 </div>
@@ -1164,7 +1164,7 @@ Figure&nbsp;27.2: Schematic of reactive branch 2.
 <span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_sym.rhs[i]),latex(NE_sym.lhs[i]))</span>
 <span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="27">
-<p><span class="math inline">\(0 = I_{V1} + \frac{v_{1}}{Rp1b1}\)</span><br><span class="math inline">\(0 = I_{O1b} + v_{2} \left(C_{8} s + \frac{1}{R_{12}}\right) + v_{5} \left(- C_{8} s - \frac{1}{R_{12}}\right)\)</span><br><span class="math inline">\(0 = v_{3} \cdot \left(\frac{1}{Rp1a1} + \frac{1}{R_{10}}\right) - \frac{v_{4}}{R_{10}}\)</span><br><span class="math inline">\(0 = v_{4} \left(C_{7} s + \frac{1}{R_{11}} + \frac{1}{R_{10}}\right) + v_{5} \left(- C_{7} s - \frac{1}{R_{11}}\right) - \frac{v_{3}}{R_{10}}\)</span><br><span class="math inline">\(0 = v_{2} \left(- C_{8} s - \frac{1}{R_{12}}\right) + v_{4} \left(- C_{7} s - \frac{1}{R_{11}}\right) + v_{5} \left(C_{7} s + C_{8} s + \frac{1}{R_{12}} + \frac{1}{R_{11}}\right)\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = - v_{1} + v_{5}\)</span><br></p>
+<p><span class="math inline">\(0 = I_{V1} + \frac{v_{1}}{Rp1b1}\)</span><br><span class="math inline">\(0 = I_{O1b} + v_{2} \left(C_{8} s + \frac{1}{R_{12}}\right) + v_{5} \left(- C_{8} s - \frac{1}{R_{12}}\right)\)</span><br><span class="math inline">\(0 = v_{3} \left(\frac{1}{Rp1a1} + \frac{1}{R_{10}}\right) - \frac{v_{4}}{R_{10}}\)</span><br><span class="math inline">\(0 = v_{4} \left(C_{7} s + \frac{1}{R_{11}} + \frac{1}{R_{10}}\right) + v_{5} \left(- C_{7} s - \frac{1}{R_{11}}\right) - \frac{v_{3}}{R_{10}}\)</span><br><span class="math inline">\(0 = v_{2} \left(- C_{8} s - \frac{1}{R_{12}}\right) + v_{4} \left(- C_{7} s - \frac{1}{R_{11}}\right) + v_{5} \left(C_{7} s + C_{8} s + \frac{1}{R_{12}} + \frac{1}{R_{11}}\right)\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = - v_{1} + v_{5}\)</span><br></p>
 </div>
 </div>
 <p>Turn the free symbols into SymPy variables and load the element values.</p>
@@ -1186,7 +1186,7 @@ Figure&nbsp;27.2: Schematic of reactive branch 2.
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="30">
-<p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{7} C_{8} R_{10} R_{11} R_{12} V_{1} s^{2} + C_{7} C_{8} R_{11} R_{12} Rp1a1 V_{1} s^{2} + C_{7} R_{10} R_{11} V_{1} s + C_{7} R_{11} R_{12} V_{1} s + C_{7} R_{11} Rp1a1 V_{1} s + C_{8} R_{10} R_{12} V_{1} s + C_{8} R_{11} R_{12} V_{1} s + C_{8} R_{12} Rp1a1 V_{1} s + R_{10} V_{1} + R_{11} V_{1} + R_{12} V_{1} + Rp1a1 V_{1}}{C_{7} C_{8} R_{10} R_{11} R_{12} s^{2} + C_{7} C_{8} R_{11} R_{12} Rp1a1 s^{2} + C_{7} R_{10} R_{11} s + C_{7} R_{11} Rp1a1 s + C_{8} R_{10} R_{12} s + C_{8} R_{11} R_{12} s + C_{8} R_{12} Rp1a1 s + R_{10} + R_{11} + Rp1a1}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{7} R_{11} Rp1a1 V_{1} s + Rp1a1 V_{1}}{C_{7} R_{10} R_{11} s + C_{7} R_{11} Rp1a1 s + R_{10} + R_{11} + Rp1a1}\)</span><br><span class="math inline">\(v_{4} = \frac{C_{7} R_{10} R_{11} V_{1} s + C_{7} R_{11} Rp1a1 V_{1} s + R_{10} V_{1} + Rp1a1 V_{1}}{C_{7} R_{10} R_{11} s + C_{7} R_{11} Rp1a1 s + R_{10} + R_{11} + Rp1a1}\)</span><br><span class="math inline">\(v_{5} = V_{1}\)</span><br><span class="math inline">\(I_{V1} = - \frac{V_{1}}{Rp1b1}\)</span><br><span class="math inline">\(I_{O1b} = \frac{- C_{7} R_{11} V_{1} s - V_{1}}{C_{7} R_{10} R_{11} s + C_{7} R_{11} Rp1a1 s + R_{10} + R_{11} + Rp1a1}\)</span><br></p>
+<p><span class="math inline">\(I_{O1b} = \frac{- C_{7} R_{11} V_{1} s - V_{1}}{C_{7} R_{10} R_{11} s + C_{7} R_{11} Rp1a1 s + R_{10} + R_{11} + Rp1a1}\)</span><br><span class="math inline">\(I_{V1} = - \frac{V_{1}}{Rp1b1}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{7} C_{8} R_{10} R_{11} R_{12} V_{1} s^{2} + C_{7} C_{8} R_{11} R_{12} Rp1a1 V_{1} s^{2} + C_{7} R_{10} R_{11} V_{1} s + C_{7} R_{11} R_{12} V_{1} s + C_{7} R_{11} Rp1a1 V_{1} s + C_{8} R_{10} R_{12} V_{1} s + C_{8} R_{11} R_{12} V_{1} s + C_{8} R_{12} Rp1a1 V_{1} s + R_{10} V_{1} + R_{11} V_{1} + R_{12} V_{1} + Rp1a1 V_{1}}{C_{7} C_{8} R_{10} R_{11} R_{12} s^{2} + C_{7} C_{8} R_{11} R_{12} Rp1a1 s^{2} + C_{7} R_{10} R_{11} s + C_{7} R_{11} Rp1a1 s + C_{8} R_{10} R_{12} s + C_{8} R_{11} R_{12} s + C_{8} R_{12} Rp1a1 s + R_{10} + R_{11} + Rp1a1}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{7} R_{11} Rp1a1 V_{1} s + Rp1a1 V_{1}}{C_{7} R_{10} R_{11} s + C_{7} R_{11} Rp1a1 s + R_{10} + R_{11} + Rp1a1}\)</span><br><span class="math inline">\(v_{4} = \frac{C_{7} R_{10} R_{11} V_{1} s + C_{7} R_{11} Rp1a1 V_{1} s + R_{10} V_{1} + Rp1a1 V_{1}}{C_{7} R_{10} R_{11} s + C_{7} R_{11} Rp1a1 s + R_{10} + R_{11} + Rp1a1}\)</span><br><span class="math inline">\(v_{5} = V_{1}\)</span><br></p>
 </div>
 </div>
 <p>The network transfer function, <span class="math inline">\(H(s)=\frac {v_2(s)}{v_1(s)}\)</span> is:</p>
@@ -1663,7 +1663,7 @@ Figure&nbsp;27.3: Schematic of reactive branches 3 and 4. Reactive branch 3 is t
 <span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_sym.rhs[i]),latex(NE_sym.lhs[i]))</span>
 <span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="54">
-<p><span class="math inline">\(0 = I_{V1} + v_{1} \left(C_{4} s + \frac{1}{R_{5}}\right) + v_{3} \left(- C_{4} s - \frac{1}{R_{5}}\right)\)</span><br><span class="math inline">\(0 = I_{O2a} - \frac{v_{10}}{R_{20}} + \frac{v_{2}}{R_{20}}\)</span><br><span class="math inline">\(0 = - C_{6} s v_{4} + v_{1} \left(- C_{4} s - \frac{1}{R_{5}}\right) + v_{3} \left(C_{4} s + C_{6} s + \frac{1}{Rp1b2} + \frac{1}{R_{8}} + \frac{1}{R_{5}}\right) - \frac{v_{5}}{Rp1b2}\)</span><br><span class="math inline">\(0 = - C_{6} s v_{3} + v_{4} \left(C_{6} s + \frac{1}{R_{9}}\right)\)</span><br><span class="math inline">\(0 = v_{5} \cdot \left(\frac{1}{Rp1b2} + \frac{1}{Rp1a2} + \frac{1}{R_{18}} + \frac{1}{R_{17}} + \frac{1}{R_{15}}\right) - \frac{v_{3}}{Rp1b2} - \frac{v_{12}}{R_{18}} - \frac{v_{10}}{R_{17}} - \frac{v_{11}}{R_{15}}\)</span><br><span class="math inline">\(0 = C_{9} s v_{6} - C_{9} s v_{7} + I_{V2}\)</span><br><span class="math inline">\(0 = - C_{9} s v_{6} + v_{7} \left(C_{9} s + \frac{1}{R_{13}}\right) - \frac{v_{8}}{R_{13}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{9} + v_{8} \left(C_{10} s + \frac{1}{R_{13}}\right) - \frac{v_{7}}{R_{13}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{8} - C_{11} s v_{11} + v_{9} \left(C_{10} s + C_{11} s + \frac{1}{R_{16}}\right) - \frac{v_{10}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{12} + v_{10} \left(C_{12} s + \frac{1}{R_{20}} + \frac{1}{R_{17}} + \frac{1}{R_{16}}\right) - \frac{v_{2}}{R_{20}} - \frac{v_{5}}{R_{17}} - \frac{v_{9}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{11} s v_{9} + v_{11} \left(C_{11} s + \frac{1}{R_{15}}\right) - \frac{v_{5}}{R_{15}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{10} + v_{12} \left(C_{12} s + \frac{1}{R_{18}}\right) - \frac{v_{5}}{R_{18}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(V_{2} = v_{6}\)</span><br><span class="math inline">\(0 = v_{10}\)</span><br></p>
+<p><span class="math inline">\(0 = I_{V1} + v_{1} \left(C_{4} s + \frac{1}{R_{5}}\right) + v_{3} \left(- C_{4} s - \frac{1}{R_{5}}\right)\)</span><br><span class="math inline">\(0 = I_{O2a} - \frac{v_{10}}{R_{20}} + \frac{v_{2}}{R_{20}}\)</span><br><span class="math inline">\(0 = - C_{6} s v_{4} + v_{1} \left(- C_{4} s - \frac{1}{R_{5}}\right) + v_{3} \left(C_{4} s + C_{6} s + \frac{1}{Rp1b2} + \frac{1}{R_{8}} + \frac{1}{R_{5}}\right) - \frac{v_{5}}{Rp1b2}\)</span><br><span class="math inline">\(0 = - C_{6} s v_{3} + v_{4} \left(C_{6} s + \frac{1}{R_{9}}\right)\)</span><br><span class="math inline">\(0 = v_{5} \left(\frac{1}{Rp1b2} + \frac{1}{Rp1a2} + \frac{1}{R_{18}} + \frac{1}{R_{17}} + \frac{1}{R_{15}}\right) - \frac{v_{3}}{Rp1b2} - \frac{v_{12}}{R_{18}} - \frac{v_{10}}{R_{17}} - \frac{v_{11}}{R_{15}}\)</span><br><span class="math inline">\(0 = C_{9} s v_{6} - C_{9} s v_{7} + I_{V2}\)</span><br><span class="math inline">\(0 = - C_{9} s v_{6} + v_{7} \left(C_{9} s + \frac{1}{R_{13}}\right) - \frac{v_{8}}{R_{13}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{9} + v_{8} \left(C_{10} s + \frac{1}{R_{13}}\right) - \frac{v_{7}}{R_{13}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{8} - C_{11} s v_{11} + v_{9} \left(C_{10} s + C_{11} s + \frac{1}{R_{16}}\right) - \frac{v_{10}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{12} + v_{10} \left(C_{12} s + \frac{1}{R_{20}} + \frac{1}{R_{17}} + \frac{1}{R_{16}}\right) - \frac{v_{2}}{R_{20}} - \frac{v_{5}}{R_{17}} - \frac{v_{9}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{11} s v_{9} + v_{11} \left(C_{11} s + \frac{1}{R_{15}}\right) - \frac{v_{5}}{R_{15}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{10} + v_{12} \left(C_{12} s + \frac{1}{R_{18}}\right) - \frac{v_{5}}{R_{18}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(V_{2} = v_{6}\)</span><br><span class="math inline">\(0 = v_{10}\)</span><br></p>
 </div>
 </div>
 <p>The free symbols in the equations above are turned into SymPy variables and the element values are loaded into a Python dictionary.</p>
@@ -1685,16 +1685,16 @@ Figure&nbsp;27.3: Schematic of reactive branches 3 and 4. Reactive branch 3 is t
 <span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="56">
 <p>
-<span class="math inline">\(0 = I_{V1} + v_{1} \cdot \left(6.8 \cdot 10^{-8} s + 0.000196078\right) + v_{3} \left(- 6.8 \cdot 10^{-8} s - 0.000196078\right)\)</span>
+<span class="math inline">\(0 = I_{V1} + v_{1} \left(6.8 \cdot 10^{-8} s + 0.000196078\right) + v_{3} \left(- 6.8 \cdot 10^{-8} s - 0.000196078\right)\)</span>
 </p>
 <p>
 <span class="math inline">\(0 = I_{O2a} - 2.551 \cdot 10^{-6} v_{10} + 2.551 \cdot 10^{-6} v_{2}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 3.9 \cdot 10^{-7} s v_{4} + v_{1} \left(- 6.8 \cdot 10^{-8} s - 0.000196078\right) + v_{3} \cdot \left(4.58 \cdot 10^{-7} s + 0.000882745\right) - 2.0 \cdot 10^{-5} v_{5}\)</span>
+<span class="math inline">\(0 = - 3.9 \cdot 10^{-7} s v_{4} + v_{1} \left(- 6.8 \cdot 10^{-8} s - 0.000196078\right) + v_{3} \left(4.58 \cdot 10^{-7} s + 0.000882745\right) - 2.0 \cdot 10^{-5} v_{5}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 3.9 \cdot 10^{-7} s v_{3} + v_{4} \cdot \left(3.9 \cdot 10^{-7} s + 0.001\right)\)</span>
+<span class="math inline">\(0 = - 3.9 \cdot 10^{-7} s v_{3} + v_{4} \left(3.9 \cdot 10^{-7} s + 0.001\right)\)</span>
 </p>
 <p>
 <span class="math inline">\(0 = - 3.7037 \cdot 10^{-5} v_{10} - 4.5455 \cdot 10^{-5} v_{11} - 8.3333 \cdot 10^{-5} v_{12} - 2.0 \cdot 10^{-5} v_{3} + 0.000205825 v_{5}\)</span>
@@ -1703,28 +1703,28 @@ Figure&nbsp;27.3: Schematic of reactive branches 3 and 4. Reactive branch 3 is t
 <span class="math inline">\(0 = I_{V2} + 1.0 \cdot 10^{-6} s v_{6} - 1.0 \cdot 10^{-6} s v_{7}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{6} + v_{7} \cdot \left(1.0 \cdot 10^{-6} s + 0.001\right) - 0.001 v_{8}\)</span>
+<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{6} + v_{7} \left(1.0 \cdot 10^{-6} s + 0.001\right) - 0.001 v_{8}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{9} - 0.001 v_{7} + v_{8} \cdot \left(1.0 \cdot 10^{-6} s + 0.001\right)\)</span>
+<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{9} - 0.001 v_{7} + v_{8} \left(1.0 \cdot 10^{-6} s + 0.001\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 2.0 \cdot 10^{-9} s v_{11} - 1.0 \cdot 10^{-6} s v_{8} - 2.1277 \cdot 10^{-5} v_{10} + v_{9} \cdot \left(1.002 \cdot 10^{-6} s + 2.1277 \cdot 10^{-5}\right)\)</span>
+<span class="math inline">\(0 = - 2.0 \cdot 10^{-9} s v_{11} - 1.0 \cdot 10^{-6} s v_{8} - 2.1277 \cdot 10^{-5} v_{10} + v_{9} \left(1.002 \cdot 10^{-6} s + 2.1277 \cdot 10^{-5}\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 2.7 \cdot 10^{-8} s v_{12} + v_{10} \cdot \left(2.7 \cdot 10^{-8} s + 6.0865 \cdot 10^{-5}\right) - 2.551 \cdot 10^{-6} v_{2} - 3.7037 \cdot 10^{-5} v_{5} - 2.1277 \cdot 10^{-5} v_{9}\)</span>
+<span class="math inline">\(0 = - 2.7 \cdot 10^{-8} s v_{12} + v_{10} \left(2.7 \cdot 10^{-8} s + 6.0865 \cdot 10^{-5}\right) - 2.551 \cdot 10^{-6} v_{2} - 3.7037 \cdot 10^{-5} v_{5} - 2.1277 \cdot 10^{-5} v_{9}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 2.0 \cdot 10^{-9} s v_{9} + v_{11} \cdot \left(2.0 \cdot 10^{-9} s + 4.5455 \cdot 10^{-5}\right) - 4.5455 \cdot 10^{-5} v_{5}\)</span>
+<span class="math inline">\(0 = - 2.0 \cdot 10^{-9} s v_{9} + v_{11} \left(2.0 \cdot 10^{-9} s + 4.5455 \cdot 10^{-5}\right) - 4.5455 \cdot 10^{-5} v_{5}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 2.7 \cdot 10^{-8} s v_{10} + v_{12} \cdot \left(2.7 \cdot 10^{-8} s + 8.3333 \cdot 10^{-5}\right) - 8.3333 \cdot 10^{-5} v_{5}\)</span>
+<span class="math inline">\(0 = - 2.7 \cdot 10^{-8} s v_{10} + v_{12} \left(2.7 \cdot 10^{-8} s + 8.3333 \cdot 10^{-5}\right) - 8.3333 \cdot 10^{-5} v_{5}\)</span>
 </p>
 <p>
 <span class="math inline">\(1.0 = v_{1}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = v_{6}\)</span>
+<span class="math inline">\(0.0 = v_{6}\)</span>
 </p>
 <p>
 <span class="math inline">\(0 = v_{10}\)</span>
@@ -1744,6 +1744,15 @@ Figure&nbsp;27.3: Schematic of reactive branches 3 and 4. Reactive branch 3 is t
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="57">
 <p>
 <span class="math inline">\(v_{1} = 1.0\)</span>
+</p>
+<p>
+<span class="math inline">\(v_{10} = 0.0\)</span>
+</p>
+<p>
+<span class="math inline">\(v_{11} = \frac{2.0138625 \cdot 10^{52} s^{5} + 9.56082557247695 \cdot 10^{57} s^{4} + 8.10026990741267 \cdot 10^{61} s^{3} + 2.31064415746956 \cdot 10^{65} s^{2} + 2.23683368415064 \cdot 10^{68} s + 8.88895209921494 \cdot 10^{69}}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
+</p>
+<p>
+<span class="math inline">\(v_{12} = \frac{1.45868816489362 \cdot 10^{57} s^{4} + 3.69828291543406 \cdot 10^{61} s^{3} + 1.70166527761975 \cdot 10^{65} s^{2} + 2.2123357321652 \cdot 10^{68} s + 8.88895209921494 \cdot 10^{69}}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
 </p>
 <p>
 <span class="math inline">\(v_{2} = \frac{- 2.02215504303191 \cdot 10^{56} s^{5} - 5.2950674540929 \cdot 10^{60} s^{4} - 2.8308370994823 \cdot 10^{64} s^{3} - 5.27827462462547 \cdot 10^{67} s^{2} - 3.01998947548071 \cdot 10^{70} s - 1.16148974096409 \cdot 10^{72}}{4.3362244543883 \cdot 10^{55} s^{5} + 2.06897279791109 \cdot 10^{60} s^{4} + 2.53915433684715 \cdot 10^{64} s^{3} + 5.64733157523515 \cdot 10^{67} s^{2} + 3.55388545376323 \cdot 10^{70} s + 1.37913277012933 \cdot 10^{72}}\)</span>
@@ -1768,15 +1777,6 @@ Figure&nbsp;27.3: Schematic of reactive branches 3 and 4. Reactive branch 3 is t
 </p>
 <p>
 <span class="math inline">\(v_{9} = \frac{2.0138625 \cdot 10^{52} s^{5} + 2.12140852941176 \cdot 10^{56} s^{4} + 8.31227205882352 \cdot 10^{59} s^{3} + 1.43455882352941 \cdot 10^{63} s^{2} + 9.19117647058822 \cdot 10^{65} s}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
-</p>
-<p>
-<span class="math inline">\(v_{10} = 0.0\)</span>
-</p>
-<p>
-<span class="math inline">\(v_{11} = \frac{2.0138625 \cdot 10^{52} s^{5} + 9.56082557247695 \cdot 10^{57} s^{4} + 8.10026990741267 \cdot 10^{61} s^{3} + 2.31064415746956 \cdot 10^{65} s^{2} + 2.23683368415064 \cdot 10^{68} s + 8.88895209921494 \cdot 10^{69}}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
-</p>
-<p>
-<span class="math inline">\(v_{12} = \frac{1.45868816489362 \cdot 10^{57} s^{4} + 3.69828291543406 \cdot 10^{61} s^{3} + 1.70166527761975 \cdot 10^{65} s^{2} + 2.2123357321652 \cdot 10^{68} s + 8.88895209921494 \cdot 10^{69}}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
 </p>
 </div>
 </div>
@@ -2110,7 +2110,7 @@ Figure&nbsp;27.4: Schematic of reactive branch 3a.
 <span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="71">
-<p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 V_{1} s^{2} + C_{4} R_{5} R_{8} Rp1ab2 V_{1} s + C_{6} R_{8} R_{9} Rp1ab2 V_{1} s + R_{8} Rp1ab2 V_{1}}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 V_{1} s^{2} + C_{6} R_{8} R_{9} Rp1ab2 V_{1} s}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{4} C_{6} R_{5} R_{8} R_{9} V_{1} s^{2} - C_{4} C_{6} R_{5} R_{8} Rp1ab2 V_{1} s^{2} - C_{4} C_{6} R_{5} R_{9} Rp1ab2 V_{1} s^{2} - C_{4} R_{5} R_{8} V_{1} s - C_{4} R_{5} Rp1ab2 V_{1} s - C_{6} R_{8} R_{9} V_{1} s - C_{6} R_{8} Rp1ab2 V_{1} s - C_{6} R_{9} Rp1ab2 V_{1} s - R_{8} V_{1} - Rp1ab2 V_{1}}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br></p>
+<p><span class="math inline">\(I_{V1} = \frac{- C_{4} C_{6} R_{5} R_{8} R_{9} V_{1} s^{2} - C_{4} C_{6} R_{5} R_{8} Rp1ab2 V_{1} s^{2} - C_{4} C_{6} R_{5} R_{9} Rp1ab2 V_{1} s^{2} - C_{4} R_{5} R_{8} V_{1} s - C_{4} R_{5} Rp1ab2 V_{1} s - C_{6} R_{8} R_{9} V_{1} s - C_{6} R_{8} Rp1ab2 V_{1} s - C_{6} R_{9} Rp1ab2 V_{1} s - R_{8} V_{1} - Rp1ab2 V_{1}}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 V_{1} s^{2} + C_{4} R_{5} R_{8} Rp1ab2 V_{1} s + C_{6} R_{8} R_{9} Rp1ab2 V_{1} s + R_{8} Rp1ab2 V_{1}}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 V_{1} s^{2} + C_{6} R_{8} R_{9} Rp1ab2 V_{1} s}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br></p>
 </div>
 </div>
 <p>SymPy can solve and display the node voltage equations.</p>
@@ -2123,7 +2123,7 @@ Figure&nbsp;27.4: Schematic of reactive branch 3a.
 <span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="72">
-<p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 V_{1} s^{2} + C_{4} R_{5} R_{8} Rp1ab2 V_{1} s + C_{6} R_{8} R_{9} Rp1ab2 V_{1} s + R_{8} Rp1ab2 V_{1}}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 V_{1} s^{2} + C_{6} R_{8} R_{9} Rp1ab2 V_{1} s}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{4} C_{6} R_{5} R_{8} R_{9} V_{1} s^{2} - C_{4} C_{6} R_{5} R_{8} Rp1ab2 V_{1} s^{2} - C_{4} C_{6} R_{5} R_{9} Rp1ab2 V_{1} s^{2} - C_{4} R_{5} R_{8} V_{1} s - C_{4} R_{5} Rp1ab2 V_{1} s - C_{6} R_{8} R_{9} V_{1} s - C_{6} R_{8} Rp1ab2 V_{1} s - C_{6} R_{9} Rp1ab2 V_{1} s - R_{8} V_{1} - Rp1ab2 V_{1}}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br></p>
+<p><span class="math inline">\(I_{V1} = \frac{- C_{4} C_{6} R_{5} R_{8} R_{9} V_{1} s^{2} - C_{4} C_{6} R_{5} R_{8} Rp1ab2 V_{1} s^{2} - C_{4} C_{6} R_{5} R_{9} Rp1ab2 V_{1} s^{2} - C_{4} R_{5} R_{8} V_{1} s - C_{4} R_{5} Rp1ab2 V_{1} s - C_{6} R_{8} R_{9} V_{1} s - C_{6} R_{8} Rp1ab2 V_{1} s - C_{6} R_{9} Rp1ab2 V_{1} s - R_{8} V_{1} - Rp1ab2 V_{1}}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 V_{1} s^{2} + C_{4} R_{5} R_{8} Rp1ab2 V_{1} s + C_{6} R_{8} R_{9} Rp1ab2 V_{1} s + R_{8} Rp1ab2 V_{1}}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 V_{1} s^{2} + C_{6} R_{8} R_{9} Rp1ab2 V_{1} s}{C_{4} C_{6} R_{5} R_{8} R_{9} Rp1ab2 s^{2} + C_{4} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{8} R_{9} s + C_{6} R_{5} R_{8} Rp1ab2 s + C_{6} R_{5} R_{9} Rp1ab2 s + C_{6} R_{8} R_{9} Rp1ab2 s + R_{5} R_{8} + R_{5} Rp1ab2 + R_{8} Rp1ab2}\)</span><br></p>
 </div>
 </div>
 <p>The network transfer function, <span class="math inline">\(H(s)=\frac {v_2(s)}{v_1(s)}\)</span> is:</p>
@@ -2233,7 +2233,7 @@ There are 2 poles, which are:
 </section>
 <section id="analysis-using-the-extra-element-theorem" class="level3" data-number="27.3.5">
 <h3 data-number="27.3.5" class="anchored" data-anchor-id="analysis-using-the-extra-element-theorem"><span class="header-section-number">27.3.5</span> Analysis Using the Extra Element Theorem</h3>
-<p>The coefficients of the numerator and denominator polynomials for the transfer function of the circuit shown in <a href="#fig-Reactive_branch_3a" class="quarto-xref">Figure&nbsp;<span>27.4</span></a> can be determined by using the N Extra Element Theorem of <span class="citation" data-cites="Middlebrook1998">Middlebrook, Vorperian, and Lindal (<a href="References.html#ref-Middlebrook1998" role="doc-biblioref">1998</a>)</span>. Since there are only two reactive components in the circuit, this can be performed by inspection. See the example starting on slide 85 of <span class="citation" data-cites="basso2016">Basso (<a href="References.html#ref-basso2016" role="doc-biblioref">2016</a>)</span>. The following code cells walk through the steps.</p>
+<p>The coefficients of the numerator and denominator polynomials for the transfer function of the circuit shown in <a href="#fig-Reactive_branch_3a" class="quarto-xref">Figure&nbsp;<span>27.4</span></a> can be determined by using the N Extra Element Theorem of <span class="citation" data-cites="Middlebrook1998">Middlebrook et al. (<a href="References.html#ref-Middlebrook1998" role="doc-biblioref">1998</a>)</span>. Since there are only two reactive components in the circuit, this can be performed by inspection. See the example starting on slide 85 of <span class="citation" data-cites="basso2016">Basso (<a href="References.html#ref-basso2016" role="doc-biblioref">2016</a>)</span>. The following code cells walk through the steps.</p>
 <p>The denominator polynomial coefficients <span class="math inline">\(c_2\)</span> and <span class="math inline">\(c_1\)</span> in the expression:</p>
 <p><span class="math inline">\(c_2s^2+c_1s+1\)</span></p>
 <p>can be found by the following steps. First find the time constants <span class="math inline">\(\tau_1\)</span> and <span class="math inline">\(\tau_2\)</span> while <span class="math inline">\(V_1=0\)</span>. To find <span class="math inline">\(\tau_1\)</span>, look at <a href="#fig-Reactive_branch_3a" class="quarto-xref">Figure&nbsp;<span>27.4</span></a> with <span class="math inline">\(V_1=0\)</span> and <span class="math inline">\(C_6\)</span> replaced by its impedance at <span class="math inline">\(\omega=0\)</span>, which is an open circuit. The resistance seen by <span class="math inline">\(C_4\)</span> is the parallel combination of <span class="math inline">\(R_5\)</span>, <span class="math inline">\(R_8\)</span> and <span class="math inline">\(R_{p1ab2}\)</span> which is equal to <span class="math inline">\(\frac {1} {\frac {1}{R_5}+\frac {1}{R_8}+\frac {1}{R_{p1ab2}} }\)</span>. We can create a new symbol <span class="math inline">\(Rp\)</span> to represent the parallel combination of <span class="math inline">\(R_5\)</span>, <span class="math inline">\(R_8\)</span> and <span class="math inline">\(R_{p1ab2}\)</span>.</p>
@@ -2325,57 +2325,57 @@ There are 2 poles, which are:
 </div>
 </div>
 <p>Putting all the sysmbols together, we get:</p>
-<div id="1cf2be13-c2d3-4cac-be11-a64045f269ec" class="cell" data-execution_count="92">
+<div id="1cf2be13-c2d3-4cac-be11-a64045f269ec" class="cell" data-execution_count="91">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'$H(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H_0<span class="op">*</span>(s<span class="op">+</span><span class="dv">1</span><span class="op">/</span>t1)<span class="op">*</span>(s<span class="op">+</span><span class="dv">1</span><span class="op">/</span>t2)<span class="op">/</span>(c_2<span class="op">*</span>s<span class="op">**</span><span class="dv">2</span><span class="op">+</span>c_1<span class="op">*</span>s<span class="op">+</span><span class="dv">1</span>))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="92">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="91">
 <p><span class="math inline">\(H(s)=\frac{\left(s + \frac{1}{C_{4} R_{5}}\right) \left(s + \frac{1}{C_{6} R_{9}}\right)}{\left(R_{5} + \frac{1}{\frac{1}{Rp1ab2} + \frac{1}{R_{8}}}\right) \left(\frac{1}{Rp1ab2} + \frac{1}{R_{8}}\right) \left(C_{4} C_{6} R_{9} Rp s^{2} + s \left(C_{4} Rp + C_{6} \left(R_{9} + Rp\right)\right) + 1\right)}\)</span></p>
 </div>
 </div>
 <p>Making the substitution for <span class="math inline">\(R_P\)</span> we get:</p>
-<div id="18a035c8-cb3d-444d-89c3-1ebf11ba99d6" class="cell" data-execution_count="93">
+<div id="18a035c8-cb3d-444d-89c3-1ebf11ba99d6" class="cell" data-execution_count="92">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> (H_0<span class="op">*</span>(s<span class="op">+</span><span class="dv">1</span><span class="op">/</span>t1)<span class="op">*</span>(s<span class="op">+</span><span class="dv">1</span><span class="op">/</span>t2)<span class="op">/</span>(c_2<span class="op">*</span>s<span class="op">**</span><span class="dv">2</span><span class="op">+</span>c_1<span class="op">*</span>s<span class="op">+</span><span class="dv">1</span>)).subs({Rp:<span class="dv">1</span><span class="op">/</span>(<span class="dv">1</span><span class="op">/</span>R5<span class="op">+</span><span class="dv">1</span><span class="op">/</span>R8<span class="op">+</span><span class="dv">1</span><span class="op">/</span>Rp1ab2)})</span>
 <span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'$H(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="93">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="92">
 <p><span class="math inline">\(H(s)=\frac{\left(s + \frac{1}{C_{4} R_{5}}\right) \left(s + \frac{1}{C_{6} R_{9}}\right)}{\left(R_{5} + \frac{1}{\frac{1}{Rp1ab2} + \frac{1}{R_{8}}}\right) \left(\frac{1}{Rp1ab2} + \frac{1}{R_{8}}\right) \left(\frac{C_{4} C_{6} R_{9} s^{2}}{\frac{1}{Rp1ab2} + \frac{1}{R_{8}} + \frac{1}{R_{5}}} + s \left(\frac{C_{4}}{\frac{1}{Rp1ab2} + \frac{1}{R_{8}} + \frac{1}{R_{5}}} + C_{6} \left(R_{9} + \frac{1}{\frac{1}{Rp1ab2} + \frac{1}{R_{8}} + \frac{1}{R_{5}}}\right)\right) + 1\right)}\)</span></p>
 </div>
 </div>
 <p>Putting in the element values we get:</p>
-<div id="181ec679-f827-4b04-8fec-fa94b6595c0b" class="cell" data-execution_count="94">
+<div id="181ec679-f827-4b04-8fec-fa94b6595c0b" class="cell" data-execution_count="93">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> H.subs(element_values)</span>
 <span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'$H(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="94">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="93">
 <p><span class="math inline">\(H(s)=\frac{0.224668613794653 \left(s + 2564.10256410256\right) \left(s + 2883.50634371396\right)}{3.03868793529544 \cdot 10^{-8} s^{2} + 0.00091478094810155 s + 1}\)</span></p>
 </div>
 </div>
 <p>Now we can extract the numerator and demoninator and compare to the MNA results.</p>
-<div id="33b5c0f0-1abb-4ff8-bac9-3bb01d992cf4" class="cell" data-execution_count="95">
+<div id="33b5c0f0-1abb-4ff8-bac9-3bb01d992cf4" class="cell" data-execution_count="94">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>H1_num, H1_denom <span class="op">=</span> fraction(H)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The numerator obtained with the EET is:</p>
-<div id="3e570c79-1dcc-4a0e-82cb-0232f908dea3" class="cell" data-execution_count="96">
+<div id="3e570c79-1dcc-4a0e-82cb-0232f908dea3" class="cell" data-execution_count="95">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>H1_num.expand()<span class="op">/</span>H1_num.expand().coeff(s<span class="op">**</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="96">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="95">
 <p><span class="math inline">\(\displaystyle 1.0 s^{2} + 5447.60890781652 s + 7393606.00952296\)</span></p>
 </div>
 </div>
 <p>Which exactly matches the numberator obtained from MNA.</p>
-<div id="22b32a49-9d83-43e7-8cfc-f8ee14e899e7" class="cell" data-execution_count="97">
+<div id="22b32a49-9d83-43e7-8cfc-f8ee14e899e7" class="cell" data-execution_count="96">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>H_sym_num.subs(element_values)<span class="op">/</span>H_sym_num.subs(element_values).coeff(s<span class="op">**</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="97">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="96">
 <p><span class="math inline">\(\displaystyle 1.0 s^{2} + 5447.60890781652 s + 7393606.00952297\)</span></p>
 </div>
 </div>
 <p>Looking at the demominators, the demininator obtanained from the EET is :</p>
-<div id="b4bcf2af-96c2-457c-bef2-f99834a453e0" class="cell" data-execution_count="98">
+<div id="b4bcf2af-96c2-457c-bef2-f99834a453e0" class="cell" data-execution_count="97">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>H1_denom<span class="op">/</span>H1_denom.coeff(s<span class="op">**</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="98">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="97">
 <p><span class="math inline">\(\displaystyle 1.0 s^{2} + 30104.4716529146 s + 32908940.3483867\)</span></p>
 </div>
 </div>
 <p>Which exactly matches the demoninator obtained from MNA.</p>
-<div id="7dc96aca-29fc-4008-8a09-d0bfbb186bc4" class="cell" data-execution_count="99">
+<div id="7dc96aca-29fc-4008-8a09-d0bfbb186bc4" class="cell" data-execution_count="98">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>H_sym_denom.subs(element_values)<span class="op">/</span>H_sym_denom.subs(element_values).coeff(s<span class="op">**</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="99">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="98">
 <p><span class="math inline">\(\displaystyle 1.0 s^{2} + 30104.4716529146 s + 32908940.3483867\)</span></p>
 </div>
 </div>
@@ -2383,7 +2383,7 @@ There are 2 poles, which are:
 <section id="numerical-solution" class="level4" data-number="27.3.5.1">
 <h4 data-number="27.3.5.1" class="anchored" data-anchor-id="numerical-solution"><span class="header-section-number">27.3.5.1</span> Numerical Solution</h4>
 <p>If numerical values are substituted for the reference designators in the symbolic equations, the following numerical equations can be obtained.</p>
-<div id="594f532d-8fa1-481f-be9c-f9f0f08fcf77" class="cell" data-execution_count="100">
+<div id="594f532d-8fa1-481f-be9c-f9f0f08fcf77" class="cell" data-execution_count="99">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a>equ_N <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb105-2"><a href="#cb105-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb105-3"><a href="#cb105-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -2392,15 +2392,15 @@ There are 2 poles, which are:
 <span id="cb105-6"><a href="#cb105-6" aria-hidden="true" tabindex="-1"></a>        latex(round_expr(equ_N.lhs[i],<span class="dv">8</span>)))</span>
 <span id="cb105-7"><a href="#cb105-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb105-8"><a href="#cb105-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="100">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="99">
 <p>
-<span class="math inline">\(0 = I_{V1} + v_{1} \cdot \left(7.0 \cdot 10^{-8} s + 0.00019608\right) + v_{2} \left(- 7.0 \cdot 10^{-8} s - 0.00019608\right)\)</span>
+<span class="math inline">\(0 = I_{V1} + v_{1} \left(7.0 \cdot 10^{-8} s + 0.00019608\right) + v_{2} \left(- 7.0 \cdot 10^{-8} s - 0.00019608\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 3.9 \cdot 10^{-7} s v_{3} + v_{1} \left(- 7.0 \cdot 10^{-8} s - 0.00019608\right) + v_{2} \cdot \left(4.6 \cdot 10^{-7} s + 0.00087275\right)\)</span>
+<span class="math inline">\(0 = - 3.9 \cdot 10^{-7} s v_{3} + v_{1} \left(- 7.0 \cdot 10^{-8} s - 0.00019608\right) + v_{2} \left(4.6 \cdot 10^{-7} s + 0.00087275\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 3.9 \cdot 10^{-7} s v_{2} + v_{3} \cdot \left(3.9 \cdot 10^{-7} s + 0.001\right)\)</span>
+<span class="math inline">\(0 = - 3.9 \cdot 10^{-7} s v_{2} + v_{3} \left(3.9 \cdot 10^{-7} s + 0.001\right)\)</span>
 </p>
 <p>
 <span class="math inline">\(1.0 = v_{1}\)</span>
@@ -2408,7 +2408,7 @@ There are 2 poles, which are:
 </div>
 </div>
 <p>SymPy can solve for unknown node voltages and the unknown currents from the independent voltage source, <span class="math inline">\(V_1\)</span>, and the Op Amp’s output terminal. The unknown currents, <span class="math inline">\(I_{V1}\)</span> and <span class="math inline">\(I_{O1}\)</span>, are not displayed. The node voltages are:</p>
-<div id="9711f4db-189e-43b6-b992-de6197978d89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="101">
+<div id="9711f4db-189e-43b6-b992-de6197978d89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="100">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> solve(equ_N,X)</span>
 <span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -2417,7 +2417,7 @@ There are 2 poles, which are:
 <span id="cb106-6"><a href="#cb106-6" aria-hidden="true" tabindex="-1"></a>        temp <span class="op">+=</span> <span class="st">'&lt;p&gt;$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U[i]))</span>
 <span id="cb106-7"><a href="#cb106-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb106-8"><a href="#cb106-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="101">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="100">
 <p>
 <span class="math inline">\(v_{1} = 1.0\)</span>
 </p>
@@ -2429,15 +2429,15 @@ There are 2 poles, which are:
 </p>
 </div>
 </div>
-<div id="cc17fdc4-8283-48d0-9700-d41d45a66747" class="cell" data-execution_count="102">
+<div id="cc17fdc4-8283-48d0-9700-d41d45a66747" class="cell" data-execution_count="101">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> (U[v2]<span class="op">/</span>U[v1]).cancel()</span>
 <span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'The transfer function is: $H(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="102">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="101">
 <p>The transfer function is: <span class="math inline">\(H(s)=\frac{2652000000000.0 s^{2} + 1.44470588235294 \cdot 10^{16} s + 1.96078431372549 \cdot 10^{19}}{2652000000000.0 s^{2} + 7.98370588235294 \cdot 10^{16} s + 8.72745098039216 \cdot 10^{19}}\)</span></p>
 </div>
 </div>
 <p>The SciPy function, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.TransferFunction.html">TransferFunction</a>, is used to represent the system as the continuous-time transfer function. The code below extracts the numerator and denominator polynomials from the voltage transfer function. Then coefficients of the terms are used to build a SciPy transfer function object.</p>
-<div id="4a0b13a0-f673-459f-ab1f-ec45ab70c82b" class="cell" data-execution_count="103">
+<div id="4a0b13a0-f673-459f-ab1f-ec45ab70c82b" class="cell" data-execution_count="102">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>H_num, H_denom <span class="op">=</span> fraction(H) <span class="co">#returns numerator and denominator</span></span>
 <span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a><span class="co"># convert symbolic to NumPy polynomial</span></span>
@@ -2450,7 +2450,7 @@ There are 2 poles, which are:
 <span id="cb108-10"><a href="#cb108-10" aria-hidden="true" tabindex="-1"></a>sys_poles <span class="op">=</span> np.roots(sys_tf.den)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The poles and zeros of the transfer function are plotted on the complex frequency plane with the following code:</p>
-<div id="56db0ad1-998e-4cb5-bd28-138ae28b0f94" class="cell" data-execution_count="104">
+<div id="56db0ad1-998e-4cb5-bd28-138ae28b0f94" class="cell" data-execution_count="103">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a>plt.plot(np.real(sys_zeros<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), np.imag(sys_zeros<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), <span class="st">'ob'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>)</span>
 <span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a>plt.plot(np.real(sys_poles<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), np.imag(sys_poles<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), <span class="st">'xr'</span>)</span>
 <span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a>plt.legend([<span class="st">'Zeros'</span>, <span class="st">'Poles'</span>], loc<span class="op">=</span><span class="dv">0</span>)</span>
@@ -2468,7 +2468,7 @@ There are 2 poles, which are:
 </div>
 </div>
 <p>The code below generates a table that lists the values of the pole and zero locations.</p>
-<div id="3edcabcc-9ef1-4ef5-96fd-95967b336845" class="cell" data-execution_count="105">
+<div id="3edcabcc-9ef1-4ef5-96fd-95967b336845" class="cell" data-execution_count="104">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'Zeros, Hz'</span>, <span class="st">'Poles, Hz'</span>]</span>
 <span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a>num_table_rows <span class="op">=</span> <span class="bu">max</span>(<span class="bu">len</span>(sys_zeros),<span class="bu">len</span>(sys_poles))</span>
 <span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>table_row <span class="op">=</span> []</span>
@@ -2496,7 +2496,7 @@ There are 2 poles, which are:
 <section id="reactive-branch-3a-frequency-response" class="level4" data-number="27.3.5.2">
 <h4 data-number="27.3.5.2" class="anchored" data-anchor-id="reactive-branch-3a-frequency-response"><span class="header-section-number">27.3.5.2</span> Reactive Branch 3a Frequency Response</h4>
 <p>The frequency response for the circuit in <a href="#fig-Reactive_branch_3a" class="quarto-xref">Figure&nbsp;<span>27.4</span></a> is shown below.</p>
-<div id="930762ae-b96d-4338-afad-0dc82f1f5f93" class="cell" data-execution_count="106">
+<div id="930762ae-b96d-4338-afad-0dc82f1f5f93" class="cell" data-execution_count="105">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="co"># setup</span></span>
 <span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>x_axis <span class="op">=</span> np.logspace(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">2000</span>, endpoint<span class="op">=</span><span class="va">False</span>)<span class="op">*</span><span class="dv">2</span><span class="op">*</span>np.pi</span>
 <span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a>color_list <span class="op">=</span> [<span class="st">'tab:blue'</span>,<span class="st">'tab:red'</span>,<span class="st">'tab:green'</span>,<span class="st">'tab:orange'</span>,<span class="st">'k'</span>]</span>
@@ -2583,7 +2583,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 </figure>
 </div>
 <p>The capacitor, <span class="math inline">\(C_9\)</span>, has been absorbed into <span class="math inline">\(C_{10}\)</span> in the schematic above in order to reduce the component and node count for the MNA. Since <span class="math inline">\(C_9\)</span> and <span class="math inline">\(C_{10}\)</span> are in series, the value of <span class="math inline">\(C_{10}\)</span> has been adjusted. The capacitor <span class="math inline">\(C_{13}\)</span> has not been included in the netlist so we can observe the operation of this reactive branch without the zero created at 500 Hz by <span class="math inline">\(C_{13}\)</span>.</p>
-<div id="0a95aab0-15ce-4f56-84ff-56004fab73c6" class="cell" data-execution_count="107">
+<div id="0a95aab0-15ce-4f56-84ff-56004fab73c6" class="cell" data-execution_count="106">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb113"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a>reactive_branch_3_4_a_net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a><span class="st">* Reactive_branch_3b.asc</span></span>
 <span id="cb113-3"><a href="#cb113-3" aria-hidden="true" tabindex="-1"></a><span class="st">R13 3 0 1e3</span></span>
@@ -2600,11 +2600,11 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb113-14"><a href="#cb113-14" aria-hidden="true" tabindex="-1"></a><span class="st">O2A 5 0 2</span></span>
 <span id="cb113-15"><a href="#cb113-15" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="5d5fbe91-06bc-43d4-86ca-f415f7fc3360" class="cell" data-execution_count="108">
+<div id="5d5fbe91-06bc-43d4-86ca-f415f7fc3360" class="cell" data-execution_count="107">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>report, network_df, i_unk_df, A, X, Z <span class="op">=</span> SymMNA.smna(reactive_branch_3_4_a_net_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Build the network equations</p>
-<div id="5b47f1be-4ed1-4b68-af20-6edb6ec5100f" class="cell" data-execution_count="109">
+<div id="5b47f1be-4ed1-4b68-af20-6edb6ec5100f" class="cell" data-execution_count="108">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb115"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
 <span id="cb115-2"><a href="#cb115-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> Matrix(X)</span>
 <span id="cb115-3"><a href="#cb115-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> Matrix(Z)</span>
@@ -2616,58 +2616,58 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb115-9"><a href="#cb115-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE_sym.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb115-10"><a href="#cb115-10" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_sym.rhs[i]),latex(NE_sym.lhs[i]))</span>
 <span id="cb115-11"><a href="#cb115-11" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="109">
-<p><span class="math inline">\(0 = I_{V1} + v_{1} \cdot \left(\frac{1}{R_{18}} + \frac{1}{R_{17}} + \frac{1}{R_{15}}\right) - \frac{v_{7}}{R_{18}} - \frac{v_{5}}{R_{17}} - \frac{v_{6}}{R_{15}}\)</span><br><span class="math inline">\(0 = I_{O2a} + \frac{v_{2}}{R_{20}} - \frac{v_{5}}{R_{20}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{4} + v_{3} \left(C_{10} s + \frac{1}{R_{13}}\right)\)</span><br><span class="math inline">\(0 = - C_{10} s v_{3} - C_{11} s v_{6} + v_{4} \left(C_{10} s + C_{11} s + \frac{1}{R_{16}}\right) - \frac{v_{5}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{7} + v_{5} \left(C_{12} s + \frac{1}{R_{20}} + \frac{1}{R_{17}} + \frac{1}{R_{16}}\right) - \frac{v_{2}}{R_{20}} - \frac{v_{1}}{R_{17}} - \frac{v_{4}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{11} s v_{4} + v_{6} \left(C_{11} s + \frac{1}{R_{15}}\right) - \frac{v_{1}}{R_{15}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{5} + v_{7} \left(C_{12} s + \frac{1}{R_{18}}\right) - \frac{v_{1}}{R_{18}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = v_{5}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="108">
+<p><span class="math inline">\(0 = I_{V1} + v_{1} \left(\frac{1}{R_{18}} + \frac{1}{R_{17}} + \frac{1}{R_{15}}\right) - \frac{v_{7}}{R_{18}} - \frac{v_{5}}{R_{17}} - \frac{v_{6}}{R_{15}}\)</span><br><span class="math inline">\(0 = I_{O2a} + \frac{v_{2}}{R_{20}} - \frac{v_{5}}{R_{20}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{4} + v_{3} \left(C_{10} s + \frac{1}{R_{13}}\right)\)</span><br><span class="math inline">\(0 = - C_{10} s v_{3} - C_{11} s v_{6} + v_{4} \left(C_{10} s + C_{11} s + \frac{1}{R_{16}}\right) - \frac{v_{5}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{7} + v_{5} \left(C_{12} s + \frac{1}{R_{20}} + \frac{1}{R_{17}} + \frac{1}{R_{16}}\right) - \frac{v_{2}}{R_{20}} - \frac{v_{1}}{R_{17}} - \frac{v_{4}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{11} s v_{4} + v_{6} \left(C_{11} s + \frac{1}{R_{15}}\right) - \frac{v_{1}}{R_{15}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{5} + v_{7} \left(C_{12} s + \frac{1}{R_{18}}\right) - \frac{v_{1}}{R_{18}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(0 = v_{5}\)</span><br></p>
 </div>
 </div>
 <p>Turn the free symbols into SymPy variables and load the element values.</p>
-<div id="e0a600ef-655d-4f69-b649-62a93fee7abf" class="cell" data-execution_count="110">
+<div id="e0a600ef-655d-4f69-b649-62a93fee7abf" class="cell" data-execution_count="109">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>var(<span class="bu">str</span>(NE_sym.free_symbols).replace(<span class="st">'{'</span>,<span class="st">''</span>).replace(<span class="st">'}'</span>,<span class="st">''</span>))</span>
 <span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a>element_values <span class="op">=</span> SymMNA.get_part_values(network_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="symbolic-solution-3" class="level4" data-number="27.3.6.1">
 <h4 data-number="27.3.6.1" class="anchored" data-anchor-id="symbolic-solution-3"><span class="header-section-number">27.3.6.1</span> Symbolic solution</h4>
 <p>The network equations can be solved symbolically.</p>
-<div id="0df7e607-5df1-4fb6-9271-e66763c56d80" class="cell" data-execution_count="111">
+<div id="0df7e607-5df1-4fb6-9271-e66763c56d80" class="cell" data-execution_count="110">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb117"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a>U_sym <span class="op">=</span> solve(NE_sym,X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Display the node voltages and dependent currents using symbolic notation.</p>
-<div id="d61840af-ddad-46b4-a256-c70de9d35542" class="cell" data-execution_count="112">
+<div id="d61840af-ddad-46b4-a256-c70de9d35542" class="cell" data-execution_count="111">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
 <span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> U_sym.keys():</span>
 <span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U_sym[i]))</span>
 <span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="112">
-<p><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{- C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} R_{20} V_{1} s^{3} - C_{10} C_{11} R_{13} R_{15} R_{20} V_{1} s^{2} - C_{10} C_{11} R_{13} R_{16} R_{20} V_{1} s^{2} - C_{10} C_{11} R_{13} R_{17} R_{20} V_{1} s^{2} - C_{10} C_{11} R_{15} R_{16} R_{20} V_{1} s^{2} - C_{10} C_{12} R_{13} R_{17} R_{20} V_{1} s^{2} - C_{10} C_{12} R_{13} R_{18} R_{20} V_{1} s^{2} - C_{10} C_{12} R_{16} R_{17} R_{20} V_{1} s^{2} - C_{10} C_{12} R_{16} R_{18} R_{20} V_{1} s^{2} - C_{10} R_{13} R_{20} V_{1} s - C_{10} R_{16} R_{20} V_{1} s - C_{11} C_{12} R_{15} R_{17} R_{20} V_{1} s^{2} - C_{11} C_{12} R_{15} R_{18} R_{20} V_{1} s^{2} - C_{11} C_{12} R_{16} R_{17} R_{20} V_{1} s^{2} - C_{11} C_{12} R_{16} R_{18} R_{20} V_{1} s^{2} - C_{11} C_{12} R_{17} R_{18} R_{20} V_{1} s^{2} - C_{11} R_{15} R_{20} V_{1} s - C_{11} R_{16} R_{20} V_{1} s - C_{11} R_{17} R_{20} V_{1} s - C_{12} R_{17} R_{20} V_{1} s - C_{12} R_{18} R_{20} V_{1} s - R_{20} V_{1}}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} R_{13} R_{15} R_{17} s^{2} + C_{10} C_{11} R_{13} R_{16} R_{17} s^{2} + C_{10} C_{11} R_{15} R_{16} R_{17} s^{2} + C_{10} C_{12} R_{13} R_{17} R_{18} s^{2} + C_{10} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{10} R_{13} R_{17} s + C_{10} R_{16} R_{17} s + C_{11} C_{12} R_{15} R_{17} R_{18} s^{2} + C_{11} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{11} R_{15} R_{17} s + C_{11} R_{16} R_{17} s + C_{12} R_{17} R_{18} s + R_{17}}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{10} C_{11} R_{13} R_{16} V_{1} s^{2}}{C_{10} C_{11} R_{13} R_{15} s^{2} + C_{10} C_{11} R_{13} R_{16} s^{2} + C_{10} C_{11} R_{15} R_{16} s^{2} + C_{10} R_{13} s + C_{10} R_{16} s + C_{11} R_{15} s + C_{11} R_{16} s + 1}\)</span><br><span class="math inline">\(v_{4} = \frac{C_{10} C_{11} R_{13} R_{16} V_{1} s^{2} + C_{11} R_{16} V_{1} s}{C_{10} C_{11} R_{13} R_{15} s^{2} + C_{10} C_{11} R_{13} R_{16} s^{2} + C_{10} C_{11} R_{15} R_{16} s^{2} + C_{10} R_{13} s + C_{10} R_{16} s + C_{11} R_{15} s + C_{11} R_{16} s + 1}\)</span><br><span class="math inline">\(v_{5} = 0\)</span><br><span class="math inline">\(v_{6} = \frac{C_{10} C_{11} R_{13} R_{16} V_{1} s^{2} + C_{10} R_{13} V_{1} s + C_{10} R_{16} V_{1} s + C_{11} R_{16} V_{1} s + V_{1}}{C_{10} C_{11} R_{13} R_{15} s^{2} + C_{10} C_{11} R_{13} R_{16} s^{2} + C_{10} C_{11} R_{15} R_{16} s^{2} + C_{10} R_{13} s + C_{10} R_{16} s + C_{11} R_{15} s + C_{11} R_{16} s + 1}\)</span><br><span class="math inline">\(v_{7} = \frac{V_{1}}{C_{12} R_{18} s + 1}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{16} R_{17} R_{18} V_{1} s^{3} - C_{10} C_{11} R_{13} R_{15} V_{1} s^{2} - C_{10} C_{11} R_{13} R_{16} V_{1} s^{2} - C_{10} C_{11} R_{13} R_{17} V_{1} s^{2} - C_{10} C_{11} R_{15} R_{16} V_{1} s^{2} - C_{10} C_{11} R_{16} R_{17} V_{1} s^{2} - C_{10} C_{12} R_{13} R_{17} V_{1} s^{2} - C_{10} C_{12} R_{13} R_{18} V_{1} s^{2} - C_{10} C_{12} R_{16} R_{17} V_{1} s^{2} - C_{10} C_{12} R_{16} R_{18} V_{1} s^{2} - C_{10} R_{13} V_{1} s - C_{10} R_{16} V_{1} s - C_{11} C_{12} R_{15} R_{17} V_{1} s^{2} - C_{11} C_{12} R_{15} R_{18} V_{1} s^{2} - C_{11} C_{12} R_{16} R_{17} V_{1} s^{2} - C_{11} C_{12} R_{16} R_{18} V_{1} s^{2} - C_{11} C_{12} R_{17} R_{18} V_{1} s^{2} - C_{11} R_{15} V_{1} s - C_{11} R_{16} V_{1} s - C_{11} R_{17} V_{1} s - C_{12} R_{17} V_{1} s - C_{12} R_{18} V_{1} s - V_{1}}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} R_{13} R_{15} R_{17} s^{2} + C_{10} C_{11} R_{13} R_{16} R_{17} s^{2} + C_{10} C_{11} R_{15} R_{16} R_{17} s^{2} + C_{10} C_{12} R_{13} R_{17} R_{18} s^{2} + C_{10} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{10} R_{13} R_{17} s + C_{10} R_{16} R_{17} s + C_{11} C_{12} R_{15} R_{17} R_{18} s^{2} + C_{11} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{11} R_{15} R_{17} s + C_{11} R_{16} R_{17} s + C_{12} R_{17} R_{18} s + R_{17}}\)</span><br><span class="math inline">\(I_{O2a} = \frac{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} V_{1} s^{3} + C_{10} C_{11} R_{13} R_{15} V_{1} s^{2} + C_{10} C_{11} R_{13} R_{16} V_{1} s^{2} + C_{10} C_{11} R_{13} R_{17} V_{1} s^{2} + C_{10} C_{11} R_{15} R_{16} V_{1} s^{2} + C_{10} C_{12} R_{13} R_{17} V_{1} s^{2} + C_{10} C_{12} R_{13} R_{18} V_{1} s^{2} + C_{10} C_{12} R_{16} R_{17} V_{1} s^{2} + C_{10} C_{12} R_{16} R_{18} V_{1} s^{2} + C_{10} R_{13} V_{1} s + C_{10} R_{16} V_{1} s + C_{11} C_{12} R_{15} R_{17} V_{1} s^{2} + C_{11} C_{12} R_{15} R_{18} V_{1} s^{2} + C_{11} C_{12} R_{16} R_{17} V_{1} s^{2} + C_{11} C_{12} R_{16} R_{18} V_{1} s^{2} + C_{11} C_{12} R_{17} R_{18} V_{1} s^{2} + C_{11} R_{15} V_{1} s + C_{11} R_{16} V_{1} s + C_{11} R_{17} V_{1} s + C_{12} R_{17} V_{1} s + C_{12} R_{18} V_{1} s + V_{1}}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} R_{13} R_{15} R_{17} s^{2} + C_{10} C_{11} R_{13} R_{16} R_{17} s^{2} + C_{10} C_{11} R_{15} R_{16} R_{17} s^{2} + C_{10} C_{12} R_{13} R_{17} R_{18} s^{2} + C_{10} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{10} R_{13} R_{17} s + C_{10} R_{16} R_{17} s + C_{11} C_{12} R_{15} R_{17} R_{18} s^{2} + C_{11} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{11} R_{15} R_{17} s + C_{11} R_{16} R_{17} s + C_{12} R_{17} R_{18} s + R_{17}}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="111">
+<p><span class="math inline">\(I_{O2a} = \frac{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} V_{1} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} V_{1} s^{3} + C_{10} C_{11} R_{13} R_{15} V_{1} s^{2} + C_{10} C_{11} R_{13} R_{16} V_{1} s^{2} + C_{10} C_{11} R_{13} R_{17} V_{1} s^{2} + C_{10} C_{11} R_{15} R_{16} V_{1} s^{2} + C_{10} C_{12} R_{13} R_{17} V_{1} s^{2} + C_{10} C_{12} R_{13} R_{18} V_{1} s^{2} + C_{10} C_{12} R_{16} R_{17} V_{1} s^{2} + C_{10} C_{12} R_{16} R_{18} V_{1} s^{2} + C_{10} R_{13} V_{1} s + C_{10} R_{16} V_{1} s + C_{11} C_{12} R_{15} R_{17} V_{1} s^{2} + C_{11} C_{12} R_{15} R_{18} V_{1} s^{2} + C_{11} C_{12} R_{16} R_{17} V_{1} s^{2} + C_{11} C_{12} R_{16} R_{18} V_{1} s^{2} + C_{11} C_{12} R_{17} R_{18} V_{1} s^{2} + C_{11} R_{15} V_{1} s + C_{11} R_{16} V_{1} s + C_{11} R_{17} V_{1} s + C_{12} R_{17} V_{1} s + C_{12} R_{18} V_{1} s + V_{1}}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} R_{13} R_{15} R_{17} s^{2} + C_{10} C_{11} R_{13} R_{16} R_{17} s^{2} + C_{10} C_{11} R_{15} R_{16} R_{17} s^{2} + C_{10} C_{12} R_{13} R_{17} R_{18} s^{2} + C_{10} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{10} R_{13} R_{17} s + C_{10} R_{16} R_{17} s + C_{11} C_{12} R_{15} R_{17} R_{18} s^{2} + C_{11} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{11} R_{15} R_{17} s + C_{11} R_{16} R_{17} s + C_{12} R_{17} R_{18} s + R_{17}}\)</span><br><span class="math inline">\(I_{V1} = \frac{- C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{16} R_{17} R_{18} V_{1} s^{3} - C_{10} C_{11} R_{13} R_{15} V_{1} s^{2} - C_{10} C_{11} R_{13} R_{16} V_{1} s^{2} - C_{10} C_{11} R_{13} R_{17} V_{1} s^{2} - C_{10} C_{11} R_{15} R_{16} V_{1} s^{2} - C_{10} C_{11} R_{16} R_{17} V_{1} s^{2} - C_{10} C_{12} R_{13} R_{17} V_{1} s^{2} - C_{10} C_{12} R_{13} R_{18} V_{1} s^{2} - C_{10} C_{12} R_{16} R_{17} V_{1} s^{2} - C_{10} C_{12} R_{16} R_{18} V_{1} s^{2} - C_{10} R_{13} V_{1} s - C_{10} R_{16} V_{1} s - C_{11} C_{12} R_{15} R_{17} V_{1} s^{2} - C_{11} C_{12} R_{15} R_{18} V_{1} s^{2} - C_{11} C_{12} R_{16} R_{17} V_{1} s^{2} - C_{11} C_{12} R_{16} R_{18} V_{1} s^{2} - C_{11} C_{12} R_{17} R_{18} V_{1} s^{2} - C_{11} R_{15} V_{1} s - C_{11} R_{16} V_{1} s - C_{11} R_{17} V_{1} s - C_{12} R_{17} V_{1} s - C_{12} R_{18} V_{1} s - V_{1}}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} R_{13} R_{15} R_{17} s^{2} + C_{10} C_{11} R_{13} R_{16} R_{17} s^{2} + C_{10} C_{11} R_{15} R_{16} R_{17} s^{2} + C_{10} C_{12} R_{13} R_{17} R_{18} s^{2} + C_{10} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{10} R_{13} R_{17} s + C_{10} R_{16} R_{17} s + C_{11} C_{12} R_{15} R_{17} R_{18} s^{2} + C_{11} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{11} R_{15} R_{17} s + C_{11} R_{16} R_{17} s + C_{12} R_{17} R_{18} s + R_{17}}\)</span><br><span class="math inline">\(v_{1} = V_{1}\)</span><br><span class="math inline">\(v_{2} = \frac{- C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{20} V_{1} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} R_{20} V_{1} s^{3} - C_{10} C_{11} R_{13} R_{15} R_{20} V_{1} s^{2} - C_{10} C_{11} R_{13} R_{16} R_{20} V_{1} s^{2} - C_{10} C_{11} R_{13} R_{17} R_{20} V_{1} s^{2} - C_{10} C_{11} R_{15} R_{16} R_{20} V_{1} s^{2} - C_{10} C_{12} R_{13} R_{17} R_{20} V_{1} s^{2} - C_{10} C_{12} R_{13} R_{18} R_{20} V_{1} s^{2} - C_{10} C_{12} R_{16} R_{17} R_{20} V_{1} s^{2} - C_{10} C_{12} R_{16} R_{18} R_{20} V_{1} s^{2} - C_{10} R_{13} R_{20} V_{1} s - C_{10} R_{16} R_{20} V_{1} s - C_{11} C_{12} R_{15} R_{17} R_{20} V_{1} s^{2} - C_{11} C_{12} R_{15} R_{18} R_{20} V_{1} s^{2} - C_{11} C_{12} R_{16} R_{17} R_{20} V_{1} s^{2} - C_{11} C_{12} R_{16} R_{18} R_{20} V_{1} s^{2} - C_{11} C_{12} R_{17} R_{18} R_{20} V_{1} s^{2} - C_{11} R_{15} R_{20} V_{1} s - C_{11} R_{16} R_{20} V_{1} s - C_{11} R_{17} R_{20} V_{1} s - C_{12} R_{17} R_{20} V_{1} s - C_{12} R_{18} R_{20} V_{1} s - R_{20} V_{1}}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} R_{13} R_{15} R_{17} s^{2} + C_{10} C_{11} R_{13} R_{16} R_{17} s^{2} + C_{10} C_{11} R_{15} R_{16} R_{17} s^{2} + C_{10} C_{12} R_{13} R_{17} R_{18} s^{2} + C_{10} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{10} R_{13} R_{17} s + C_{10} R_{16} R_{17} s + C_{11} C_{12} R_{15} R_{17} R_{18} s^{2} + C_{11} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{11} R_{15} R_{17} s + C_{11} R_{16} R_{17} s + C_{12} R_{17} R_{18} s + R_{17}}\)</span><br><span class="math inline">\(v_{3} = \frac{C_{10} C_{11} R_{13} R_{16} V_{1} s^{2}}{C_{10} C_{11} R_{13} R_{15} s^{2} + C_{10} C_{11} R_{13} R_{16} s^{2} + C_{10} C_{11} R_{15} R_{16} s^{2} + C_{10} R_{13} s + C_{10} R_{16} s + C_{11} R_{15} s + C_{11} R_{16} s + 1}\)</span><br><span class="math inline">\(v_{4} = \frac{C_{10} C_{11} R_{13} R_{16} V_{1} s^{2} + C_{11} R_{16} V_{1} s}{C_{10} C_{11} R_{13} R_{15} s^{2} + C_{10} C_{11} R_{13} R_{16} s^{2} + C_{10} C_{11} R_{15} R_{16} s^{2} + C_{10} R_{13} s + C_{10} R_{16} s + C_{11} R_{15} s + C_{11} R_{16} s + 1}\)</span><br><span class="math inline">\(v_{5} = 0\)</span><br><span class="math inline">\(v_{6} = \frac{C_{10} C_{11} R_{13} R_{16} V_{1} s^{2} + C_{10} R_{13} V_{1} s + C_{10} R_{16} V_{1} s + C_{11} R_{16} V_{1} s + V_{1}}{C_{10} C_{11} R_{13} R_{15} s^{2} + C_{10} C_{11} R_{13} R_{16} s^{2} + C_{10} C_{11} R_{15} R_{16} s^{2} + C_{10} R_{13} s + C_{10} R_{16} s + C_{11} R_{15} s + C_{11} R_{16} s + 1}\)</span><br><span class="math inline">\(v_{7} = \frac{V_{1}}{C_{12} R_{18} s + 1}\)</span><br></p>
 </div>
 </div>
 <p>The network transfer function, <span class="math inline">\(H(s)=\frac {v_2(s)}{v_1(s)}\)</span> is:</p>
-<div id="9540570f-d42e-4327-8f10-69b3e860bc39" class="cell" data-execution_count="113">
+<div id="9540570f-d42e-4327-8f10-69b3e860bc39" class="cell" data-execution_count="112">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a>H_sym <span class="op">=</span> (U_sym[v2]<span class="op">/</span>U_sym[v1]).cancel()</span>
 <span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'$H(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H_sym)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="113">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="112">
 <p><span class="math inline">\(H(s)=\frac{- C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} R_{20} s^{3} - C_{10} C_{11} R_{13} R_{15} R_{20} s^{2} - C_{10} C_{11} R_{13} R_{16} R_{20} s^{2} - C_{10} C_{11} R_{13} R_{17} R_{20} s^{2} - C_{10} C_{11} R_{15} R_{16} R_{20} s^{2} - C_{10} C_{12} R_{13} R_{17} R_{20} s^{2} - C_{10} C_{12} R_{13} R_{18} R_{20} s^{2} - C_{10} C_{12} R_{16} R_{17} R_{20} s^{2} - C_{10} C_{12} R_{16} R_{18} R_{20} s^{2} - C_{10} R_{13} R_{20} s - C_{10} R_{16} R_{20} s - C_{11} C_{12} R_{15} R_{17} R_{20} s^{2} - C_{11} C_{12} R_{15} R_{18} R_{20} s^{2} - C_{11} C_{12} R_{16} R_{17} R_{20} s^{2} - C_{11} C_{12} R_{16} R_{18} R_{20} s^{2} - C_{11} C_{12} R_{17} R_{18} R_{20} s^{2} - C_{11} R_{15} R_{20} s - C_{11} R_{16} R_{20} s - C_{11} R_{17} R_{20} s - C_{12} R_{17} R_{20} s - C_{12} R_{18} R_{20} s - R_{20}}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} R_{13} R_{15} R_{17} s^{2} + C_{10} C_{11} R_{13} R_{16} R_{17} s^{2} + C_{10} C_{11} R_{15} R_{16} R_{17} s^{2} + C_{10} C_{12} R_{13} R_{17} R_{18} s^{2} + C_{10} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{10} R_{13} R_{17} s + C_{10} R_{16} R_{17} s + C_{11} C_{12} R_{15} R_{17} R_{18} s^{2} + C_{11} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{11} R_{15} R_{17} s + C_{11} R_{16} R_{17} s + C_{12} R_{17} R_{18} s + R_{17}}\)</span></p>
 </div>
 </div>
 <p>The numerator and the denominator are third order polynomials in terms of <span class="math inline">\(s\)</span>. Generally, the order of the dominator is equal to the number of reactive elements in the circuit. The roots of the numerator polynomial are called the zeros of the transfer function and the roots of the denominator are called the poles of the transfer function.</p>
-<div id="06301d17-679a-4a90-bbca-319f4e563dfa" class="cell" data-tags="[]" data-execution_count="114">
+<div id="06301d17-679a-4a90-bbca-319f4e563dfa" class="cell" data-tags="[]" data-execution_count="113">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>H_sym_num, H_sym_denom <span class="op">=</span> fraction(H_sym,s) <span class="co">#returns numerator and denominator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="numerator-polynomial-of-h_syms-1" class="level4" data-number="27.3.6.2">
 <h4 data-number="27.3.6.2" class="anchored" data-anchor-id="numerator-polynomial-of-h_syms-1"><span class="header-section-number">27.3.6.2</span> Numerator Polynomial of <span class="math inline">\(H_{sym}(s)\)</span></h4>
 <p>The numerator polynomial is:</p>
-<div id="c8513a3c-fdc5-4f9b-93b1-478cd7c6b46a" class="cell" data-execution_count="115">
+<div id="c8513a3c-fdc5-4f9b-93b1-478cd7c6b46a" class="cell" data-execution_count="114">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'$N(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H_sym_num)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="115">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="114">
 <p><span class="math inline">\(N(s)=- C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{20} s^{3} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} R_{20} s^{3} - C_{10} C_{11} R_{13} R_{15} R_{20} s^{2} - C_{10} C_{11} R_{13} R_{16} R_{20} s^{2} - C_{10} C_{11} R_{13} R_{17} R_{20} s^{2} - C_{10} C_{11} R_{15} R_{16} R_{20} s^{2} - C_{10} C_{12} R_{13} R_{17} R_{20} s^{2} - C_{10} C_{12} R_{13} R_{18} R_{20} s^{2} - C_{10} C_{12} R_{16} R_{17} R_{20} s^{2} - C_{10} C_{12} R_{16} R_{18} R_{20} s^{2} - C_{10} R_{13} R_{20} s - C_{10} R_{16} R_{20} s - C_{11} C_{12} R_{15} R_{17} R_{20} s^{2} - C_{11} C_{12} R_{15} R_{18} R_{20} s^{2} - C_{11} C_{12} R_{16} R_{17} R_{20} s^{2} - C_{11} C_{12} R_{16} R_{18} R_{20} s^{2} - C_{11} C_{12} R_{17} R_{18} R_{20} s^{2} - C_{11} R_{15} R_{20} s - C_{11} R_{16} R_{20} s - C_{11} R_{17} R_{20} s - C_{12} R_{17} R_{20} s - C_{12} R_{18} R_{20} s - R_{20}\)</span></p>
 </div>
 </div>
 <p>The coefficients of each Laplace term can be equated to the variables <span class="math inline">\(b_2\)</span>, <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_0\)</span> in the expression:</p>
 <p><span class="math inline">\(b_3s^{3}+b_2s^{2}+b_1s+b_0\)</span></p>
 <p>where <span class="math inline">\(b_3\)</span>, <span class="math inline">\(b_2\)</span>, <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_0\)</span> are:</p>
-<div id="3b91fab3-09c0-479c-a185-e14b813c0c7e" class="cell" data-execution_count="116">
+<div id="3b91fab3-09c0-479c-a185-e14b813c0c7e" class="cell" data-execution_count="115">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>b3 <span class="op">=</span> H_sym_num.coeff(s<span class="op">**</span><span class="dv">3</span>)</span>
 <span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a>b2 <span class="op">=</span> H_sym_num.coeff(s<span class="op">**</span><span class="dv">2</span>)</span>
 <span id="cb122-3"><a href="#cb122-3" aria-hidden="true" tabindex="-1"></a>b1 <span class="op">=</span> H_sym_num.coeff(s<span class="op">**</span><span class="dv">1</span>)</span>
@@ -2675,7 +2675,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb122-5"><a href="#cb122-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb122-6"><a href="#cb122-6" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'&lt;p&gt;$b_3=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;$b_2=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;$b_1=</span><span class="sc">{:s}</span><span class="st">$</span><span class="op">\</span></span>
 <span id="cb122-7"><a href="#cb122-7" aria-hidden="true" tabindex="-1"></a><span class="st">    &lt;/p&gt;&lt;p&gt;$b_0=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;'</span>.<span class="bu">format</span>(latex(b3),latex(b2),latex(b1),latex(b0)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="116">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="115">
 <p>
 <span class="math inline">\(b_3=- C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{20} - C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} R_{20} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{20} - C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} R_{20} - C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} R_{20} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{20} - C_{10} C_{11} C_{12} R_{15} R_{16} R_{18} R_{20}\)</span>
 </p>
@@ -2691,13 +2691,13 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 </div>
 </div>
 <p>The roots of the numerator polynomial can easily be found with SymPy. This filter has two transmission zeros, which can be found using the <code>solve</code> function on the numerator polynomial.</p>
-<div id="de42e365-1d49-489d-9e37-c8c753e36fb9" class="cell" data-execution_count="117">
+<div id="de42e365-1d49-489d-9e37-c8c753e36fb9" class="cell" data-execution_count="116">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a>num_root_sym <span class="op">=</span> solve(H_sym_num,s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>There are three solutions:</p>
-<div id="0009d5a7-a43d-406d-b2ed-e9f4de9344ef" class="cell" data-execution_count="118">
+<div id="0009d5a7-a43d-406d-b2ed-e9f4de9344ef" class="cell" data-execution_count="117">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'&lt;p&gt;$z_0=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;$z_1=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;$z_2=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;'</span>.<span class="bu">format</span>(latex(num_root_sym[<span class="dv">0</span>]),latex(num_root_sym[<span class="dv">1</span>]),latex(num_root_sym[<span class="dv">2</span>])))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="118">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="117">
 <p>
 <span class="math inline">\(z_0=- \frac{- \frac{3 \left(C_{10} R_{13} + C_{10} R_{16} + C_{11} R_{15} + C_{11} R_{16} + C_{11} R_{17} + C_{12} R_{17} + C_{12} R_{18}\right)}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}} + \frac{\left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)^{2}}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{2}}}{3 \sqrt[3]{\frac{\sqrt{- 4 \left(- \frac{3 \left(C_{10} R_{13} + C_{10} R_{16} + C_{11} R_{15} + C_{11} R_{16} + C_{11} R_{17} + C_{12} R_{17} + C_{12} R_{18}\right)}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}} + \frac{\left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)^{2}}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{2}}\right)^{3} + \left(- \frac{9 \left(C_{10} R_{13} + C_{10} R_{16} + C_{11} R_{15} + C_{11} R_{16} + C_{11} R_{17} + C_{12} R_{17} + C_{12} R_{18}\right) \left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{2}} + \frac{27}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}} + \frac{2 \left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)^{3}}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{3}}\right)^{2}}}{2} - \frac{9 \left(C_{10} R_{13} + C_{10} R_{16} + C_{11} R_{15} + C_{11} R_{16} + C_{11} R_{17} + C_{12} R_{17} + C_{12} R_{18}\right) \left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)}{2 \left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{2}} + \frac{27}{2 \left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)} + \frac{\left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)^{3}}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{3}}}} - \frac{\sqrt[3]{\frac{\sqrt{- 4 \left(- \frac{3 \left(C_{10} R_{13} + C_{10} R_{16} + C_{11} R_{15} + C_{11} R_{16} + C_{11} R_{17} + C_{12} R_{17} + C_{12} R_{18}\right)}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}} + \frac{\left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)^{2}}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{2}}\right)^{3} + \left(- \frac{9 \left(C_{10} R_{13} + C_{10} R_{16} + C_{11} R_{15} + C_{11} R_{16} + C_{11} R_{17} + C_{12} R_{17} + C_{12} R_{18}\right) \left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{2}} + \frac{27}{C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}} + \frac{2 \left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)^{3}}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{3}}\right)^{2}}}{2} - \frac{9 \left(C_{10} R_{13} + C_{10} R_{16} + C_{11} R_{15} + C_{11} R_{16} + C_{11} R_{17} + C_{12} R_{17} + C_{12} R_{18}\right) \left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)}{2 \left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{2}} + \frac{27}{2 \left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)} + \frac{\left(C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}\right)^{3}}{\left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)^{3}}}}{3} - \frac{C_{10} C_{11} R_{13} R_{15} + C_{10} C_{11} R_{13} R_{16} + C_{10} C_{11} R_{13} R_{17} + C_{10} C_{11} R_{15} R_{16} + C_{10} C_{12} R_{13} R_{17} + C_{10} C_{12} R_{13} R_{18} + C_{10} C_{12} R_{16} R_{17} + C_{10} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{15} R_{17} + C_{11} C_{12} R_{15} R_{18} + C_{11} C_{12} R_{16} R_{17} + C_{11} C_{12} R_{16} R_{18} + C_{11} C_{12} R_{17} R_{18}}{3 \left(C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{15} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{18}\right)}\)</span>
 </p>
@@ -2714,16 +2714,16 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <h4 data-number="27.3.6.3" class="anchored" data-anchor-id="denominator-polynomial-of-h_syms-1"><span class="header-section-number">27.3.6.3</span> Denominator Polynomial of <span class="math inline">\(H_{sym}(s)\)</span></h4>
 <p>The denominator polynomial of the transfer function is called the characteristic polynomial. The roots of the denominator, also called poles of the system, determine the system’s stability. If any of these roots have a positive real part, the system is unstable, meaning its output will grow unbounded. The roots also influence how the system responds to changes in input (the transient response). They affect things like how quickly the system settles to a new state, whether it oscillates, and the damping of those oscillations. Each root of the characteristic polynomial corresponds to a natural mode of the system.</p>
 <p>The denominator polynomial is:</p>
-<div id="108f75df-0b81-4cfc-9d2c-152fcac2e7ba" class="cell" data-execution_count="119">
+<div id="108f75df-0b81-4cfc-9d2c-152fcac2e7ba" class="cell" data-execution_count="118">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'$D(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H_sym_denom)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="119">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="118">
 <p><span class="math inline">\(D(s)=C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18} s^{3} + C_{10} C_{11} R_{13} R_{15} R_{17} s^{2} + C_{10} C_{11} R_{13} R_{16} R_{17} s^{2} + C_{10} C_{11} R_{15} R_{16} R_{17} s^{2} + C_{10} C_{12} R_{13} R_{17} R_{18} s^{2} + C_{10} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{10} R_{13} R_{17} s + C_{10} R_{16} R_{17} s + C_{11} C_{12} R_{15} R_{17} R_{18} s^{2} + C_{11} C_{12} R_{16} R_{17} R_{18} s^{2} + C_{11} R_{15} R_{17} s + C_{11} R_{16} R_{17} s + C_{12} R_{17} R_{18} s + R_{17}\)</span></p>
 </div>
 </div>
 <p>The coefficients of each Laplace term can be equated to the variables <span class="math inline">\(a_3\)</span>, <span class="math inline">\(a_2\)</span>, <span class="math inline">\(a_1\)</span> and <span class="math inline">\(a_0\)</span> in the expression:</p>
 <p><span class="math inline">\(a_3s^3+a_2s^2+a_1s+a_0\)</span></p>
 <p>where <span class="math inline">\(a_3\)</span>, <span class="math inline">\(a_2\)</span>, <span class="math inline">\(a_1\)</span> and <span class="math inline">\(a_0\)</span> are:</p>
-<div id="c84fb67c-07d9-4fd1-8ce8-463d47619490" class="cell" data-execution_count="120">
+<div id="c84fb67c-07d9-4fd1-8ce8-463d47619490" class="cell" data-execution_count="119">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>a3 <span class="op">=</span> H_sym_denom.coeff(s<span class="op">**</span><span class="dv">3</span>)</span>
 <span id="cb126-2"><a href="#cb126-2" aria-hidden="true" tabindex="-1"></a>a2 <span class="op">=</span> H_sym_denom.coeff(s<span class="op">**</span><span class="dv">2</span>)</span>
 <span id="cb126-3"><a href="#cb126-3" aria-hidden="true" tabindex="-1"></a>a1 <span class="op">=</span> H_sym_denom.coeff(s<span class="op">**</span><span class="dv">1</span>)</span>
@@ -2731,7 +2731,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb126-5"><a href="#cb126-5" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'&lt;p&gt;$a_3=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;$a_2=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;</span><span class="op">\</span></span>
 <span id="cb126-6"><a href="#cb126-6" aria-hidden="true" tabindex="-1"></a><span class="st">    $a_1=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;$a_0=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;'</span>.<span class="bu">format</span>(latex(a3),</span>
 <span id="cb126-7"><a href="#cb126-7" aria-hidden="true" tabindex="-1"></a>    latex(a2),latex(a1),latex(a0)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="120">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="119">
 <p>
 <span class="math inline">\(a_3=C_{10} C_{11} C_{12} R_{13} R_{15} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{13} R_{16} R_{17} R_{18} + C_{10} C_{11} C_{12} R_{15} R_{16} R_{17} R_{18}\)</span>
 </p>
@@ -2747,13 +2747,13 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 </div>
 </div>
 <p>The roots of the denominator polynomial, which are the poles of the transfer function, can be found with SymPy.</p>
-<div id="9f739220-da0c-45e5-8e19-8a67532d4885" class="cell" data-execution_count="121">
+<div id="9f739220-da0c-45e5-8e19-8a67532d4885" class="cell" data-execution_count="120">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb127"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a>denom_root_sym <span class="op">=</span> solve(H_sym_denom,s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The poles of the transfer function are:</p>
-<div id="9726c3b2-02d8-4920-977f-9291832f48ea" class="cell" data-execution_count="122">
+<div id="9726c3b2-02d8-4920-977f-9291832f48ea" class="cell" data-execution_count="121">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'&lt;p&gt;$p_0=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;$p_1=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;&lt;p&gt;$p_2=</span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;'</span>.<span class="bu">format</span>(latex(denom_root_sym[<span class="dv">0</span>]),latex(denom_root_sym[<span class="dv">1</span>]),latex(denom_root_sym[<span class="dv">2</span>])))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="122">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="121">
 <p>
 <span class="math inline">\(p_0=- \frac{1}{C_{12} R_{18}}\)</span>
 </p>
@@ -2770,7 +2770,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <section id="numerical-solution-1" class="level4" data-number="27.3.6.4">
 <h4 data-number="27.3.6.4" class="anchored" data-anchor-id="numerical-solution-1"><span class="header-section-number">27.3.6.4</span> Numerical Solution</h4>
 <p>After substituting the element values into the network equations, we get the following numerical equations:</p>
-<div id="b8b39491-e3b0-4ac0-8004-e849fc0e7065" class="cell" data-execution_count="123">
+<div id="b8b39491-e3b0-4ac0-8004-e849fc0e7065" class="cell" data-execution_count="122">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a>equ_N <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -2779,7 +2779,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb129-6"><a href="#cb129-6" aria-hidden="true" tabindex="-1"></a>        latex(round_expr(equ_N.lhs[i],<span class="dv">9</span>)))</span>
 <span id="cb129-7"><a href="#cb129-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb129-8"><a href="#cb129-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="123">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="122">
 <p>
 <span class="math inline">\(0 = I_{V1} + 0.000165825 v_{1} - 3.7037 \cdot 10^{-5} v_{5} - 4.5455 \cdot 10^{-5} v_{6} - 8.3333 \cdot 10^{-5} v_{7}\)</span>
 </p>
@@ -2787,19 +2787,19 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span class="math inline">\(0 = I_{O2a} + 2.551 \cdot 10^{-6} v_{2} - 2.551 \cdot 10^{-6} v_{5}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 5.0 \cdot 10^{-7} s v_{4} + v_{3} \cdot \left(5.0 \cdot 10^{-7} s + 0.001\right)\)</span>
+<span class="math inline">\(0 = - 5.0 \cdot 10^{-7} s v_{4} + v_{3} \left(5.0 \cdot 10^{-7} s + 0.001\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 5.0 \cdot 10^{-7} s v_{3} - 2.0 \cdot 10^{-9} s v_{6} + v_{4} \cdot \left(5.02 \cdot 10^{-7} s + 2.1277 \cdot 10^{-5}\right) - 2.1277 \cdot 10^{-5} v_{5}\)</span>
+<span class="math inline">\(0 = - 5.0 \cdot 10^{-7} s v_{3} - 2.0 \cdot 10^{-9} s v_{6} + v_{4} \left(5.02 \cdot 10^{-7} s + 2.1277 \cdot 10^{-5}\right) - 2.1277 \cdot 10^{-5} v_{5}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 2.7 \cdot 10^{-8} s v_{7} - 3.7037 \cdot 10^{-5} v_{1} - 2.551 \cdot 10^{-6} v_{2} - 2.1277 \cdot 10^{-5} v_{4} + v_{5} \cdot \left(2.7 \cdot 10^{-8} s + 6.0865 \cdot 10^{-5}\right)\)</span>
+<span class="math inline">\(0 = - 2.7 \cdot 10^{-8} s v_{7} - 3.7037 \cdot 10^{-5} v_{1} - 2.551 \cdot 10^{-6} v_{2} - 2.1277 \cdot 10^{-5} v_{4} + v_{5} \left(2.7 \cdot 10^{-8} s + 6.0865 \cdot 10^{-5}\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 2.0 \cdot 10^{-9} s v_{4} - 4.5455 \cdot 10^{-5} v_{1} + v_{6} \cdot \left(2.0 \cdot 10^{-9} s + 4.5455 \cdot 10^{-5}\right)\)</span>
+<span class="math inline">\(0 = - 2.0 \cdot 10^{-9} s v_{4} - 4.5455 \cdot 10^{-5} v_{1} + v_{6} \left(2.0 \cdot 10^{-9} s + 4.5455 \cdot 10^{-5}\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 2.7 \cdot 10^{-8} s v_{5} - 8.3333 \cdot 10^{-5} v_{1} + v_{7} \cdot \left(2.7 \cdot 10^{-8} s + 8.3333 \cdot 10^{-5}\right)\)</span>
+<span class="math inline">\(0 = - 2.7 \cdot 10^{-8} s v_{5} - 8.3333 \cdot 10^{-5} v_{1} + v_{7} \left(2.7 \cdot 10^{-8} s + 8.3333 \cdot 10^{-5}\right)\)</span>
 </p>
 <p>
 <span class="math inline">\(1.0 = v_{1}\)</span>
@@ -2810,7 +2810,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 </div>
 </div>
 <p>SymPy can solve for unknown node voltages and the unknown currents from the independent voltage source, <span class="math inline">\(V_1\)</span>, and the Op Amp’s output terminal. The unknown currents, <span class="math inline">\(I_{V1}\)</span> and <span class="math inline">\(I_{O1}\)</span>, are not displayed. The node voltages are:</p>
-<div id="029a42be-8baa-4ed8-bf27-9a0ae0902b92" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="124">
+<div id="029a42be-8baa-4ed8-bf27-9a0ae0902b92" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="123">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> solve(equ_N,X)</span>
 <span id="cb130-2"><a href="#cb130-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb130-3"><a href="#cb130-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -2819,7 +2819,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb130-6"><a href="#cb130-6" aria-hidden="true" tabindex="-1"></a>        temp <span class="op">+=</span> <span class="st">'&lt;p&gt;$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U[i]))</span>
 <span id="cb130-7"><a href="#cb130-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb130-8"><a href="#cb130-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="124">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="123">
 <p>
 <span class="math inline">\(v_{1} = 1.0\)</span>
 </p>
@@ -2844,15 +2844,15 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 </div>
 </div>
 <p>The voltage transfer function is displayed below.</p>
-<div id="08fb3146-226f-4614-ae50-bc1d2a8080bd" class="cell" data-execution_count="125">
+<div id="08fb3146-226f-4614-ae50-bc1d2a8080bd" class="cell" data-execution_count="124">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb131"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> (U[v2]<span class="op">/</span>U[v1]).cancel()</span>
 <span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'$H(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="125">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="124">
 <p><span class="math inline">\(H(s)=\frac{- 7.62501901595745 \cdot 10^{36} s^{3} - 1.58125055488394 \cdot 10^{41} s^{2} - 1.4965495647969 \cdot 10^{44} s - 5.92359767891683 \cdot 10^{45}}{1.60389694148936 \cdot 10^{35} s^{3} + 3.68772736943907 \cdot 10^{39} s^{2} + 9.98619741295937 \cdot 10^{42} s + 4.08002901353966 \cdot 10^{44}}\)</span></p>
 </div>
 </div>
 <p>The code below extracts the numerator and denominator polynomials from the voltage transfer function. Then coefficients of the terms are used to build a SciPy transfer function object.</p>
-<div id="71c27d4d-1566-4278-a7e9-7984c76daea7" class="cell" data-execution_count="126">
+<div id="71c27d4d-1566-4278-a7e9-7984c76daea7" class="cell" data-execution_count="125">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a>H_num, H_denom <span class="op">=</span> fraction(H) <span class="co">#returns numerator and denominator</span></span>
 <span id="cb132-2"><a href="#cb132-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb132-3"><a href="#cb132-3" aria-hidden="true" tabindex="-1"></a><span class="co"># convert symbolic to NumPy polynomial</span></span>
@@ -2865,7 +2865,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb132-10"><a href="#cb132-10" aria-hidden="true" tabindex="-1"></a>sys_poles <span class="op">=</span> np.roots(sys_tf.den)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The poles and zeros of the transfer function are plotted on the complex frequency plane with the following code:</p>
-<div id="67aa9934-3009-4556-bfa4-69b725ba31c7" class="cell" data-execution_count="127">
+<div id="67aa9934-3009-4556-bfa4-69b725ba31c7" class="cell" data-execution_count="126">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a>plt.plot(np.real(sys_zeros<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), np.imag(sys_zeros<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), <span class="st">'ob'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>)</span>
 <span id="cb133-2"><a href="#cb133-2" aria-hidden="true" tabindex="-1"></a>plt.plot(np.real(sys_poles<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), np.imag(sys_poles<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), <span class="st">'xr'</span>)</span>
 <span id="cb133-3"><a href="#cb133-3" aria-hidden="true" tabindex="-1"></a>plt.legend([<span class="st">'Zeros'</span>, <span class="st">'Poles'</span>], loc<span class="op">=</span><span class="dv">0</span>)</span>
@@ -2883,7 +2883,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 </div>
 </div>
 <p>The code below generates a table that lists the values of the pole and zero locations.</p>
-<div id="fe5f9102-ae71-4a36-bbec-0cf75b9870cd" class="cell" data-execution_count="128">
+<div id="fe5f9102-ae71-4a36-bbec-0cf75b9870cd" class="cell" data-execution_count="127">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb134"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb134-1"><a href="#cb134-1" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'Zeros, Hz'</span>, <span class="st">'Poles, Hz'</span>]</span>
 <span id="cb134-2"><a href="#cb134-2" aria-hidden="true" tabindex="-1"></a>num_table_rows <span class="op">=</span> <span class="bu">max</span>(<span class="bu">len</span>(sys_zeros),<span class="bu">len</span>(sys_poles))</span>
 <span id="cb134-3"><a href="#cb134-3" aria-hidden="true" tabindex="-1"></a>table_row <span class="op">=</span> []</span>
@@ -2912,7 +2912,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <section id="reactive-branch-3b-frequency-response" class="level4" data-number="27.3.6.5">
 <h4 data-number="27.3.6.5" class="anchored" data-anchor-id="reactive-branch-3b-frequency-response"><span class="header-section-number">27.3.6.5</span> Reactive Branch 3b Frequency Response</h4>
 <p>The amplitude and phase of the reactive branch is plotted below.</p>
-<div id="44e31cec-868c-461f-8871-4144891a0062" class="cell" data-execution_count="129">
+<div id="44e31cec-868c-461f-8871-4144891a0062" class="cell" data-execution_count="128">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a><span class="co"># setup</span></span>
 <span id="cb136-2"><a href="#cb136-2" aria-hidden="true" tabindex="-1"></a>x_axis <span class="op">=</span> np.logspace(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">2000</span>, endpoint<span class="op">=</span><span class="va">False</span>)<span class="op">*</span><span class="dv">2</span><span class="op">*</span>np.pi</span>
 <span id="cb136-3"><a href="#cb136-3" aria-hidden="true" tabindex="-1"></a>color_list <span class="op">=</span> [<span class="st">'tab:blue'</span>,<span class="st">'tab:red'</span>,<span class="st">'tab:green'</span>,<span class="st">'tab:orange'</span>,<span class="st">'k'</span>]</span>
@@ -2984,7 +2984,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <section id="sec-reactive_branch_4" class="level3" data-number="27.3.7">
 <h3 data-number="27.3.7" class="anchored" data-anchor-id="sec-reactive_branch_4"><span class="header-section-number">27.3.7</span> Reactive Branch 4</h3>
 <p>Reactive branch 4 is the circuit path following the diodes, <span class="math inline">\(D_2\)</span> and <span class="math inline">\(D_3\)</span> and shown in <a href="Klon Centaur part 1.html#fig-klon-centaur-schematic-high-res_w_diode_path2_highlight_sch" class="quarto-xref">Figure&nbsp;<span>25.21</span></a>. The diodes have been commented out in this analysis and <span class="math inline">\(V_1\)</span> has been turned off and <span class="math inline">\(V_2\)</span> is set to a value of 1. The source <span class="math inline">\(V_2\)</span> represents the signal after the diode shaping. In <a href="#fig-reactive_branch_3_4_sch" class="quarto-xref">Figure&nbsp;<span>27.3</span></a> the components from reactive paths 3 and 4 are connected at the non-inverting terminals of <span class="math inline">\(U_{2A}\)</span>. This makes the netlist rather long and the number of equations makes a symbolic solution impracticable. Notice that <span class="math inline">\(C_{13}\)</span> is not included in the netlist, which is noted below.</p>
-<div id="82503ffd-e5c9-46a4-9b95-2d289713b303" class="cell" data-execution_count="130">
+<div id="82503ffd-e5c9-46a4-9b95-2d289713b303" class="cell" data-execution_count="129">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb137"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a>Reactive_branch_3_4_net_list <span class="op">=</span> <span class="st">'''</span></span>
 <span id="cb137-2"><a href="#cb137-2" aria-hidden="true" tabindex="-1"></a><span class="st">* Reactive_branch_3&amp;4.asc</span></span>
 <span id="cb137-3"><a href="#cb137-3" aria-hidden="true" tabindex="-1"></a><span class="st">V1 1 0 0</span></span>
@@ -3014,7 +3014,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb137-27"><a href="#cb137-27" aria-hidden="true" tabindex="-1"></a><span class="st">'''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The following code takes the netlist and builds and displays the MNA equations.</p>
-<div id="d77b1609-7aea-4ab9-92d6-699324f843c6" class="cell" data-execution_count="131">
+<div id="d77b1609-7aea-4ab9-92d6-699324f843c6" class="cell" data-execution_count="130">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb138"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a>report, network_df, i_unk_df, A, X, Z <span class="op">=</span> SymMNA.smna(Reactive_branch_3_4_net_list)</span>
 <span id="cb138-2"><a href="#cb138-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb138-3"><a href="#cb138-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Put matrices into SymPy </span></span>
@@ -3028,19 +3028,19 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb138-11"><a href="#cb138-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(shape(NE_sym.lhs)[<span class="dv">0</span>]):</span>
 <span id="cb138-12"><a href="#cb138-12" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">+=</span> <span class="st">'$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;br&gt;'</span>.<span class="bu">format</span>(latex(NE_sym.rhs[i]),latex(NE_sym.lhs[i]))</span>
 <span id="cb138-13"><a href="#cb138-13" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="131">
-<p><span class="math inline">\(0 = I_{V1} + v_{1} \left(C_{4} s + \frac{1}{R_{5}}\right) + v_{3} \left(- C_{4} s - \frac{1}{R_{5}}\right)\)</span><br><span class="math inline">\(0 = I_{O2a} - \frac{v_{10}}{R_{20}} + \frac{v_{2}}{R_{20}}\)</span><br><span class="math inline">\(0 = - C_{6} s v_{4} + v_{1} \left(- C_{4} s - \frac{1}{R_{5}}\right) + v_{3} \left(C_{4} s + C_{6} s + \frac{1}{Rp1b2} + \frac{1}{R_{8}} + \frac{1}{R_{5}}\right) - \frac{v_{5}}{Rp1b2}\)</span><br><span class="math inline">\(0 = - C_{6} s v_{3} + v_{4} \left(C_{6} s + \frac{1}{R_{9}}\right)\)</span><br><span class="math inline">\(0 = v_{5} \cdot \left(\frac{1}{Rp1b2} + \frac{1}{Rp1a2} + \frac{1}{R_{18}} + \frac{1}{R_{17}} + \frac{1}{R_{15}}\right) - \frac{v_{3}}{Rp1b2} - \frac{v_{12}}{R_{18}} - \frac{v_{10}}{R_{17}} - \frac{v_{11}}{R_{15}}\)</span><br><span class="math inline">\(0 = C_{9} s v_{6} - C_{9} s v_{7} + I_{V2}\)</span><br><span class="math inline">\(0 = - C_{9} s v_{6} + v_{7} \left(C_{9} s + \frac{1}{R_{13}}\right) - \frac{v_{8}}{R_{13}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{9} + v_{8} \left(C_{10} s + \frac{1}{R_{13}}\right) - \frac{v_{7}}{R_{13}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{8} - C_{11} s v_{11} + v_{9} \left(C_{10} s + C_{11} s + \frac{1}{R_{16}}\right) - \frac{v_{10}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{12} + v_{10} \left(C_{12} s + \frac{1}{R_{20}} + \frac{1}{R_{17}} + \frac{1}{R_{16}}\right) - \frac{v_{2}}{R_{20}} - \frac{v_{5}}{R_{17}} - \frac{v_{9}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{11} s v_{9} + v_{11} \left(C_{11} s + \frac{1}{R_{15}}\right) - \frac{v_{5}}{R_{15}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{10} + v_{12} \left(C_{12} s + \frac{1}{R_{18}}\right) - \frac{v_{5}}{R_{18}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(V_{2} = v_{6}\)</span><br><span class="math inline">\(0 = v_{10}\)</span><br></p>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="130">
+<p><span class="math inline">\(0 = I_{V1} + v_{1} \left(C_{4} s + \frac{1}{R_{5}}\right) + v_{3} \left(- C_{4} s - \frac{1}{R_{5}}\right)\)</span><br><span class="math inline">\(0 = I_{O2a} - \frac{v_{10}}{R_{20}} + \frac{v_{2}}{R_{20}}\)</span><br><span class="math inline">\(0 = - C_{6} s v_{4} + v_{1} \left(- C_{4} s - \frac{1}{R_{5}}\right) + v_{3} \left(C_{4} s + C_{6} s + \frac{1}{Rp1b2} + \frac{1}{R_{8}} + \frac{1}{R_{5}}\right) - \frac{v_{5}}{Rp1b2}\)</span><br><span class="math inline">\(0 = - C_{6} s v_{3} + v_{4} \left(C_{6} s + \frac{1}{R_{9}}\right)\)</span><br><span class="math inline">\(0 = v_{5} \left(\frac{1}{Rp1b2} + \frac{1}{Rp1a2} + \frac{1}{R_{18}} + \frac{1}{R_{17}} + \frac{1}{R_{15}}\right) - \frac{v_{3}}{Rp1b2} - \frac{v_{12}}{R_{18}} - \frac{v_{10}}{R_{17}} - \frac{v_{11}}{R_{15}}\)</span><br><span class="math inline">\(0 = C_{9} s v_{6} - C_{9} s v_{7} + I_{V2}\)</span><br><span class="math inline">\(0 = - C_{9} s v_{6} + v_{7} \left(C_{9} s + \frac{1}{R_{13}}\right) - \frac{v_{8}}{R_{13}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{9} + v_{8} \left(C_{10} s + \frac{1}{R_{13}}\right) - \frac{v_{7}}{R_{13}}\)</span><br><span class="math inline">\(0 = - C_{10} s v_{8} - C_{11} s v_{11} + v_{9} \left(C_{10} s + C_{11} s + \frac{1}{R_{16}}\right) - \frac{v_{10}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{12} + v_{10} \left(C_{12} s + \frac{1}{R_{20}} + \frac{1}{R_{17}} + \frac{1}{R_{16}}\right) - \frac{v_{2}}{R_{20}} - \frac{v_{5}}{R_{17}} - \frac{v_{9}}{R_{16}}\)</span><br><span class="math inline">\(0 = - C_{11} s v_{9} + v_{11} \left(C_{11} s + \frac{1}{R_{15}}\right) - \frac{v_{5}}{R_{15}}\)</span><br><span class="math inline">\(0 = - C_{12} s v_{10} + v_{12} \left(C_{12} s + \frac{1}{R_{18}}\right) - \frac{v_{5}}{R_{18}}\)</span><br><span class="math inline">\(V_{1} = v_{1}\)</span><br><span class="math inline">\(V_{2} = v_{6}\)</span><br><span class="math inline">\(0 = v_{10}\)</span><br></p>
 </div>
 </div>
 <p>Turn the free symbols into SymPy variables and load the element values.</p>
-<div id="4c0c24a8-8ceb-4a9b-9e77-5118bc724488" class="cell" data-execution_count="132">
+<div id="4c0c24a8-8ceb-4a9b-9e77-5118bc724488" class="cell" data-execution_count="131">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb139"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a>var(<span class="bu">str</span>(NE_sym.free_symbols).replace(<span class="st">'{'</span>,<span class="st">''</span>).replace(<span class="st">'}'</span>,<span class="st">''</span>))</span>
 <span id="cb139-2"><a href="#cb139-2" aria-hidden="true" tabindex="-1"></a>element_values <span class="op">=</span> SymMNA.get_part_values(network_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="numerical-solution-for-p1-at-50-3" class="level4" data-number="27.3.7.1">
 <h4 data-number="27.3.7.1" class="anchored" data-anchor-id="numerical-solution-for-p1-at-50-3"><span class="header-section-number">27.3.7.1</span> Numerical Solution for P1 at 50%</h4>
 <p>Substitute the component values into the network equations and display the numerical equations.</p>
-<div id="4cdd978e-4749-4915-8957-421e71f4a757" class="cell" data-execution_count="133">
+<div id="4cdd978e-4749-4915-8957-421e71f4a757" class="cell" data-execution_count="132">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a>equ_N <span class="op">=</span> NE_sym.subs(element_values)</span>
 <span id="cb140-2"><a href="#cb140-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb140-3"><a href="#cb140-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -3049,18 +3049,18 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb140-6"><a href="#cb140-6" aria-hidden="true" tabindex="-1"></a>        latex(round_expr(equ_N.lhs[i],<span class="dv">7</span>)))</span>
 <span id="cb140-7"><a href="#cb140-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb140-8"><a href="#cb140-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="133">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="132">
 <p>
-<span class="math inline">\(0 = I_{V1} + v_{1} \cdot \left(1.0 \cdot 10^{-7} s + 0.0001961\right) + v_{3} \left(- 1.0 \cdot 10^{-7} s - 0.0001961\right)\)</span>
+<span class="math inline">\(0 = I_{V1} + v_{1} \left(1.0 \cdot 10^{-7} s + 0.0001961\right) + v_{3} \left(- 1.0 \cdot 10^{-7} s - 0.0001961\right)\)</span>
 </p>
 <p>
 <span class="math inline">\(0 = I_{O2a} - 2.5 \cdot 10^{-6} v_{10} + 2.5 \cdot 10^{-6} v_{2}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 4.0 \cdot 10^{-7} s v_{4} + v_{1} \left(- 1.0 \cdot 10^{-7} s - 0.0001961\right) + v_{3} \cdot \left(5.0 \cdot 10^{-7} s + 0.0008827\right) - 2.0 \cdot 10^{-5} v_{5}\)</span>
+<span class="math inline">\(0 = - 4.0 \cdot 10^{-7} s v_{4} + v_{1} \left(- 1.0 \cdot 10^{-7} s - 0.0001961\right) + v_{3} \left(5.0 \cdot 10^{-7} s + 0.0008827\right) - 2.0 \cdot 10^{-5} v_{5}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 4.0 \cdot 10^{-7} s v_{3} + v_{4} \cdot \left(4.0 \cdot 10^{-7} s + 0.001\right)\)</span>
+<span class="math inline">\(0 = - 4.0 \cdot 10^{-7} s v_{3} + v_{4} \left(4.0 \cdot 10^{-7} s + 0.001\right)\)</span>
 </p>
 <p>
 <span class="math inline">\(0 = - 3.7 \cdot 10^{-5} v_{10} - 4.55 \cdot 10^{-5} v_{11} - 8.33 \cdot 10^{-5} v_{12} - 2.0 \cdot 10^{-5} v_{3} + 0.0002058 v_{5}\)</span>
@@ -3069,13 +3069,13 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span class="math inline">\(0 = I_{V2} + 1.0 \cdot 10^{-6} s v_{6} - 1.0 \cdot 10^{-6} s v_{7}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{6} + v_{7} \cdot \left(1.0 \cdot 10^{-6} s + 0.001\right) - 0.001 v_{8}\)</span>
+<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{6} + v_{7} \left(1.0 \cdot 10^{-6} s + 0.001\right) - 0.001 v_{8}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{9} - 0.001 v_{7} + v_{8} \cdot \left(1.0 \cdot 10^{-6} s + 0.001\right)\)</span>
+<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{9} - 0.001 v_{7} + v_{8} \left(1.0 \cdot 10^{-6} s + 0.001\right)\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{8} - 2.13 \cdot 10^{-5} v_{10} + v_{9} \cdot \left(1.0 \cdot 10^{-6} s + 2.13 \cdot 10^{-5}\right)\)</span>
+<span class="math inline">\(0 = - 1.0 \cdot 10^{-6} s v_{8} - 2.13 \cdot 10^{-5} v_{10} + v_{9} \left(1.0 \cdot 10^{-6} s + 2.13 \cdot 10^{-5}\right)\)</span>
 </p>
 <p>
 <span class="math inline">\(0 = 6.09 \cdot 10^{-5} v_{10} - 2.5 \cdot 10^{-6} v_{2} - 3.7 \cdot 10^{-5} v_{5} - 2.13 \cdot 10^{-5} v_{9}\)</span>
@@ -3087,7 +3087,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span class="math inline">\(0 = 8.33 \cdot 10^{-5} v_{12} - 8.33 \cdot 10^{-5} v_{5}\)</span>
 </p>
 <p>
-<span class="math inline">\(0 = v_{1}\)</span>
+<span class="math inline">\(0.0 = v_{1}\)</span>
 </p>
 <p>
 <span class="math inline">\(1.0 = v_{6}\)</span>
@@ -3098,7 +3098,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 </div>
 </div>
 <p>SymPy can solve for unknown node voltages and the unknown currents from the independent voltage source, <span class="math inline">\(V_2\)</span>, and the Op Amp’s output terminal. The unknown currents, <span class="math inline">\(I_{V1}\)</span> and <span class="math inline">\(I_{O1}\)</span>, are not displayed. The node voltages are:</p>
-<div id="2a59edb9-eae1-4134-bf9b-687ebcb2965e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="134">
+<div id="2a59edb9-eae1-4134-bf9b-687ebcb2965e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;outputs_hidden&quot;:false}}" data-execution_count="133">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb141"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb141-1"><a href="#cb141-1" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> solve(equ_N,X)</span>
 <span id="cb141-2"><a href="#cb141-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb141-3"><a href="#cb141-3" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="st">''</span></span>
@@ -3107,9 +3107,18 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb141-6"><a href="#cb141-6" aria-hidden="true" tabindex="-1"></a>        temp <span class="op">+=</span> <span class="st">'&lt;p&gt;$</span><span class="sc">{:s}</span><span class="st"> = </span><span class="sc">{:s}</span><span class="st">$&lt;/p&gt;'</span>.<span class="bu">format</span>(latex(i),latex(U[i]))</span>
 <span id="cb141-7"><a href="#cb141-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb141-8"><a href="#cb141-8" aria-hidden="true" tabindex="-1"></a>Markdown(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="134">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="133">
 <p>
 <span class="math inline">\(v_{1} = 0.0\)</span>
+</p>
+<p>
+<span class="math inline">\(v_{10} = 0.0\)</span>
+</p>
+<p>
+<span class="math inline">\(v_{11} = \frac{4.559533875 \cdot 10^{54} s^{5} + 1.46177548394608 \cdot 10^{59} s^{4} + 4.04388334558824 \cdot 10^{62} s^{3} + 2.77738425925926 \cdot 10^{65} s^{2}}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
+</p>
+<p>
+<span class="math inline">\(v_{12} = \frac{3.1078125 \cdot 10^{57} s^{4} + 9.40160845588234 \cdot 10^{61} s^{3} + 1.0344669117647 \cdot 10^{65} s^{2}}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
 </p>
 <p>
 <span class="math inline">\(v_{2} = \frac{- 1.96394441888298 \cdot 10^{71} s^{5} - 7.60825164075479 \cdot 10^{75} s^{4} - 5.90607987153688 \cdot 10^{79} s^{3} - 1.18301509344067 \cdot 10^{83} s^{2} - 6.89566385064667 \cdot 10^{85} s}{1.10336500111661 \cdot 10^{70} s^{5} + 5.26456182674577 \cdot 10^{74} s^{4} + 6.46095251106143 \cdot 10^{78} s^{3} + 1.43698004458909 \cdot 10^{82} s^{2} + 9.04296553120415 \cdot 10^{84} s + 3.50924368989652 \cdot 10^{86}}\)</span>
@@ -3135,27 +3144,18 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <p>
 <span class="math inline">\(v_{9} = \frac{4.559533875 \cdot 10^{54} s^{5} + 2.19578429076426 \cdot 10^{59} s^{4} + 2.73101074153298 \cdot 10^{63} s^{3} + 5.99789384036444 \cdot 10^{66} s^{2} + 3.60106889978214 \cdot 10^{69} s}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
 </p>
-<p>
-<span class="math inline">\(v_{10} = 0.0\)</span>
-</p>
-<p>
-<span class="math inline">\(v_{11} = \frac{4.559533875 \cdot 10^{54} s^{5} + 1.46177548394608 \cdot 10^{59} s^{4} + 4.04388334558824 \cdot 10^{62} s^{3} + 2.77738425925926 \cdot 10^{65} s^{2}}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
-</p>
-<p>
-<span class="math inline">\(v_{12} = \frac{3.1078125 \cdot 10^{57} s^{4} + 9.40160845588234 \cdot 10^{61} s^{3} + 1.0344669117647 \cdot 10^{65} s^{2}}{4.81802717154256 \cdot 10^{54} s^{5} + 2.29885866434566 \cdot 10^{59} s^{4} + 2.82128259649683 \cdot 10^{63} s^{3} + 6.27481286137239 \cdot 10^{66} s^{2} + 3.94876161529248 \cdot 10^{69} s + 1.53236974458815 \cdot 10^{71}}\)</span>
-</p>
 </div>
 </div>
 <p>The network transfer function, <span class="math inline">\(H(s)=\frac {v_2(s)}{v_1(s)}\)</span>, is:</p>
-<div id="b6aead93-a9b9-43a3-b31c-b2a8524b15a0" class="cell" data-execution_count="135">
+<div id="b6aead93-a9b9-43a3-b31c-b2a8524b15a0" class="cell" data-execution_count="134">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb142"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> (U[v2]<span class="op">/</span>U[v6]).cancel()</span>
 <span id="cb142-2"><a href="#cb142-2" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="st">'$H(s)=</span><span class="sc">{:s}</span><span class="st">$'</span>.<span class="bu">format</span>(latex(H)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="135">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="134">
 <p><span class="math inline">\(H(s)=\frac{- 1.96394441888298 \cdot 10^{71} s^{5} - 7.60825164075479 \cdot 10^{75} s^{4} - 5.90607987153688 \cdot 10^{79} s^{3} - 1.18301509344067 \cdot 10^{83} s^{2} - 6.89566385064667 \cdot 10^{85} s}{1.10336500111661 \cdot 10^{70} s^{5} + 5.26456182674577 \cdot 10^{74} s^{4} + 6.46095251106143 \cdot 10^{78} s^{3} + 1.43698004458909 \cdot 10^{82} s^{2} + 9.04296553120415 \cdot 10^{84} s + 3.50924368989652 \cdot 10^{86}}\)</span></p>
 </div>
 </div>
 <p>The SciPy function, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.TransferFunction.html">TransferFunction</a>, is used to represent the system as the continuous-time transfer function. The code below extracts the numerator and denominator polynomials from the voltage transfer function. Then coefficients of the terms are used to build a SciPy transfer function object.</p>
-<div id="6eb6384e-c455-48f2-bff5-f8a6a924a7b4" class="cell" data-execution_count="136">
+<div id="6eb6384e-c455-48f2-bff5-f8a6a924a7b4" class="cell" data-execution_count="135">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb143"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb143-1"><a href="#cb143-1" aria-hidden="true" tabindex="-1"></a>H_num, H_denom <span class="op">=</span> fraction(H) <span class="co">#returns numerator and denominator</span></span>
 <span id="cb143-2"><a href="#cb143-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb143-3"><a href="#cb143-3" aria-hidden="true" tabindex="-1"></a><span class="co"># convert symbolic to NumPy polynomial</span></span>
@@ -3168,12 +3168,12 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <section id="pole-zero-plot-2" class="level4" data-number="27.3.7.2">
 <h4 data-number="27.3.7.2" class="anchored" data-anchor-id="pole-zero-plot-2"><span class="header-section-number">27.3.7.2</span> Pole Zero Plot</h4>
 <p>The poles and zeros of the transfer function can easily be obtained with the following code:</p>
-<div id="7deeaec4-225b-489e-9758-9d80e2667395" class="cell" data-execution_count="137">
+<div id="7deeaec4-225b-489e-9758-9d80e2667395" class="cell" data-execution_count="136">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb144"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb144-1"><a href="#cb144-1" aria-hidden="true" tabindex="-1"></a>sys_zeros <span class="op">=</span> np.roots(sys_tf.num)</span>
 <span id="cb144-2"><a href="#cb144-2" aria-hidden="true" tabindex="-1"></a>sys_poles <span class="op">=</span> np.roots(sys_tf.den)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The poles and zeros of the transfer function are plotted on the complex frequency plane with the following code:</p>
-<div id="3a8f53d9-62a6-433d-8c3e-0d4ad87a4023" class="cell" data-execution_count="138">
+<div id="3a8f53d9-62a6-433d-8c3e-0d4ad87a4023" class="cell" data-execution_count="137">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb145"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb145-1"><a href="#cb145-1" aria-hidden="true" tabindex="-1"></a>plt.plot(np.real(sys_zeros<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), np.imag(sys_zeros<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), <span class="st">'ob'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>)</span>
 <span id="cb145-2"><a href="#cb145-2" aria-hidden="true" tabindex="-1"></a>plt.plot(np.real(sys_poles<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), np.imag(sys_poles<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)), <span class="st">'xr'</span>)</span>
 <span id="cb145-3"><a href="#cb145-3" aria-hidden="true" tabindex="-1"></a>plt.legend([<span class="st">'Zeros'</span>, <span class="st">'Poles'</span>], loc<span class="op">=</span><span class="dv">0</span>)</span>
@@ -3191,7 +3191,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 </div>
 </div>
 <p>The code below generates a table that lists the values of the pole and zero locations.</p>
-<div id="1abaafc8-20d3-455b-ba52-60009a234be0" class="cell" data-execution_count="139">
+<div id="1abaafc8-20d3-455b-ba52-60009a234be0" class="cell" data-execution_count="138">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb146"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb146-1"><a href="#cb146-1" aria-hidden="true" tabindex="-1"></a>table_header <span class="op">=</span> [<span class="st">'Zeros, Hz'</span>, <span class="st">'Poles, Hz'</span>]</span>
 <span id="cb146-2"><a href="#cb146-2" aria-hidden="true" tabindex="-1"></a>num_table_rows <span class="op">=</span> <span class="bu">max</span>(<span class="bu">len</span>(sys_zeros),<span class="bu">len</span>(sys_poles))</span>
 <span id="cb146-3"><a href="#cb146-3" aria-hidden="true" tabindex="-1"></a>table_row <span class="op">=</span> []</span>
@@ -3222,7 +3222,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <section id="polezero-locus-plot-versus-p1-value-1" class="level4" data-number="27.3.7.3">
 <h4 data-number="27.3.7.3" class="anchored" data-anchor-id="polezero-locus-plot-versus-p1-value-1"><span class="header-section-number">27.3.7.3</span> Pole/Zero Locus Plot versus P1 value</h4>
 <p>There are six zeros and six poles. The code below solves the network equations and finds the numerator and denominator roots of the transfer function for various rotation positions of <span class="math inline">\(P_1\)</span>.</p>
-<div id="a9ffa06d-ce5b-4f82-ad09-e82749241d92" class="cell" data-execution_count="140">
+<div id="a9ffa06d-ce5b-4f82-ad09-e82749241d92" class="cell" data-execution_count="139">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb148"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb148-1"><a href="#cb148-1" aria-hidden="true" tabindex="-1"></a>p1_value <span class="op">=</span> <span class="fl">100e3</span></span>
 <span id="cb148-2"><a href="#cb148-2" aria-hidden="true" tabindex="-1"></a>num_roots <span class="op">=</span> []</span>
 <span id="cb148-3"><a href="#cb148-3" aria-hidden="true" tabindex="-1"></a>denom_roots <span class="op">=</span> []</span>
@@ -3244,7 +3244,7 @@ Figure&nbsp;27.5: Schematic of reactive branch 3b.
 <span id="cb148-19"><a href="#cb148-19" aria-hidden="true" tabindex="-1"></a>    denom_roots.append(np.roots(sys_tf.den))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The range of values taken on by the zeros as <span class="math inline">\(P_1\)</span> is rotated are printed below.</p>
-<div id="e1ccbac5-46ca-45bb-8c52-40fccabed10f" class="cell" data-execution_count="141">
+<div id="e1ccbac5-46ca-45bb-8c52-40fccabed10f" class="cell" data-execution_count="140">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb149"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a><span class="co"># put the zeros into an array</span></span>
 <span id="cb149-2"><a href="#cb149-2" aria-hidden="true" tabindex="-1"></a>z0_locus <span class="op">=</span> np.zeros(<span class="bu">len</span>(np.array(num_roots)))</span>
 <span id="cb149-3"><a href="#cb149-3" aria-hidden="true" tabindex="-1"></a>z1_locus <span class="op">=</span> np.zeros(<span class="bu">len</span>(np.array(num_roots)))</span>
@@ -3273,7 +3273,7 @@ z4 range as a function of P1: -0.000 to -0.000 kHz</code></pre>
 </div>
 </div>
 <p>The plot provides a visual indication of how the zeros change in frequency as a function of the rotational position of <span class="math inline">\(P_1\)</span>.</p>
-<div id="6163248b-cf20-4a61-afe4-e2753df8cbbc" class="cell" data-execution_count="142">
+<div id="6163248b-cf20-4a61-afe4-e2753df8cbbc" class="cell" data-execution_count="141">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb151"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb151-1"><a href="#cb151-1" aria-hidden="true" tabindex="-1"></a>plt.plot(np.linspace(<span class="dv">1</span>,<span class="dv">99</span>,<span class="bu">len</span>(np.array(num_roots))),z0_locus<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)<span class="op">/</span><span class="fl">1e3</span>,<span class="st">'x-'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>,label<span class="op">=</span><span class="st">'z_0'</span>)</span>
 <span id="cb151-2"><a href="#cb151-2" aria-hidden="true" tabindex="-1"></a>plt.plot(np.linspace(<span class="dv">1</span>,<span class="dv">99</span>,<span class="bu">len</span>(np.array(num_roots))),z1_locus<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)<span class="op">/</span><span class="fl">1e3</span>,<span class="st">'x-'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>,label<span class="op">=</span><span class="st">'z_1'</span>)</span>
 <span id="cb151-3"><a href="#cb151-3" aria-hidden="true" tabindex="-1"></a>plt.plot(np.linspace(<span class="dv">1</span>,<span class="dv">99</span>,<span class="bu">len</span>(np.array(num_roots))),z2_locus<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)<span class="op">/</span><span class="fl">1e3</span>,<span class="st">'x-'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>,label<span class="op">=</span><span class="st">'z_2'</span>)</span>
@@ -3297,7 +3297,7 @@ z4 range as a function of P1: -0.000 to -0.000 kHz</code></pre>
 </div>
 <p>As shown above, the zeros are relatively constant versus <span class="math inline">\(P_1\)</span> for most of the rotational range.</p>
 <p>The range of values for each of the poles as function of <span class="math inline">\(P_1\)</span> are printed below.</p>
-<div id="d897cea2-11c6-4a67-87c4-3a13b3973a50" class="cell" data-execution_count="143">
+<div id="d897cea2-11c6-4a67-87c4-3a13b3973a50" class="cell" data-execution_count="142">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb152"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb152-1"><a href="#cb152-1" aria-hidden="true" tabindex="-1"></a><span class="co"># put the poles into an array</span></span>
 <span id="cb152-2"><a href="#cb152-2" aria-hidden="true" tabindex="-1"></a>p0_locus <span class="op">=</span> np.zeros(<span class="bu">len</span>(np.array(denom_roots)))</span>
 <span id="cb152-3"><a href="#cb152-3" aria-hidden="true" tabindex="-1"></a>p1_locus <span class="op">=</span> np.zeros(<span class="bu">len</span>(np.array(denom_roots)))</span>
@@ -3326,7 +3326,7 @@ p4 range as a function of P1: 0.007 to 0.007 kHz</code></pre>
 </div>
 </div>
 <p>The plot provides a visual indication of how the poles change in frequency as a function of the rotational position of <span class="math inline">\(P_1\)</span>.</p>
-<div id="cb459130-f996-488f-8f57-5597531ce344" class="cell" data-execution_count="144">
+<div id="cb459130-f996-488f-8f57-5597531ce344" class="cell" data-execution_count="143">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb154"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb154-1"><a href="#cb154-1" aria-hidden="true" tabindex="-1"></a>plt.plot(np.linspace(<span class="dv">1</span>,<span class="dv">99</span>,<span class="bu">len</span>(np.array(denom_roots))),p0_locus<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)<span class="op">/</span><span class="fl">1e3</span>,<span class="st">'x-'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>,label<span class="op">=</span><span class="st">'p_0'</span>)</span>
 <span id="cb154-2"><a href="#cb154-2" aria-hidden="true" tabindex="-1"></a>plt.plot(np.linspace(<span class="dv">1</span>,<span class="dv">99</span>,<span class="bu">len</span>(np.array(denom_roots))),p1_locus<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)<span class="op">/</span><span class="fl">1e3</span>,<span class="st">'x-'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>,label<span class="op">=</span><span class="st">'p_1'</span>)</span>
 <span id="cb154-3"><a href="#cb154-3" aria-hidden="true" tabindex="-1"></a>plt.plot(np.linspace(<span class="dv">1</span>,<span class="dv">99</span>,<span class="bu">len</span>(np.array(denom_roots))),p2_locus<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)<span class="op">/</span><span class="fl">1e3</span>,<span class="st">'x-'</span>, markerfacecolor<span class="op">=</span><span class="st">'none'</span>,label<span class="op">=</span><span class="st">'p_2'</span>)</span>
@@ -3353,7 +3353,7 @@ p4 range as a function of P1: 0.007 to 0.007 kHz</code></pre>
 <section id="reactive-branch-4-frequency-response" class="level4" data-number="27.3.7.4">
 <h4 data-number="27.3.7.4" class="anchored" data-anchor-id="reactive-branch-4-frequency-response"><span class="header-section-number">27.3.7.4</span> Reactive Branch 4 Frequency Response</h4>
 <p>The frequency response of reactive branch 4 is plotted below. The gain setting is a percent of full scale.</p>
-<div id="b5b58e06-be54-45c0-a2c9-3178e4380ed4" class="cell" data-execution_count="145">
+<div id="b5b58e06-be54-45c0-a2c9-3178e4380ed4" class="cell" data-execution_count="144">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb155"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb155-1"><a href="#cb155-1" aria-hidden="true" tabindex="-1"></a><span class="co"># setup</span></span>
 <span id="cb155-2"><a href="#cb155-2" aria-hidden="true" tabindex="-1"></a>x_axis <span class="op">=</span> np.logspace(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">2000</span>, endpoint<span class="op">=</span><span class="va">False</span>)<span class="op">*</span><span class="dv">2</span><span class="op">*</span>np.pi</span>
 <span id="cb155-3"><a href="#cb155-3" aria-hidden="true" tabindex="-1"></a>color_list <span class="op">=</span> [<span class="st">'tab:blue'</span>,<span class="st">'tab:red'</span>,<span class="st">'tab:green'</span>,<span class="st">'tab:orange'</span>,<span class="st">'k'</span>]</span>
@@ -3455,9 +3455,9 @@ p4 range as a function of P1: 0.007 to 0.007 kHz</code></pre>
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-basso2016" class="csl-entry" role="listitem">
-Basso, Christophe. 2016. <span>“Introduction to Fast Analytical Techniques: Application to Small-Signal Modeling.”</span> 2016. <a href="https://www.powersimtof.com/Downloads/PPTs/Chris%20Basso%20APEC%20seminar%202016.pdf">https://www.powersimtof.com/Downloads/PPTs/Chris%20Basso%20APEC%20seminar%202016.pdf</a>.
+Basso, Christophe. 2016. <span>“Introduction to Fast Analytical Techniques: Application to Small-Signal Modeling.”</span> <a href="https://www.powersimtof.com/Downloads/PPTs/Chris%20Basso%20APEC%20seminar%202016.pdf">https://www.powersimtof.com/Downloads/PPTs/Chris%20Basso%20APEC%20seminar%202016.pdf</a>.
 </div>
 <div id="ref-Middlebrook1998" class="csl-entry" role="listitem">
 Middlebrook, R. D., V. Vorperian, and J. Lindal. 1998. <span>“The n Extra Element Theorem.”</span> <em>IEEE Transactions on Circuits and Systems I: Fundamental Theory and Applications</em> 45 (9): 919–35. <a href="https://doi.org/10.1109/81.721258">https://doi.org/10.1109/81.721258</a>.
@@ -3558,16 +3558,16 @@ Middlebrook, R. D., V. Vorperian, and J. Lindal. 1998. <span>“The n Extra Elem
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -3595,7 +3595,8 @@ Middlebrook, R. D., V. Vorperian, and J. Lindal. 1998. <span>“The n Extra Elem
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3604,8 +3605,69 @@ Middlebrook, R. D., V. Vorperian, and J. Lindal. 1998. <span>“The n Extra Elem
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3619,6 +3681,7 @@ Middlebrook, R. D., V. Vorperian, and J. Lindal. 1998. <span>“The n Extra Elem
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3781,44 +3844,54 @@ Middlebrook, R. D., V. Vorperian, and J. Lindal. 1998. <span>“The n Extra Elem
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3917,7 +3990,10 @@ Middlebrook, R. D., V. Vorperian, and J. Lindal. 1998. <span>“The n Extra Elem
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./Klon Centaur part 2v0.html" class="pagination-link" aria-label="Klon Centaur, Part 2">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Klon Centaur, Part 2</span></span>

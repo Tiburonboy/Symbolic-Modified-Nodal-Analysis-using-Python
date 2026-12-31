@@ -603,7 +603,7 @@ Source:
 <p>TINA is an acronym of Toolkit for Interactive Network Analysis. The TINA design suite is a circuit simulator and PCB design software package for analyzing, designing, and real time testing of analog, digital, HDL, MCU, and mixed electronic circuits and their PCB layouts. TINA has some <a href="https://www.tina.com/symbolic-analysis">symbolic analysis capability</a>.</p>
 <p>Maple is a mathematical package and there is an application <a href="https://www.maplesoft.com/applications/view.aspx?SID=1427">note</a> available describing its use in symbolic circuit analysis. The application note presents a method for evaluating, solving and designing a common, but not so simple pulse-mode high-gain transimpedance amplifier or TIA circuit.</p>
 <p><a href="https://rodanski.net/ben/work/symbolic/index.htm">Symbolic Circuit Analysis</a> is a web page devoted to symbolic circuit analysis.</p>
-<p><a href="https://www.prodid.it/Sapwin4/">SAPWIN</a> is a windows program package for symbolic and numerical simulation of analog circuits.</p>
+<p><a href="http://www.ewh.ieee.org/soc/es/May2001/12/Begin.htm">SAPWIN</a> is a windows program package for symbolic and numerical simulation of analog circuits.</p>
 <p><a href="https://github.com/mph-/lcapy">Lcapy</a> is an experimental Python package for teaching linear circuit analysis. It uses SymPy for symbolic mathematics. <span class="citation" data-cites="Hayes2022">Hayes (<a href="References.html#ref-Hayes2022" role="doc-biblioref">2022</a>)</span> provides an overview of Lcapy as well as a survey of symbolic circuit analysis packages.</p>
 <p><a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html">LTSpice</a> has been used extensively to verify the MNA numerical results in addition to drawing the circuit schematics shown in this book’s examples.</p>
 </section>
@@ -611,7 +611,10 @@ Source:
 <h2 data-number="1.5" class="anchored" data-anchor-id="why-use-symbolic-circuit-analysis"><span class="header-section-number">1.5</span> Why Use Symbolic Circuit Analysis?</h2>
 <p>Symbolic circuit analysis is a technique where the behavior or characteristic of a circuit (like voltage gain or impedance) is calculated with the circuit components and frequency (or time) represented by symbols instead of numerical values.</p>
 <p>For small circuits, the analytical expression (e.g., a transfer function) explicitly shows how each component affects the circuit’s performance metrics (gain, poles, zeros, etc.). This allows a designer to immediately see which elements are dominant and how to modify component values to meet specifications. A symbolic expression remains valid across a range of component values and operating conditions (as long as the underlying model is valid).</p>
-<p>The network equations in symbolic form can be useful to document a design or to include in a technical paper. Most engineering technical papers include mathematical expressions in analytical form. The method presented in this book can facilitate the generation of analytic equations.</p>
+<p>The network equations in symbolic form can be useful to document a design or to include in a technical paper. Most engineering technical papers include mathematical expressions in analytical form. The method presented in this book can facilitate the generation of analytic network equations.</p>
+<p>A symbolic solution of the network equations is particularly useful for most first and second order circuits. Here parameters like: cut off frequency, natural frequency, damping ratio and Q can be expressed in terms of the symbolic components.</p>
+<p>For systems with order greater than 2 or 3 (and depending on the circuit’s topology), being able to perform “design orientated analysis”, an idea promoted by <span class="citation" data-cites="Middlebrook1991">Middlebrook (<a href="References.html#ref-Middlebrook1991" role="doc-biblioref">1991</a>)</span>, is predicated on the system having some internal isolation. Otherwise, every energy storage element will affect most system poles simultaneously.</p>
+<p>When a circuit features multiple interacting feedback loops, e.g.&nbsp;a multi feedback active filter, the feedback paths force most components to have complex global relations to the node voltages, destroying the visual simplicity that makes symbolic and <em>low entropy</em> methodologies attractive.</p>
 </section>
 <section id="getting-started" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="getting-started"><span class="header-section-number">1.6</span> Getting Started</h2>
@@ -645,6 +648,9 @@ Source:
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-Hayes2022" class="csl-entry" role="listitem">
 Hayes, M. 2022. <em>Lcapy: Symbolic Linear Circuit Analysis with Python</em>. <a href="https://doi.org/10.7717/peerj-cs.875">https://doi.org/10.7717/peerj-cs.875</a>.
+</div>
+<div id="ref-Middlebrook1991" class="csl-entry" role="listitem">
+Middlebrook, R. D. 1991. <span>“Low-Entropy Expressions: The Key to Design-Oriented Analysis.”</span> <em>Proceedings Frontiers in Education Twenty-First Annual Conference. Engineering Education in a New World Order</em>, 399–403. <a href="https://doi.org/10.1109/FIE.1991.187513">https://doi.org/10.1109/FIE.1991.187513</a>.
 </div>
 </div>
 </section>
